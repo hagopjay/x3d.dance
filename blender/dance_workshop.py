@@ -216,6 +216,32 @@ class DANCE_OT_perform(bpy.types.Operator):
 
 # -- Pop (popping: a muscle hit) -------------------------------------------------------------------------------------
 
+def pop_at(ob, f, bones, strength):
+    """A popping hit at frame f on these pose bones: the old pose held until f-1, past the keyed pose on f, settled
+    on f+2."""
+    over = 1.0 + strength
+    targets = {pb.name: rotation_at(ob, pb, f) for pb in bones}       # the keyed pose (pose, press I, then Pop)
+    befores = {pb.name: rotation_before(ob, pb, f) for pb in bones}
+    clear_between(ob, [pb.name for pb in bones], f - 3, f + 3)      # the hit owns these frames
+    for pb in bones:
+        target, before = targets[pb.name], befores[pb.name]
+        key_rotation(pb, before, f - 1)                              # hold: nothing moves until the hit
+        key_rotation(pb, past(before, target, over), f)              # the hit lands past the pose
+        key_rotation(pb, target, f + 2)                              # and settles
+    set_interpolation(ob, [pb.name for pb in bones], (f - 1,), "LINEAR")   # one-frame snap
+
+
+def lock_at(ob, f, end, extra=()):
+    """A locking freeze from f to end: every animated joint (and any named) held exactly. Returns the joints."""
+    names = sorted(animated_bones(ob) | set(extra))
+    held = {n: rotation_at(ob, ob.pose.bones[n], f) for n in names}
+    clear_between(ob, names, f, end)                                # nothing moves inside the freeze
+    for n in names:
+        key_rotation(ob.pose.bones[n], held[n], f)
+        key_rotation(ob.pose.bones[n], held[n], end)
+    set_interpolation(ob, names, (f,), "CONSTANT")
+    return names
+
 class DANCE_OT_pop(bpy.types.Operator):
     """A popping hit on the selected joints at the current frame: hold the old pose one frame before, snap past the
     new pose on the frame, settle two frames later (the contract-and-release of popping)"""
@@ -230,16 +256,7 @@ class DANCE_OT_pop(bpy.types.Operator):
         f = scene.frame_current
         picked = chosen(ob, self.bones)
         bones = picked or [pb for pb in ob.pose.bones if rotation_at(ob, pb, f).angle > 1e-4]
-        over = 1.0 + scene.dance_pop_strength
-        targets = {pb.name: rotation_at(ob, pb, f) for pb in bones}       # the keyed pose (pose, press I, then Pop)
-        befores = {pb.name: rotation_before(ob, pb, f) for pb in bones}
-        clear_between(ob, [pb.name for pb in bones], f - 3, f + 3)      # the hit owns these frames
-        for pb in bones:
-            target, before = targets[pb.name], befores[pb.name]
-            key_rotation(pb, before, f - 1)                              # hold: nothing moves until the hit
-            key_rotation(pb, past(before, target, over), f)              # the hit lands past the pose
-            key_rotation(pb, target, f + 2)                              # and settles
-        set_interpolation(ob, [pb.name for pb in bones], (f - 1,), "LINEAR")   # one-frame snap
+        pop_at(ob, f, bones, scene.dance_pop_strength)
         self.report({"INFO"}, f"pop on {len(bones)} joint(s) at frame {f}")
         return {"FINISHED"}
 
@@ -258,14 +275,7 @@ class DANCE_OT_lock(bpy.types.Operator):
         scene = context.scene
         f = scene.frame_current
         end = f + scene.dance_lock_beats * frames_per_beat(scene)
-        # a freeze holds the whole body: every animated joint (and any joint named or selected)
-        names = sorted(animated_bones(ob) | {pb.name for pb in chosen(ob, self.bones)})
-        held = {n: rotation_at(ob, ob.pose.bones[n], f) for n in names}
-        clear_between(ob, names, f, end)                                # nothing moves inside the freeze
-        for n in names:
-            key_rotation(ob.pose.bones[n], held[n], f)
-            key_rotation(ob.pose.bones[n], held[n], end)
-        set_interpolation(ob, names, (f,), "CONSTANT")
+        names = lock_at(ob, f, end, [pb.name for pb in chosen(ob, self.bones)])
         self.report({"INFO"}, f"locked {len(names)} joint(s), frames {f} to {int(end)}")
         return {"FINISHED"}
 
@@ -402,6 +412,199 @@ class DANCE_OT_check(bpy.types.Operator):
         return {"FINISHED"}
 
 
+# -- Music and choreography -------------------------------------------------------------------------------------
+
+ARC = (("groove",), ("groove", "step"), ("step", "footwork"), ("arms", "isolation"),
+       ("footwork", "travel", "turn"), ("arms", "isolation", "hit"))
+ARMS = ("l_shoulder", "l_elbow", "l_radiocarpal", "r_shoulder", "r_elbow", "r_radiocarpal")
+PHRASE = 8
+
+
+def load_music(scene, path):
+    """Beat-track a song (blender/beats.py) and put it on the scene's sequencer from frame 1; the timeline becomes the
+    song's length and plays in sync with it."""
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import beats
+    info = beats.analyse(path)
+    fps = scene.render.fps / scene.render.fps_base
+    scene.dance_bpm = info["bpm"]
+    scene["dance_music"] = json.dumps({k: v for k, v in info.items() if k != "beats"})
+    sed = scene.sequence_editor_create()
+    for s in [s for s in sed.strips if s.type == "SOUND"]:
+        sed.strips.remove(s)
+    sed.strips.new_sound("Music", str(path), channel=1, frame_start=1)
+    scene.sync_mode = "AUDIO_SYNC"
+    scene.frame_start, scene.frame_end = 1, int(info["seconds"] * fps)
+    return info
+
+
+def neutral_hold(ob, joints, frame):
+    """Key joints a move does not use at rest at a frame, so nothing drifts in from a neighbouring move."""
+    for name in joints:
+        if name in ob.pose.bones:
+            key_rotation(ob.pose.bones[name], Quaternion(), frame)
+
+
+def choreograph(scene, lead, partner, first_beat_s, seed=1):
+    """An 8-count routine for two dancers over the timeline, on the song's beat grid.
+
+    Phrases follow an energy arc (ARC); every fourth opens with a social check-in; the last ends on a hit. The partner
+    mirrors the lead on even phrases and answers with another move of the same family on odd ones. Arm and isolation
+    moves get a pop on their accent; hits and points get a lock (a freeze) from their accent to their end.
+    Returns the plan: [(phrase, beat, lead move, partner move)]."""
+    import random
+    rng = random.Random(seed)
+    fps = scene.render.fps / scene.render.fps_base
+    fpb = frames_per_beat(scene)
+    f0 = 1 + first_beat_s * fps
+    total_beats = int((scene.frame_end - f0) / fpb)
+    phrases = max(1, total_beats // PHRASE)
+    by_family = {}
+    for m in MOVES:
+        by_family.setdefault(m["family"], []).append(m)
+    every = sorted({j for m in MOVES for k in m["keys"] for j in k["pose"] if j != "root"})
+    for ob in (lead, partner):
+        ob.animation_data_clear()
+        for pb in ob.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+            pb.rotation_quaternion = Quaternion()
+            pb.location = (0, 0, 0)
+    plan, last = [], None
+    for p in range(phrases):
+        families = ARC[p % len(ARC)]
+        beat = 0
+        while beat < PHRASE:
+            left = PHRASE - beat
+            if p % 4 == 0 and beat == 0:
+                pool = by_family["social"]
+            elif p == phrases - 1 and left == 2:
+                pool = by_family["hit"]
+            else:
+                pool = [m for f in families for m in by_family.get(f, ()) if m["beats"] <= left] or \
+                       [m for m in by_family["groove"] if m["beats"] <= left]
+            choices = [m for m in pool if m["beats"] <= left and m is not last] or [m for m in pool if m["beats"] <= left]
+            move = rng.choice(choices)
+            if p % 2 == 1:                                  # the answer: another move of the family, same length
+                answers = [m for m in by_family[move["family"]] if m is not move and m["beats"] == move["beats"]]
+                answer, mirror = (rng.choice(answers), False) if answers else (move, True)
+            else:
+                answer, mirror = move, True
+            start = f0 + (p * PHRASE + beat) * fpb
+            for ob, m, mir in ((lead, move, False), (partner, answer, mirror)):
+                used = {j for k in m["keys"] for j in k["pose"] if j != "root"}
+                if mir:
+                    used = {("r_" + j[2:]) if j.startswith("l_") else ("l_" + j[2:]) if j.startswith("r_") else j
+                            for j in used}
+                rest = [j for j in every if j not in used]
+                neutral_hold(ob, rest, start)
+                perform(ob, m, start, fpb, mirror=mir and m.get("mirrorable", True))
+                neutral_hold(ob, rest, start + m["beats"] * fpb)
+                accent = start + (m.get("accents") or [m["beats"] / 2])[0] * fpb
+                if m["family"] in ("arms", "isolation"):
+                    pop_at(ob, int(round(accent)), [ob.pose.bones[j] for j in ARMS if j in ob.pose.bones],
+                           scene.dance_pop_strength)
+                if m["id"] in ("freeze", "point"):
+                    lock_at(ob, int(round(accent)), start + m["beats"] * fpb)
+            plan.append((p, beat, move["id"], answer["id"] + (" (mirrored)" if mirror else "")))
+            last = move
+            beat += move["beats"]
+    return plan
+
+
+class DANCE_OT_music(bpy.types.Operator):
+    """Load a song: find its beat (tempo and phase) and put it on the timeline"""
+    bl_idname = "dance.music"
+    bl_label = "Load music"
+    filepath: bpy.props.StringProperty(subtype="FILE_PATH")
+
+    def invoke(self, context, event):
+        context.window_manager.fileselect_add(self)
+        return {"RUNNING_MODAL"}
+
+    def execute(self, context):
+        info = load_music(context.scene, self.filepath)
+        level = "INFO" if info["confident"] else "WARNING"
+        self.report({level}, f"{info['file']}: {info['bpm']} BPM, first beat {info['first_beat_s']} s, "
+                             f"{'confident' if info['confident'] else 'NOT confident'} ({info['phase_confidence']})")
+        return {"FINISHED"}
+
+
+class DANCE_OT_choreograph(bpy.types.Operator):
+    """Choreograph both dancers to the loaded song: 8-count phrases, call and answer, pops and locks on the accents,
+    then foot lock"""
+    bl_idname = "dance.choreograph"
+    bl_label = "Choreograph both"
+    bl_options = {"REGISTER", "UNDO"}
+    seed: IntProperty(name="Seed", default=1)
+
+    def execute(self, context):
+        scene = context.scene
+        dancers = sorted((o for o in scene.objects if o.type == "ARMATURE"), key=lambda o: o.name)
+        if len(dancers) < 2:
+            self.report({"ERROR"}, "needs two HAnim dancers")
+            return {"CANCELLED"}
+        music = json.loads(scene.get("dance_music", "{}") or "{}")
+        plan = choreograph(scene, dancers[0], dancers[1], music.get("first_beat_s", 0.0), self.seed)
+        for ob in dancers:
+            with context.temp_override(active_object=ob, object=ob, selected_objects=[ob]):
+                bpy.ops.dance.foot_lock()
+        scene["dance_plan"] = json.dumps(plan)
+        scene.frame_set(scene.frame_start)
+        self.report({"INFO"}, f"{len(plan)} moves over {len({p for p, *_ in plan})} phrases for {dancers[0].name} "
+                              f"and {dancers[1].name}")
+        return {"FINISHED"}
+
+
+class DANCE_OT_preview(bpy.types.Operator):
+    """Render the viewport over the timeline and put the song under it: an MP4 outside the repository (the song is
+    never committed), in X3D_DANCE_PREVIEWS or ~/x3d-dance-previews"""
+    bl_idname = "dance.preview"
+    bl_label = "Render preview"
+
+    def execute(self, context):
+        import os
+        import shutil
+        import subprocess
+        import time
+        scene = context.scene
+        out = Path(os.environ.get("X3D_DANCE_PREVIEWS", "~/x3d-dance-previews")).expanduser()
+        stamp = time.strftime("%Y%m%d-%H%M%S")
+        frames = out / f"frames-{stamp}"
+        frames.mkdir(parents=True, exist_ok=True)
+        scene.render.resolution_x, scene.render.resolution_y, scene.render.resolution_percentage = 1280, 720, 100
+        scene.render.image_settings.file_format = "PNG"
+        scene.render.filepath = str(frames / "f")
+        area = next(a for a in context.window.screen.areas if a.type == "VIEW_3D")
+        region = next(r for r in area.regions if r.type == "WINDOW")
+        overlays = area.spaces.active.overlay.show_overlays
+        area.spaces.active.overlay.show_overlays = False      # the dancers, not the editor: no bones, grid or cameras
+        try:
+            with context.temp_override(area=area, region=region):
+                bpy.ops.render.opengl(animation=True, view_context=True)
+        finally:
+            area.spaces.active.overlay.show_overlays = overlays
+        music = json.loads(scene.get("dance_music", "{}") or "{}")
+        song = next((s.sound.filepath for s in (scene.sequence_editor.strips if scene.sequence_editor else [])
+                     if s.type == "SOUND"), None)
+        ffmpeg = shutil.which("ffmpeg") or "/opt/homebrew/bin/ffmpeg"
+        video = out / f"dance-{stamp}.mp4"
+        fps = scene.render.fps / scene.render.fps_base
+        cmd = [ffmpeg, "-y", "-loglevel", "error", "-framerate", str(fps), "-start_number", str(scene.frame_start),
+               "-i", str(frames / "f%04d.png")]
+        if song:
+            cmd += ["-i", bpy.path.abspath(song), "-shortest", "-c:a", "aac"]
+        cmd += ["-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", str(video)]
+        done = subprocess.run(cmd, capture_output=True, text=True)
+        if done.returncode != 0:
+            self.report({"ERROR"}, done.stderr[-300:])
+            return {"CANCELLED"}
+        shutil.rmtree(frames, ignore_errors=True)
+        scene["dance_last_preview"] = str(video)
+        self.report({"INFO"}, f"preview: {video} ({music.get('bpm', '?')} BPM)")
+        return {"FINISHED"}
+
+
 # -- panel -----------------------------------------------------------------------------------------------------------
 
 class DANCE_PT_workshop(bpy.types.Panel):
@@ -410,6 +613,17 @@ class DANCE_PT_workshop(bpy.types.Panel):
 
     def draw(self, context):
         s = context.scene
+        col = self.layout.column(align=True)
+        col.label(text="Music")
+        col.operator("dance.music", icon="SOUND")
+        music = s.get("dance_music")
+        if music:
+            info = json.loads(music)
+            col.label(text=f"{info['bpm']} BPM, beat 1 at {info['first_beat_s']} s"
+                           f"{'' if info.get('confident') else ' (not confident)'}")
+        col.operator("dance.choreograph", icon="OUTLINER_OB_ARMATURE")
+        col.operator("dance.preview", icon="RENDER_ANIMATION")
+        self.layout.separator()
         col = self.layout.column(align=True)
         col.prop(s, "dance_bpm")
         col.prop(s, "dance_move", text="")
@@ -433,7 +647,7 @@ class DANCE_PT_workshop(bpy.types.Panel):
             col.label(text=f"last check: {last[:60]}")
 
 
-CLASSES = (DANCE_OT_perform, DANCE_OT_pop, DANCE_OT_lock, DANCE_OT_foot_lock, DANCE_OT_check, DANCE_PT_workshop)
+CLASSES = (DANCE_OT_music, DANCE_OT_choreograph, DANCE_OT_preview, DANCE_OT_perform, DANCE_OT_pop, DANCE_OT_lock, DANCE_OT_foot_lock, DANCE_OT_check, DANCE_PT_workshop)
 
 
 def register():

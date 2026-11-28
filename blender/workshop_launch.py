@@ -19,6 +19,8 @@ REPO = HERE.parent
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 STAGE = REPO / (ARGS[ARGS.index("--stage") + 1] if "--stage" in ARGS else "web/stage-4.0.x3d")
 VERIFY = ARGS[ARGS.index("--verify") + 1] if "--verify" in ARGS else None
+MUSIC = ARGS[ARGS.index("--music") + 1] if "--music" in ARGS else None       # a song (kept out of git: music/)
+CHOREO = ARGS[ARGS.index("--verify-choreo") + 1] if "--verify-choreo" in ARGS else None
 sys.path.insert(0, str(HERE))
 import dance_workshop as dw  # noqa: E402
 
@@ -127,10 +129,16 @@ def open_window():
         for o in scene.objects:
             o.select_set(o is ada)
         scene.frame_set(1)
-        for move in ("bounce", "point", "freeze"):           # a starting routine on Ada; Rex is left for you to pose
-            scene.dance_move = move
-            run_op("perform", ada)
-        scene.frame_end = scene.frame_current
+        if MUSIC:                                             # the whole show: song, beat, both dancers, foot lock
+            dw.load_music(scene, MUSIC)
+            with bpy.context.temp_override(window=win, area=area, region=region, active_object=ada, object=ada,
+                                           selected_objects=dancers):
+                bpy.ops.dance.choreograph(seed=1)
+        else:
+            for move in ("bounce", "point", "freeze"):       # a starting routine on Ada; Rex is left for you to pose
+                scene.dance_move = move
+                run_op("perform", ada)
+            scene.frame_end = scene.frame_current
         scene.frame_set(1)
         with bpy.context.temp_override(window=win, area=area, region=region, active_object=ada, object=ada,
                                        selected_objects=[ada]):
@@ -152,6 +160,21 @@ def open_window():
                 print("[workshop] tab:", error, flush=True)
             return None
         bpy.app.timers.register(dance_tab, first_interval=0.5)   # after the sidebar has drawn once
+        if MUSIC and "--show" in ARGS:                       # play it once with the music, then render the preview
+            def show():
+                with bpy.context.temp_override(window=win, area=area, region=region):
+                    bpy.ops.screen.animation_play()
+                def preview():
+                    with bpy.context.temp_override(window=win, area=area, region=region):
+                        bpy.ops.screen.animation_cancel(restore_frame=True)
+                        result = bpy.ops.dance.preview()
+                    note = os.environ.get("DANCE_STATUS")
+                    if note:
+                        Path(note).write_text(f"[workshop] preview {sorted(result)} {scene.get('dance_last_preview')}\n")
+                    return None
+                bpy.app.timers.register(preview, first_interval=(scene.frame_end - scene.frame_start) / 30 + 1.5)
+                return None
+            bpy.app.timers.register(show, first_interval=3.0)
         status = f"[workshop] ready: {[o.name for o in dancers]}; Ada in Pose Mode, frames 1-{scene.frame_end}"
         print(status, flush=True)
         out = os.environ.get("DANCE_STATUS")                 # optional: where a launcher can read that it is up
@@ -167,7 +190,27 @@ def open_window():
 
 import math  # noqa: E402  (verify uses it)
 
-if VERIFY:
+def verify_choreo(path):
+    """The whole pipeline headless: song -> beat -> both dancers choreographed -> foot lock -> the kit's checks."""
+    scene, dancers, result = stage()
+    info = dw.load_music(scene, MUSIC)
+    scene.dance_pop_strength = 0.18
+    with bpy.context.temp_override(active_object=dancers[0], object=dancers[0], selected_objects=dancers):
+        res = bpy.ops.dance.choreograph(seed=1)
+    frames = list(range(scene.frame_start, scene.frame_end + 1))
+    plan = json.loads(scene["dance_plan"])
+    report = {"music": {k: v for k, v in info.items() if k != "beats"}, "choreograph": sorted(res),
+              "moves": len(plan), "phrases": len({p for p, *_ in plan}),
+              "plan_head": plan[:10], "families": sorted({m["family"] for m in dw.MOVES if m["id"] in {x[2] for x in plan}}),
+              "foot_slide_mm_per_frame": {o.name: dw.foot_slide_mm(o, frames) for o in dancers},
+              "limit": dw.LIMITS.get("slide_mm_per_frame")}
+    Path(path).write_text(json.dumps(report, indent=1))
+    print("[workshop] choreo", json.dumps({k: v for k, v in report.items() if k != "plan_head"}))
+
+
+if CHOREO:
+    verify_choreo(CHOREO)
+elif VERIFY:
     verify(VERIFY)
 else:
     open_window()
