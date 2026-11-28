@@ -1,6 +1,7 @@
 """Open the dance workshop: Ada and Rex in Blender, imported by x3d-blender-io, with the Dance tab ready.
 
     Blender --python blender/workshop_launch.py -- [--stage web/stage-4.0.x3d] [--verify OUT.json]
+    Blender saved.blend --python blender/workshop_launch.py -- [--show]     (back to a saved workshop, coaching kept)
 
 X3D_IO_SOURCE points at x3d-blender-io's source folder (the add-on that imports the HAnim stage as armatures). With
 --verify (use -b) the tools are exercised on Ada and a report is written instead of leaving a window open.
@@ -23,6 +24,8 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 STAGE = REPO / (ARGS[ARGS.index("--stage") + 1] if "--stage" in ARGS else "web/stage-4.0.x3d")
 VERIFY = ARGS[ARGS.index("--verify") + 1] if "--verify" in ARGS else None
 MUSIC = ARGS[ARGS.index("--music") + 1] if "--music" in ARGS else None       # a song (kept out of git: music/)
+# Blender saved.blend --python blender/workshop_launch.py -- --show   reopens a saved (or autosaved) workshop
+RESUMED = bool(bpy.data.filepath)
 CHOREO = ARGS[ARGS.index("--verify-choreo") + 1] if "--verify-choreo" in ARGS else None
 sys.path.insert(0, str(HERE))
 import dance_workshop as dw  # noqa: E402
@@ -135,8 +138,14 @@ def open_window():
         win = bpy.context.window_manager.windows[0]
         area = next(a for a in win.screen.areas if a.type == "VIEW_3D")
         region = next(r for r in area.regions if r.type == "WINDOW")
-        with bpy.context.temp_override(window=win, area=area, region=region):
-            scene, dancers, result = stage(fresh=False)
+        if RESUMED:                                 # a saved workshop: its dancers, coaching and routine as they were
+            load_x3d_io()
+            dw.register()
+            scene = bpy.context.scene
+            dancers = [o for o in scene.objects if o.type == "ARMATURE"]
+        else:
+            with bpy.context.temp_override(window=win, area=area, region=region):
+                scene, dancers, result = stage(fresh=False)
         win = bpy.context.window_manager.windows[0]
         area = next(a for a in win.screen.areas if a.type == "VIEW_3D")
         region = next(r for r in area.regions if r.type == "WINDOW")
@@ -145,7 +154,9 @@ def open_window():
         for o in scene.objects:
             o.select_set(o is ada)
         scene.frame_set(1)
-        if MUSIC:                                             # the whole show: song, beat, both dancers, foot lock
+        if RESUMED:
+            pass
+        elif MUSIC:                                           # the whole show: song, beat, both dancers, foot lock
             dw.load_music(scene, MUSIC)
             if "--coach-demo" in ARGS:                       # a worked example in the Coach box: change it and re-run
                 coach_example(dancers)
@@ -178,7 +189,7 @@ def open_window():
                 print("[workshop] tab:", error, flush=True)
             return None
         bpy.app.timers.register(dance_tab, first_interval=0.5)   # after the sidebar has drawn once
-        if MUSIC and "--show" in ARGS:                       # play it once with the music, then render the preview
+        if (MUSIC or RESUMED) and "--show" in ARGS:                       # play it once with the music, then render the preview
             def show():
                 with bpy.context.temp_override(window=win, area=area, region=region):
                     bpy.ops.screen.animation_play()
