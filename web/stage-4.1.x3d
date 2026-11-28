@@ -3,6 +3,7 @@
 <X3D profile='Immersive' version='4.1' xmlns:xsd='http://www.w3.org/2001/XMLSchema-instance' xsd:noNamespaceSchemaLocation='https://www.web3d.org/specifications/x3d-4.1.xsd'>
   <head>
     <component name='HAnim' level='3'/>
+    <component name='Shape' level='2'/>
     <meta name="title" content="stage-4.1.x3d"/>
     <meta name="description" content="x3d.dance stage: Ada and Rex, HAnim 2.0 LOA-4 mannequins, with HAnimPose per move"/>
     <meta name="creator" content="x3d.dance"/>
