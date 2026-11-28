@@ -474,13 +474,95 @@ def neutral_hold(ob, joints, frame):
             key_rotation(ob.pose.bones[name], Quaternion(), frame)
 
 
-def choreograph(scene, lead, partner, first_beat_s, seed=1):
-    """An 8-count routine for two dancers over the timeline, on the song's beat grid.
+FAMILY_NAMES = ("groove", "step", "footwork", "arms", "isolation", "travel", "turn", "hit", "social")
+LOWER = ("humanoid_root", "sacroiliac", "vl5", "l_hip", "r_hip", "l_knee", "r_knee", "l_talocrural", "r_talocrural")
+SYNONYMS = {"arm": "arms", "arms": "arms", "hands": "arms", "footwork": "footwork", "feet": "footwork", "foot": "footwork",
+            "kicks": "footwork", "travel": "travel", "travelling": "travel", "traveling": "travel", "skate": "travel",
+            "spin": "turn", "spins": "turn", "turns": "turn", "turn": "turn", "hit": "hit", "hits": "hit",
+            "freezes": "hit", "groove": "groove", "grooves": "groove", "bounce": "groove", "isolation": "isolation",
+            "isolations": "isolation", "rolls": "isolation", "steps": "step", "step": "step", "social": "social",
+            "check-ins": "social", "checkins": "social"}
 
-    Phrases follow an energy arc (ARC); every fourth opens with a social check-in; the last ends on a hit. The partner
-    mirrors the lead on even phrases and answers with another move of the same family on odd ones. Arm and isolation
-    moves get a pop on their accent; hits and points get a lock (a freeze) from their accent to their end.
-    Returns the plan: [(phrase, beat, lead move, partner move)]."""
+
+def apply_pointers(coach, text):
+    """Plain-words coaching: 'more arms, less travel, pop more, laid back, smooth'. Returns what was understood."""
+    said = []
+    for raw in re.split(r"[,.;\n]+| and ", text.lower()):
+        words = raw.split()
+        if not words:
+            continue
+        phrase = " ".join(words)
+        up = any(w in ("more", "lots", "extra", "bigger", "up", "higher") for w in words)
+        down = any(w in ("less", "fewer", "no", "lower", "down", "calmer") for w in words)
+        family = next((SYNONYMS[w] for w in words if w in SYNONYMS), None)
+        if family and (up or down):
+            name = f"w_{family}"
+            setattr(coach, name, max(0.0, min(3.0, getattr(coach, name) * (1.8 if up else 0.4) + (0.2 if up else 0.0))))
+            said.append(f"{'more' if up else 'less'} {family} ({getattr(coach, name):.1f})")
+        elif "pop" in phrase:
+            coach.pops = max(0, min(6, coach.pops + (-coach.pops if "no " in f"{phrase} " else -1 if down else 1)))
+            said.append(f"pops per phrase {coach.pops}")
+        elif "lock" in phrase or "freeze" in phrase:
+            coach.locks = max(0, min(4, coach.locks + (-1 if down else 1)))
+            said.append(f"locks per phrase {coach.locks}")
+        elif any(w in phrase for w in ("energy", "hype", "hard", "wild", "chill", "calm", "soft", "relax")):
+            hot = up or any(w in phrase for w in ("hype", "hard", "wild"))
+            coach.energy = max(0.1, min(1.0, coach.energy + (0.2 if hot else -0.2)))
+            said.append(f"energy {coach.energy:.2f}")
+        elif "laid back" in phrase or "behind" in phrase or "lazy" in phrase:
+            coach.pocket_ms = min(80.0, coach.pocket_ms + 30.0)
+            said.append(f"pocket +{coach.pocket_ms:.0f} ms (behind the beat)")
+        elif "push" in phrase or "ahead" in phrase or "on top" in phrase:
+            coach.pocket_ms = max(-80.0, coach.pocket_ms - 30.0)
+            said.append(f"pocket {coach.pocket_ms:.0f} ms (ahead of the beat)")
+        elif any(w in phrase for w in ("smooth", "flow", "blend", "melt")):
+            coach.smooth = min(1.0, coach.smooth + 0.4)
+            said.append(f"smooth {coach.smooth:.1f}")
+        elif any(w in phrase for w in ("sharp", "crisp", "snappy")):
+            coach.smooth = 0.0
+            said.append("sharp transitions")
+        elif any(w in phrase for w in ("follow", "mirror", "copy", "together", "unison")):
+            coach.follow = min(1.0, coach.follow + 0.3)
+            said.append(f"follow {coach.follow:.1f}")
+        elif any(w in phrase for w in ("independent", "own thing", "solo", "freestyle")):
+            coach.follow = max(0.0, coach.follow - 0.3)
+            said.append(f"follow {coach.follow:.1f}")
+    return said
+
+
+def blended(base, top):
+    """A move with the legs (and root) of `base` and the arms, spine and head of `top`, timed to `base`: the top
+    move's poses are sampled at the same share of its length (joint angles interpolated)."""
+    def sample(move, share):
+        keys = move["keys"]
+        t = share * move["beats"]
+        for a, b in zip(keys, keys[1:]):
+            if a["t"] <= t <= b["t"]:
+                f = 0.0 if b["t"] == a["t"] else (t - a["t"]) / (b["t"] - a["t"])
+                joints = set(a["pose"]) | set(b["pose"])
+                return {j: [x + (y - x) * f for x, y in zip(a["pose"].get(j, [0, 0, 0, 0][:3 if j != "root" else 4]),
+                                                            b["pose"].get(j, [0, 0, 0, 0][:3 if j != "root" else 4]))]
+                        for j in joints}
+        return dict(keys[-1]["pose"])
+    keys = []
+    for k in base["keys"]:
+        upper = {j: v for j, v in sample(top, k["t"] / base["beats"]).items() if j not in LOWER and j != "root"}
+        lower = {j: v for j, v in k["pose"].items() if j in LOWER or j == "root"}
+        keys.append({"t": k["t"], "pose": {**lower, **upper}})
+    return {**base, "id": f"{base['id']}+{top['id']}", "name": f"{base['name']} + {top['name']}", "keys": keys,
+            "family": top["family"] if top["family"] in ("arms", "isolation", "hit") else base["family"],
+            "accents": top.get("accents") or base.get("accents"), "energy": max(base["energy"], top["energy"])}
+
+
+def choreograph(scene, lead, partner, first_beat_s, seed=1):
+    """An 8-count routine for two dancers on the song's beat grid, shaped by each dancer's coach.
+
+    Each dancer opens with their coach's progression (moves in order, a step can blend two moves), then freestyles:
+    phrases follow an energy arc (ARC) and moves are drawn by the coach's family weights and energy; every fourth
+    phrase opens with a check-in and the last ends on a hit. The partner mirrors the lead as often as its coach's
+    'follow' says. Pops land on arm and isolation accents and locks on hits and points, up to the coach's count per
+    phrase; 'pocket' shifts a dancer behind or ahead of the beat; 'smooth' lets one move melt into the next.
+    Returns {dancer name: [(phrase, beat, move id)]}."""
     import random
     rng = random.Random(seed)
     fps = scene.render.fps / scene.render.fps_base
@@ -488,6 +570,7 @@ def choreograph(scene, lead, partner, first_beat_s, seed=1):
     f0 = 1 + first_beat_s * fps
     total_beats = int((scene.frame_end - f0) / fpb)
     phrases = max(1, total_beats // PHRASE)
+    by_id = {m["id"]: m for m in MOVES}
     by_family = {}
     for m in MOVES:
         by_family.setdefault(m["family"], []).append(m)
@@ -498,46 +581,269 @@ def choreograph(scene, lead, partner, first_beat_s, seed=1):
             pb.rotation_mode = "QUATERNION"
             pb.rotation_quaternion = Quaternion()
             pb.location = (0, 0, 0)
-    plan, last = [], None
-    for p in range(phrases):
-        families = ARC[p % len(ARC)]
-        beat = 0
-        while beat < PHRASE:
+
+    def pick(coach, families, left, last, phrase, beat):
+        if phrase % 4 == 0 and beat == 0:
+            pool = by_family["social"]
+        elif phrase == phrases - 1 and left == 2:
+            pool = by_family["hit"]
+        else:
+            pool = [m for m in MOVES if m["family"] not in ("social", "hit") or getattr(coach, f"w_{m['family']}") > 1.2]
+        pool = [m for m in pool if m["beats"] <= left] or [m for m in by_family["groove"] if m["beats"] <= left]
+        weights = []
+        for m in pool:
+            w = getattr(coach, f"w_{m['family']}", 1.0) * math.exp(-((m["energy"] - coach.energy) / 0.3) ** 2)
+            w *= 2.0 if m["family"] in families else 1.0
+            w *= 0.3 if m is last else 1.0
+            weights.append(max(w, 1e-4))
+        return rng.choices(pool, weights)[0]
+
+    def place(ob, coach, move, start, mirror, phrase, budget):
+        shift = coach.pocket_ms / 1000.0 * fps
+        start += shift
+        used = {j for k in move["keys"] for j in k["pose"] if j != "root"}
+        if mirror:
+            used = {("r_" + j[2:]) if j.startswith("l_") else ("l_" + j[2:]) if j.startswith("r_") else j for j in used}
+        rest = [j for j in every if j not in used]
+        keyed = move if coach.smooth <= 0 else {**move, "keys": [k for k in move["keys"] if k["t"] > 0] or move["keys"]}
+        if coach.smooth <= 0:
+            neutral_hold(ob, rest, start)
+        perform(ob, keyed, start + (coach.smooth * fpb * 0.5 if coach.smooth > 0 else 0), fpb,
+                mirror=mirror and move.get("mirrorable", True))
+        neutral_hold(ob, rest, start + move["beats"] * fpb)
+        accent = start + (move.get("accents") or [move["beats"] / 2])[0] * fpb
+        if move["family"] in ("arms", "isolation") and budget["pops"][phrase] < coach.pops:
+            pop_at(ob, int(round(accent)), [ob.pose.bones[j] for j in ARMS if j in ob.pose.bones], scene.dance_pop_strength)
+            budget["pops"][phrase] += 1
+        if (move["family"] == "hit" or move["id"].startswith("point")) and budget["locks"][phrase] < coach.locks:
+            lock_at(ob, int(round(accent)), start + move["beats"] * fpb)
+            budget["locks"][phrase] += 1
+
+    plans, lead_steps = {}, {}
+    for ob, leading in ((lead, True), (partner, False)):
+        coach = ob.dance_coach
+        queue = [(item.move, item.blend) for item in coach.progression]
+        budget = {"pops": [0] * phrases, "locks": [0] * phrases}
+        plan, last, beat_cursor = [], None, 0
+        while beat_cursor < phrases * PHRASE:
+            phrase, beat = divmod(beat_cursor, PHRASE)
             left = PHRASE - beat
-            if p % 4 == 0 and beat == 0:
-                pool = by_family["social"]
-            elif p == phrases - 1 and left == 2:
-                pool = by_family["hit"]
+            mirror = False
+            if queue and by_id.get(queue[0][0], {"beats": 99})["beats"] <= left:
+                move_id, blend_id = queue.pop(0)
+                move = by_id[move_id]
+                if blend_id and blend_id != "NONE" and blend_id in by_id:
+                    move = blended(move, by_id[blend_id])
+            elif not leading and beat_cursor in lead_steps and rng.random() < coach.follow:
+                move, mirror = lead_steps[beat_cursor], True
+                if move["beats"] > left:
+                    move = pick(coach, ARC[phrase % len(ARC)], left, last, phrase, beat)
             else:
-                pool = [m for f in families for m in by_family.get(f, ()) if m["beats"] <= left] or \
-                       [m for m in by_family["groove"] if m["beats"] <= left]
-            choices = [m for m in pool if m["beats"] <= left and m is not last] or [m for m in pool if m["beats"] <= left]
-            move = rng.choice(choices)
-            if p % 2 == 1:                                  # the answer: another move of the family, same length
-                answers = [m for m in by_family[move["family"]] if m is not move and m["beats"] == move["beats"]]
-                answer, mirror = (rng.choice(answers), False) if answers else (move, True)
-            else:
-                answer, mirror = move, True
-            start = f0 + (p * PHRASE + beat) * fpb
-            for ob, m, mir in ((lead, move, False), (partner, answer, mirror)):
-                used = {j for k in m["keys"] for j in k["pose"] if j != "root"}
-                if mir:
-                    used = {("r_" + j[2:]) if j.startswith("l_") else ("l_" + j[2:]) if j.startswith("r_") else j
-                            for j in used}
-                rest = [j for j in every if j not in used]
-                neutral_hold(ob, rest, start)
-                perform(ob, m, start, fpb, mirror=mir and m.get("mirrorable", True))
-                neutral_hold(ob, rest, start + m["beats"] * fpb)
-                accent = start + (m.get("accents") or [m["beats"] / 2])[0] * fpb
-                if m["family"] in ("arms", "isolation"):
-                    pop_at(ob, int(round(accent)), [ob.pose.bones[j] for j in ARMS if j in ob.pose.bones],
-                           scene.dance_pop_strength)
-                if m["id"] in ("freeze", "point"):
-                    lock_at(ob, int(round(accent)), start + m["beats"] * fpb)
-            plan.append((p, beat, move["id"], answer["id"] + (" (mirrored)" if mirror else "")))
+                move = pick(coach, ARC[phrase % len(ARC)], left, last, phrase, beat)
+            start = f0 + beat_cursor * fpb
+            place(ob, coach, move, start, mirror, phrase, budget)
+            if leading:
+                lead_steps[beat_cursor] = move
+            plan.append((phrase, beat, move["id"] + (" (mirrored)" if mirror else "")))
             last = move
-            beat += move["beats"]
-    return plan
+            beat_cursor += move["beats"]
+        plans[ob.name] = plan
+        ob["dance_budget"] = json.dumps(budget)
+    return plans
+
+
+def insights(ob, plan, frames):
+    """What a dancer did, in a few numbers: family mix, average energy, pops, locks, foot slide."""
+    by_id = {m["id"]: m for m in MOVES}
+    fams, energies = {}, []
+    for _p, _b, label in plan:
+        ids = label.replace(" (mirrored)", "").split("+")
+        move = by_id.get(ids[-1]) or by_id.get(ids[0])
+        if move:
+            fams[move["family"]] = fams.get(move["family"], 0) + 1
+            energies.append(move["energy"])
+    budget = json.loads(ob.get("dance_budget", "{}") or "{}")
+    total = sum(fams.values()) or 1
+    top = sorted(fams.items(), key=lambda kv: -kv[1])[:3]
+    return {"moves": len(plan), "mix": {f: round(n / total * 100) for f, n in top},
+            "energy": round(sum(energies) / max(1, len(energies)), 2),
+            "pops": sum(budget.get("pops", [])), "locks": sum(budget.get("locks", [])),
+            "foot_slide_mm_per_frame": foot_slide_mm(ob, frames)}
+
+
+def advice(info, coach):
+    """Insights in words, from the numbers insights() measured: what stood out and a pointer to try next."""
+    tips = []
+    limit = LIMITS.get("slide_mm_per_frame", 3)
+    slide = max((info.get("foot_slide_mm_per_frame") or {}).values(), default=0.0)     # the worse foot
+    if slide > limit:
+        tips.append(f"feet slid {slide} mm/frame (limit {limit}): try 'less travel' or 'smooth'")
+    elif slide > 0.7 * limit:
+        tips.append(f"feet close to sliding ({slide} of {limit} mm/frame)")
+    mix = info.get("mix", {})
+    if mix:
+        family, share = next(iter(mix.items()))
+        if share >= 45:
+            other = next((f for f in ("arms", "footwork", "turn", "isolation") if f not in mix), "arms")
+            tips.append(f"{share}% {family}: try 'more {other}' for contrast")
+    if info.get("pops", 0) == 0 and coach.pops > 0:
+        tips.append("no pops landed: pops need arm or isolation moves, try 'more arms'")
+    if info.get("energy", 0) < coach.energy - 0.15:
+        tips.append(f"danced calmer ({info['energy']}) than asked ({coach.energy:.2f})")
+    return tips or ["clean run: nothing to fix"]
+
+
+# -- coaching: per-dancer settings (on the armature object, so each dancer keeps their own) ----------------------------
+
+MOVE_ENUM = [(m["id"], m["name"], f"{m['family']}, {m['beats']} beats") for m in MOVES]
+
+
+class DanceProgressionItem(bpy.types.PropertyGroup):
+    move: EnumProperty(name="Move", items=MOVE_ENUM, description="the move this step dances (legs and timing)")
+    blend: EnumProperty(name="Blend", items=[("NONE", "no blend", "the move as it is")] + MOVE_ENUM,
+                        description="arms, spine and head from this move, on the first move's legs and timing")
+
+
+def _coach_annotations():
+    fields = {f"w_{f}": FloatProperty(name=f.title(), default=1.0, min=0.0, max=3.0,
+                                      description=f"how often {f} moves are picked (1 = as usual)") for f in FAMILY_NAMES}
+    fields.update(
+        energy=FloatProperty(name="Energy", default=0.55, min=0.1, max=1.0, description="the move energy to aim for"),
+        follow=FloatProperty(name="Follow", default=0.5, min=0.0, max=1.0,
+                             description="how often the partner mirrors the lead's move"),
+        pocket_ms=FloatProperty(name="Pocket (ms)", default=0.0, min=-80.0, max=80.0,
+                                description="dance behind (+) or ahead of (-) the beat"),
+        smooth=FloatProperty(name="Smooth", default=0.0, min=0.0, max=1.0,
+                             description="0 = sharp cuts between moves, 1 = each move melts into the next"),
+        pops=IntProperty(name="Pops / phrase", default=2, min=0, max=6),
+        locks=IntProperty(name="Locks / phrase", default=1, min=0, max=4),
+        progression=bpy.props.CollectionProperty(type=DanceProgressionItem),
+        progression_index=IntProperty(),
+        show_more=bpy.props.BoolProperty(name="Show sliders", default=False),
+        pointer=bpy.props.StringProperty(name="Pointer", description="plain words: 'more arms, pop more, laid back'"),
+    )
+    return fields
+
+
+DanceCoach = type("DanceCoach", (bpy.types.PropertyGroup,), {"__annotations__": _coach_annotations()})
+
+
+def coached(context):
+    ob = context.active_object
+    return ob if ob is not None and ob.type == "ARMATURE" else None
+
+
+class DANCE_OT_coach(bpy.types.Operator):
+    """Give the active dancer a pointer in plain words (e.g. 'more arms, pop more, laid back, smooth')"""
+    bl_idname = "dance.coach"
+    bl_label = "Coach"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        ob = coached(context)
+        if ob is None:
+            return {"CANCELLED"}
+        said = apply_pointers(ob.dance_coach, ob.dance_coach.pointer)
+        if not said:
+            self.report({"WARNING"}, f"{ob.name} didn't catch that: try 'more arms', 'pop more', 'smooth'")
+            return {"CANCELLED"}
+        ob["dance_heard"] = "; ".join(said)
+        self.report({"INFO"}, f"{ob.name}: " + "; ".join(said))
+        return {"FINISHED"}
+
+
+class DANCE_OT_coach_reset(bpy.types.Operator):
+    """Put the active dancer's coaching back to the defaults (the progression is kept)"""
+    bl_idname = "dance.coach_reset"
+    bl_label = "Reset coaching"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        ob = coached(context)
+        if ob is None:
+            return {"CANCELLED"}
+        for name in [f"w_{f}" for f in FAMILY_NAMES] + ["energy", "follow", "pocket_ms", "smooth", "pops", "locks"]:
+            ob.dance_coach.property_unset(name)
+        ob.pop("dance_heard", None)
+        return {"FINISHED"}
+
+
+class DANCE_OT_prog_add(bpy.types.Operator):
+    """Add the move picked above to the end of the active dancer's progression"""
+    bl_idname = "dance.prog_add"
+    bl_label = "Add step"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        ob = coached(context)
+        if ob is None:
+            return {"CANCELLED"}
+        item = ob.dance_coach.progression.add()
+        item.move = context.scene.dance_move
+        ob.dance_coach.progression_index = len(ob.dance_coach.progression) - 1
+        return {"FINISHED"}
+
+
+class DANCE_OT_prog_remove(bpy.types.Operator):
+    """Take the highlighted step out of the progression"""
+    bl_idname = "dance.prog_remove"
+    bl_label = "Remove step"
+    bl_options = {"REGISTER", "UNDO"}
+
+    def execute(self, context):
+        ob = coached(context)
+        coach = ob.dance_coach if ob else None
+        if coach is None or not coach.progression:
+            return {"CANCELLED"}
+        coach.progression.remove(coach.progression_index)
+        coach.progression_index = max(0, min(coach.progression_index, len(coach.progression) - 1))
+        return {"FINISHED"}
+
+
+class DANCE_OT_prog_move(bpy.types.Operator):
+    """Move the highlighted step earlier or later"""
+    bl_idname = "dance.prog_move"
+    bl_label = "Move step"
+    bl_options = {"REGISTER", "UNDO"}
+    direction: IntProperty(default=-1)
+
+    def execute(self, context):
+        ob = coached(context)
+        coach = ob.dance_coach if ob else None
+        if coach is None:
+            return {"CANCELLED"}
+        i, j = coach.progression_index, coach.progression_index + self.direction
+        if not 0 <= j < len(coach.progression):
+            return {"CANCELLED"}
+        coach.progression.move(i, j)
+        coach.progression_index = j
+        return {"FINISHED"}
+
+
+class DANCE_OT_select_dancer(bpy.types.Operator):
+    """Coach this dancer"""
+    bl_idname = "dance.select_dancer"
+    bl_label = "Select dancer"
+    name: bpy.props.StringProperty()
+
+    def execute(self, context):
+        ob = context.scene.objects.get(self.name)
+        if ob is None:
+            return {"CANCELLED"}
+        if context.mode != "OBJECT" and context.active_object is not ob:
+            bpy.ops.object.mode_set(mode="OBJECT")
+        for o in context.view_layer.objects:
+            o.select_set(o is ob)
+        context.view_layer.objects.active = ob
+        return {"FINISHED"}
+
+
+class DANCE_UL_progression(bpy.types.UIList):
+    def draw_item(self, context, layout, data, item, icon, active_data, active_propname, index):
+        row = layout.row(align=True)
+        row.label(text=f"{index + 1}.")
+        row.prop(item, "move", text="")
+        row.prop(item, "blend", text="", icon="LINKED" if item.blend != "NONE" else "BLANK1")
 
 
 class DANCE_OT_music(bpy.types.Operator):
@@ -573,14 +879,20 @@ class DANCE_OT_choreograph(bpy.types.Operator):
             self.report({"ERROR"}, "needs two HAnim dancers")
             return {"CANCELLED"}
         music = json.loads(scene.get("dance_music", "{}") or "{}")
-        plan = choreograph(scene, dancers[0], dancers[1], music.get("first_beat_s", 0.0), self.seed)
+        plans = choreograph(scene, dancers[0], dancers[1], music.get("first_beat_s", 0.0), self.seed)
         for ob in dancers:
             with context.temp_override(active_object=ob, object=ob, selected_objects=[ob]):
                 bpy.ops.dance.foot_lock()
-        scene["dance_plan"] = json.dumps(plan)
+        frames = list(range(scene.frame_start, scene.frame_end + 1))
+        scene["dance_plan"] = json.dumps(plans)
+        report = {}
+        for ob in dancers:
+            info = insights(ob, plans[ob.name], frames)
+            info["advice"] = advice(info, ob.dance_coach)
+            report[ob.name] = info
+        scene["dance_insights"] = json.dumps(report)
         scene.frame_set(scene.frame_start)
-        self.report({"INFO"}, f"{len(plan)} moves over {len({p for p, *_ in plan})} phrases for {dancers[0].name} "
-                              f"and {dancers[1].name}")
+        self.report({"INFO"}, "; ".join(f"{name}: {len(plan)} moves" for name, plan in plans.items()))
         return {"FINISHED"}
 
 
@@ -651,6 +963,7 @@ class DANCE_PT_workshop(bpy.types.Panel):
                            f"{'' if info.get('confident') else ' (not confident)'}")
         col.operator("dance.choreograph", icon="OUTLINER_OB_ARMATURE")
         col.operator("dance.preview", icon="RENDER_ANIMATION")
+        self.draw_coach(context)
         self.layout.separator()
         col = self.layout.column(align=True)
         col.prop(s, "dance_bpm")
@@ -675,8 +988,63 @@ class DANCE_PT_workshop(bpy.types.Panel):
         if last:
             col.label(text=f"last check: {last[:60]}")
 
+    def draw_coach(self, context):
+        s = context.scene
+        box = self.layout.box()
+        row = box.row(align=True)
+        row.label(text="Coach", icon="COMMUNITY")
+        for o in sorted((o for o in s.objects if o.type == "ARMATURE"), key=lambda o: o.name):
+            row.operator("dance.select_dancer", text=o.name.split("_")[0].split(".")[0],
+                         depress=o is context.active_object).name = o.name
+        ob = coached(context)
+        if ob is None:
+            box.label(text="select Ada or Rex to coach them")
+            return
+        coach = ob.dance_coach
+        row = box.row(align=True)
+        row.prop(coach, "pointer", text="", icon="OUTLINER_DATA_SPEAKER")
+        row.operator("dance.coach", text="", icon="PLAY")
+        heard = ob.get("dance_heard")
+        if heard:
+            col = box.column(align=True)
+            for part in heard.split("; "):
+                col.label(text=part, icon="CHECKMARK")
+        box.label(text="Progression (opens the routine, in order)")
+        row = box.row()
+        row.template_list("DANCE_UL_progression", "", coach, "progression", coach, "progression_index", rows=3)
+        side = row.column(align=True)
+        side.operator("dance.prog_add", text="", icon="ADD")
+        side.operator("dance.prog_remove", text="", icon="REMOVE")
+        side.separator()
+        side.operator("dance.prog_move", text="", icon="TRIA_UP").direction = -1
+        side.operator("dance.prog_move", text="", icon="TRIA_DOWN").direction = 1
+        box.label(text="add uses the Move picked below; Blend takes the arms from a second move")
+        head = box.row()
+        head.prop(coach, "show_more", text="Sliders", icon="TRIA_DOWN" if coach.show_more else "TRIA_RIGHT",
+                  emboss=False)
+        head.operator("dance.coach_reset", text="", icon="LOOP_BACK")
+        if coach.show_more:
+            grid = box.grid_flow(columns=2, align=True)
+            for f in FAMILY_NAMES:
+                grid.prop(coach, f"w_{f}", slider=True)
+            col = box.column(align=True)
+            for name in ("energy", "follow", "pocket_ms", "smooth", "pops", "locks"):
+                col.prop(coach, name, slider=name in ("energy", "follow", "smooth"))
+        report = json.loads(s.get("dance_insights", "{}") or "{}").get(ob.name)
+        if report:
+            col = box.column(align=True)
+            col.label(text="Insights (last choreograph)", icon="INFO")
+            col.label(text=f"{report['moves']} moves, energy {report['energy']}")
+            col.label(text="mix " + ", ".join(f"{f} {n}%" for f, n in report["mix"].items()))
+            col.label(text=f"pops {report['pops']}, locks {report['locks']}")
+            col.label(text="slide " + ", ".join(f"{k} {v}" for k, v in report["foot_slide_mm_per_frame"].items())
+                           + " mm/frame")
+            for tip in report.get("advice", []):
+                col.label(text=tip, icon="LIGHT")
 
-CLASSES = (DANCE_OT_music, DANCE_OT_choreograph, DANCE_OT_preview, DANCE_OT_perform, DANCE_OT_pop, DANCE_OT_lock, DANCE_OT_foot_lock, DANCE_OT_check, DANCE_PT_workshop)
+
+CLASSES = (DanceProgressionItem, DanceCoach, DANCE_OT_coach, DANCE_OT_coach_reset, DANCE_OT_prog_add,
+           DANCE_OT_prog_remove, DANCE_OT_prog_move, DANCE_OT_select_dancer, DANCE_UL_progression, DANCE_OT_music, DANCE_OT_choreograph, DANCE_OT_preview, DANCE_OT_perform, DANCE_OT_pop, DANCE_OT_lock, DANCE_OT_foot_lock, DANCE_OT_check, DANCE_PT_workshop)
 
 
 def register():
@@ -688,8 +1056,10 @@ def register():
                                                                update=_show_detail)
     for c in CLASSES:
         bpy.utils.register_class(c)
+    bpy.types.Object.dance_coach = bpy.props.PointerProperty(type=DanceCoach)
 
 
 def unregister():
+    del bpy.types.Object.dance_coach
     for c in reversed(CLASSES):
         bpy.utils.unregister_class(c)

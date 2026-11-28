@@ -116,6 +116,18 @@ def verify(path):
     print("[workshop] verify", json.dumps(report))
 
 
+def coach_example(dancers):
+    """Ada gets pointers in plain words; Rex gets a progression with two blends (legs of one move, arms of another)."""
+    ada = next(o for o in dancers if o.name.startswith("Ada"))
+    rex = next(o for o in dancers if o.name.startswith("Rex"))
+    ada.dance_coach.pointer = "more arms, pop more, laid back, smooth"
+    ada["dance_heard"] = "; ".join(dw.apply_pointers(ada.dance_coach, ada.dance_coach.pointer))
+    for move, blend in (("check_in", "NONE"), ("skate", "arm_wave"), ("running_man", "NONE"), ("two_step", "point")):
+        item = rex.dance_coach.progression.add()
+        item.move, item.blend = move, blend
+    ada.dance_coach.show_more = rex.dance_coach.show_more = True
+
+
 def open_window():
     """The import runs once the window exists: x3d-blender-io's HAnimHumanoid import switches the armature into Edit
     Mode through an operator, which needs a window context (a script run before the window has none)."""
@@ -135,6 +147,8 @@ def open_window():
         scene.frame_set(1)
         if MUSIC:                                             # the whole show: song, beat, both dancers, foot lock
             dw.load_music(scene, MUSIC)
+            if "--coach-demo" in ARGS:                       # a worked example in the Coach box: change it and re-run
+                coach_example(dancers)
             with bpy.context.temp_override(window=win, area=area, region=region, active_object=ada, object=ada,
                                            selected_objects=dancers):
                 bpy.ops.dance.choreograph(seed=1)
@@ -196,21 +210,40 @@ def open_window():
 import math  # noqa: E402  (verify uses it)
 
 def verify_choreo(path):
-    """The whole pipeline headless: song -> beat -> both dancers choreographed -> foot lock -> the kit's checks."""
+    """The whole pipeline headless: song -> beat -> both dancers choreographed -> foot lock -> the kit's checks.
+    Twice on the same seed: as they come, then coached (Ada gets pointers, Rex a progression with a blend), so the
+    difference between the two runs is the coaching."""
     scene, dancers, result = stage()
     info = dw.load_music(scene, MUSIC)
     scene.dance_pop_strength = 0.18
-    with bpy.context.temp_override(active_object=dancers[0], object=dancers[0], selected_objects=dancers):
-        res = bpy.ops.dance.choreograph(seed=1)
+    ada = next(o for o in dancers if o.name.startswith("Ada"))
+    rex = next(o for o in dancers if o.name.startswith("Rex"))
     frames = list(range(scene.frame_start, scene.frame_end + 1))
-    plan = json.loads(scene["dance_plan"])
-    report = {"music": {k: v for k, v in info.items() if k != "beats"}, "choreograph": sorted(res),
-              "moves": len(plan), "phrases": len({p for p, *_ in plan}),
-              "plan_head": plan[:10], "families": sorted({m["family"] for m in dw.MOVES if m["id"] in {x[2] for x in plan}}),
-              "foot_slide_mm_per_frame": {o.name: dw.foot_slide_mm(o, frames) for o in dancers},
-              "limit": dw.LIMITS.get("slide_mm_per_frame")}
+
+    def run():
+        with bpy.context.temp_override(active_object=dancers[0], object=dancers[0], selected_objects=dancers):
+            res = bpy.ops.dance.choreograph(seed=1)
+        return sorted(res), json.loads(scene["dance_plan"]), json.loads(scene["dance_insights"])
+
+    report = {"music": {k: v for k, v in info.items() if k != "beats"}, "limit": dw.LIMITS.get("slide_mm_per_frame")}
+    res, plans, ins = run()
+    report["baseline"] = {"choreograph": res, "insights": ins}
+    ada.dance_coach.pointer = "more arms, pop more, laid back, smooth"
+    with bpy.context.temp_override(active_object=ada, object=ada, selected_objects=[ada]):
+        report["ada_heard"] = [sorted(bpy.ops.dance.coach()), ada.get("dance_heard")]
+    for move, blend in (("check_in", "NONE"), ("skate", "arm_wave"), ("running_man", "NONE"), ("two_step", "point")):
+        item = rex.dance_coach.progression.add()
+        item.move, item.blend = move, blend
+    res, plans, ins = run()
+    report["coached"] = {"choreograph": res, "insights": ins,
+                         "rex_opening": plans[rex.name][:5], "ada_head": plans[ada.name][:8]}
+    # the progression is what Rex opens with, in order, blends named
+    want = ["check_in", "skate+arm_wave", "running_man", "two_step+point"]
+    report["rex_progression_followed"] = [p[2] for p in plans[rex.name][:4]] == want
+    report["foot_slide_ok"] = all(max(v["foot_slide_mm_per_frame"].values()) <= report["limit"]
+                                  for run_ in ("baseline", "coached") for v in report[run_]["insights"].values())
     Path(path).write_text(json.dumps(report, indent=1))
-    print("[workshop] choreo", json.dumps({k: v for k, v in report.items() if k != "plan_head"}))
+    print("[workshop] choreo", json.dumps(report))
 
 
 if CHOREO:
