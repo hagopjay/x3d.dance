@@ -1,0 +1,5366 @@
+{
+ "standard": "ISO/IEC 19774-1:2019 HAnim 2.0 (Annex A suggested values)",
+ "units": "metres, +Y up, figure faces +Z, +X is the figure's left",
+ "counts": {
+  "joints": 146,
+  "segments": 146,
+  "sites": 118,
+  "loa_joints": {
+   "1": 18,
+   "2": 71,
+   "3": 94,
+   "4": 146
+  },
+  "loa_segments": {
+   "1": 13,
+   "2": 58,
+   "3": 75,
+   "4": 119
+  }
+ },
+ "enumerations": {
+  "joints": [
+   "humanoid_root",
+   "sacroiliac",
+   "l_hip",
+   "l_knee",
+   "l_talocrural",
+   "l_talocalcaneonavicular",
+   "l_cuneonavicular_1",
+   "l_tarsometatarsal_1",
+   "l_metatarsophalangeal_1",
+   "l_tarsal_interphalangeal_1",
+   "l_cuneonavicular_2",
+   "l_tarsometatarsal_2",
+   "l_metatarsophalangeal_2",
+   "l_tarsal_proximal_interphalangeal_2",
+   "l_tarsal_distal_interphalangeal_2",
+   "l_cuneonavicular_3",
+   "l_tarsometatarsal_3",
+   "l_metatarsophalangeal_3",
+   "l_tarsal_proximal_interphalangeal_3",
+   "l_tarsal_distal_interphalangeal_3",
+   "l_calcaneocuboid",
+   "l_transversetarsal",
+   "l_tarsometatarsal_4",
+   "l_metatarsophalangeal_4",
+   "l_tarsal_proximal_interphalangeal_4",
+   "l_tarsal_distal_interphalangeal_4",
+   "l_tarsometatarsal_5",
+   "l_metatarsophalangeal_5",
+   "l_tarsal_proximal_interphalangeal_5",
+   "l_tarsal_distal_interphalangeal_5",
+   "r_hip",
+   "r_knee",
+   "r_talocrural",
+   "r_talocalcaneonavicular",
+   "r_cuneonavicular_1",
+   "r_tarsometatarsal_1",
+   "r_metatarsophalangeal_1",
+   "r_tarsal_interphalangeal_1",
+   "r_cuneonavicular_2",
+   "r_tarsometatarsal_2",
+   "r_metatarsophalangeal_2",
+   "r_tarsal_proximal_interphalangeal_2",
+   "r_tarsal_distal_interphalangeal_2",
+   "r_cuneonavicular_3",
+   "r_tarsometatarsal_3",
+   "r_metatarsophalangeal_3",
+   "r_tarsal_proximal_interphalangeal_3",
+   "r_tarsal_distal_interphalangeal_3",
+   "r_calcaneocuboid",
+   "r_transversetarsal",
+   "r_tarsometatarsal_4",
+   "r_metatarsophalangeal_4",
+   "r_tarsal_proximal_interphalangeal_4",
+   "r_tarsal_distal_interphalangeal_4",
+   "r_tarsometatarsal_5",
+   "r_metatarsophalangeal_5",
+   "r_tarsal_proximal_interphalangeal_5",
+   "r_tarsal_distal_interphalangeal_5",
+   "vl5",
+   "vl4",
+   "vl3",
+   "vl2",
+   "vl1",
+   "vt12",
+   "vt11",
+   "vt10",
+   "vt9",
+   "vt8",
+   "vt7",
+   "vt6",
+   "vt5",
+   "vt4",
+   "vt3",
+   "vt2",
+   "vt1",
+   "vc7",
+   "vc6",
+   "vc5",
+   "vc4",
+   "vc3",
+   "vc2",
+   "vc1",
+   "skullbase",
+   "l_eyelid_joint",
+   "r_eyelid_joint",
+   "l_eyeball_joint",
+   "r_eyeball_joint",
+   "l_eyebrow_joint",
+   "r_eyebrow_joint",
+   "temporomandibular",
+   "l_sternoclavicular",
+   "l_acromioclavicular",
+   "l_shoulder",
+   "l_elbow",
+   "l_radiocarpal",
+   "l_midcarpal_1",
+   "l_carpometacarpal_1",
+   "l_metacarpophalangeal_1",
+   "l_carpal_interphalangeal_1",
+   "l_midcarpal_2",
+   "l_carpometacarpal_2",
+   "l_metacarpophalangeal_2",
+   "l_carpal_proximal_interphalangeal_2",
+   "l_carpal_distal_interphalangeal_2",
+   "l_midcarpal_3",
+   "l_carpometacarpal_3",
+   "l_metacarpophalangeal_3",
+   "l_carpal_proximal_interphalangeal_3",
+   "l_carpal_distal_interphalangeal_3",
+   "l_midcarpal_4_5",
+   "l_carpometacarpal_4",
+   "l_metacarpophalangeal_4",
+   "l_carpal_proximal_interphalangeal_4",
+   "l_carpal_distal_interphalangeal_4",
+   "l_carpometacarpal_5",
+   "l_metacarpophalangeal_5",
+   "l_carpal_proximal_interphalangeal_5",
+   "l_carpal_distal_interphalangeal_5",
+   "r_sternoclavicular",
+   "r_acromioclavicular",
+   "r_shoulder",
+   "r_elbow",
+   "r_radiocarpal",
+   "r_midcarpal_1",
+   "r_carpometacarpal_1",
+   "r_metacarpophalangeal_1",
+   "r_carpal_interphalangeal_1",
+   "r_midcarpal_2",
+   "r_carpometacarpal_2",
+   "r_metacarpophalangeal_2",
+   "r_carpal_proximal_interphalangeal_2",
+   "r_carpal_distal_interphalangeal_2",
+   "r_midcarpal_3",
+   "r_carpometacarpal_3",
+   "r_metacarpophalangeal_3",
+   "r_carpal_proximal_interphalangeal_3",
+   "r_carpal_distal_interphalangeal_3",
+   "r_midcarpal_4_5",
+   "r_carpometacarpal_4",
+   "r_metacarpophalangeal_4",
+   "r_carpal_proximal_interphalangeal_4",
+   "r_carpal_distal_interphalangeal_4",
+   "r_carpometacarpal_5",
+   "r_metacarpophalangeal_5",
+   "r_carpal_proximal_interphalangeal_5",
+   "r_carpal_distal_interphalangeal_5"
+  ],
+  "segments": [
+   "sacrum",
+   "pelvis",
+   "l_thigh",
+   "l_calf",
+   "l_talus",
+   "l_navicular",
+   "l_cuneiform_1",
+   "l_metatarsal_1",
+   "l_tarsal_proximal_phalanx_1",
+   "l_tarsal_distal_phalanx_1",
+   "l_cuneiform_2",
+   "l_metatarsal_2",
+   "l_tarsal_proximal_phalanx_2",
+   "l_tarsal_middle_phalanx_2",
+   "l_tarsal_distal_phalanx_2",
+   "l_cuneiform_3",
+   "l_metatarsal_3",
+   "l_tarsal_proximal_phalanx_3",
+   "l_tarsal_middle_phalanx_3",
+   "l_tarsal_distal_phalanx_3",
+   "l_calcaneus",
+   "l_cuboid",
+   "l_metatarsal_4",
+   "l_tarsal_proximal_phalanx_4",
+   "l_tarsal_middle_phalanx_4",
+   "l_tarsal_distal_phalanx_4",
+   "l_metatarsal_5",
+   "l_tarsal_proximal_phalanx_5",
+   "l_tarsal_middle_phalanx_5",
+   "l_tarsal_distal_phalanx_5",
+   "r_thigh",
+   "r_calf",
+   "r_talus",
+   "r_navicular",
+   "r_cuneiform_1",
+   "r_metatarsal_1",
+   "r_tarsal_proximal_phalanx_1",
+   "r_tarsal_distal_phalanx_1",
+   "r_cuneiform_2",
+   "r_metatarsal_2",
+   "r_tarsal_proximal_phalanx_2",
+   "r_tarsal_middle_phalanx_2",
+   "r_tarsal_distal_phalanx_2",
+   "r_cuneiform_3",
+   "r_metatarsal_3",
+   "r_tarsal_proximal_phalanx_3",
+   "r_tarsal_middle_phalanx_3",
+   "r_tarsal_distal_phalanx_3",
+   "r_calcaneus",
+   "r_cuboid",
+   "r_metatarsal_4",
+   "r_tarsal_proximal_phalanx_4",
+   "r_tarsal_middle_phalanx_4",
+   "r_tarsal_distal_phalanx_4",
+   "r_metatarsal_5",
+   "r_tarsal_proximal_phalanx_5",
+   "r_tarsal_middle_phalanx_5",
+   "r_tarsal_distal_phalanx_5",
+   "l5",
+   "l4",
+   "l3",
+   "l2",
+   "l1",
+   "t12",
+   "t11",
+   "t10",
+   "t9",
+   "t8",
+   "t7",
+   "t6",
+   "t5",
+   "t4",
+   "t3",
+   "t2",
+   "t1",
+   "c7",
+   "c6",
+   "c5",
+   "c4",
+   "c3",
+   "c2",
+   "c1",
+   "skull",
+   "l_eyelid",
+   "r_eyelid",
+   "l_eyeball",
+   "r_eyeball",
+   "l_eyebrow",
+   "r_eyebrow",
+   "jaw",
+   "l_clavicle",
+   "l_scapula",
+   "l_upperarm",
+   "l_forearm",
+   "l_carpal",
+   "l_trapezium",
+   "l_metacarpal_1",
+   "l_carpal_proximal_phalanx_1",
+   "l_carpal_distal_phalanx_1",
+   "l_trapezoid",
+   "l_metacarpal_2",
+   "l_carpal_proximal_phalanx_2",
+   "l_carpal_middle_phalanx_2",
+   "l_carpal_distal_phalanx_2",
+   "l_capitate",
+   "l_metacarpal_3",
+   "l_carpal_proximal_phalanx_3",
+   "l_carpal_middle_phalanx_3",
+   "l_carpal_distal_phalanx_3",
+   "l_hamate",
+   "l_metacarpal_4",
+   "l_carpal_proximal_phalanx_4",
+   "l_carpal_middle_phalanx_4",
+   "l_carpal_distal_phalanx_4",
+   "l_metacarpal_5",
+   "l_carpal_proximal_phalanx_5",
+   "l_carpal_middle_phalanx_5",
+   "l_carpal_distal_phalanx_5",
+   "r_clavicle",
+   "r_scapula",
+   "r_upperarm",
+   "r_forearm",
+   "r_carpal",
+   "r_trapezium",
+   "r_metacarpal_1",
+   "r_carpal_proximal_phalanx_1",
+   "r_carpal_distal_phalanx_1",
+   "r_trapezoid",
+   "r_metacarpal_2",
+   "r_carpal_proximal_phalanx_2",
+   "r_carpal_middle_phalanx_2",
+   "r_carpal_distal_phalanx_2",
+   "r_capitate",
+   "r_metacarpal_3",
+   "r_carpal_proximal_phalanx_3",
+   "r_carpal_middle_phalanx_3",
+   "r_carpal_distal_phalanx_3",
+   "r_hamate",
+   "r_metacarpal_4",
+   "r_carpal_proximal_phalanx_4",
+   "r_carpal_middle_phalanx_4",
+   "r_carpal_distal_phalanx_4",
+   "r_metacarpal_5",
+   "r_carpal_proximal_phalanx_5",
+   "r_carpal_middle_phalanx_5",
+   "r_carpal_distal_phalanx_5"
+  ],
+  "featurePoints": [
+   "skull_vertex",
+   "glabella",
+   "sellion",
+   "l_infraorbitale",
+   "l_tragion",
+   "l_gonion",
+   "r_infraorbitale",
+   "r_tragion",
+   "r_gonion",
+   "supramenton",
+   "cervicale",
+   "adams_apple",
+   "suprasternale",
+   "substernale",
+   "l_clavicle",
+   "l_acromion",
+   "l_axilla_proximal",
+   "l_axilla_distal",
+   "l_axilla_posterior_folds",
+   "r_clavicle",
+   "r_acromion",
+   "r_axilla_proximal",
+   "r_axilla_distal",
+   "r_axilla_posterior_folds",
+   "spine_1_middle_back",
+   "spine_2_lower_back",
+   "waist_preferred_anterior",
+   "waist_preferred_posterior",
+   "l_rib10",
+   "l_thelion",
+   "r_rib10",
+   "r_thelion",
+   "l_asis",
+   "l_iliocristale",
+   "l_psis",
+   "r_asis",
+   "r_iliocristale",
+   "r_psis",
+   "crotch",
+   "l_femoral_lateral_epicondyle",
+   "l_femoral_medial_epicondyle",
+   "l_suprapatella",
+   "l_trochanterion",
+   "r_femoral_lateral_epicondyle",
+   "r_femoral_medial_epicondyle",
+   "r_suprapatella",
+   "r_trochanterion",
+   "l_tibiale",
+   "l_medial_malleolus",
+   "l_lateral_malleolus",
+   "l_sphyrion",
+   "r_tibiale",
+   "r_medial_malleolus",
+   "r_lateral_malleolus",
+   "r_sphyrion",
+   "l_metatarsal_phalanx_1",
+   "l_metatarsal_phalanx_5",
+   "l_dactylion",
+   "l_calcaneus_posterior",
+   "r_metatarsal_phalanx_1",
+   "r_metatarsal_phalanx_5",
+   "r_dactylion",
+   "r_calcaneus_posterior",
+   "l_humeral_lateral_epicondyle",
+   "l_humeral_medial_epicondyle",
+   "l_olecranon",
+   "r_humeral_lateral_epicondyle",
+   "r_humeral_medial_epicondyle",
+   "r_olecranon",
+   "l_radiale",
+   "l_ulnar_styloid",
+   "l_radial_styloid",
+   "r_radiale",
+   "r_ulnar_styloid",
+   "r_radial_styloid",
+   "l_metacarpal_phalanx_2",
+   "l_metacarpal_phalanx_3",
+   "l_metacarpal_phalanx_5",
+   "r_metacarpal_phalanx_2",
+   "r_metacarpal_phalanx_3",
+   "r_metacarpal_phalanx_5",
+   "nuchale",
+   "l_neck_base",
+   "r_neck_base",
+   "navel",
+   "l_ectocanthus",
+   "r_ectocanthus",
+   "menton",
+   "mesosternale",
+   "opisthocranion",
+   "l_knee_crease",
+   "r_knee_crease",
+   "rear_center_midsagittal_plane",
+   "buttocks_standing_wall_contact_point",
+   "l_chest_midsagittal_plane",
+   "r_chest_midsagittal_plane",
+   "l_bideltoid",
+   "r_bideltoid",
+   "l_carpal_distal_phalanx_1",
+   "l_carpal_distal_phalanx_2",
+   "l_carpal_distal_phalanx_3",
+   "l_carpal_distal_phalanx_4",
+   "l_carpal_distal_phalanx_5",
+   "r_carpal_distal_phalanx_1",
+   "r_carpal_distal_phalanx_2",
+   "r_carpal_distal_phalanx_3",
+   "r_carpal_distal_phalanx_4",
+   "r_carpal_distal_phalanx_5",
+   "l_tarsal_distal_phalanx_1",
+   "l_tarsal_distal_phalanx_2",
+   "l_tarsal_distal_phalanx_3",
+   "l_tarsal_distal_phalanx_4",
+   "l_tarsal_distal_phalanx_5",
+   "r_tarsal_distal_phalanx_1",
+   "r_tarsal_distal_phalanx_2",
+   "r_tarsal_distal_phalanx_3",
+   "r_tarsal_distal_phalanx_4",
+   "r_tarsal_distal_phalanx_5"
+  ]
+ },
+ "joints": [
+  {
+   "name": "humanoid_root",
+   "parent": null,
+   "spec_center": [
+    0.0,
+    0.824,
+    0.0277
+   ],
+   "center": [
+    0.0,
+    0.824,
+    0.0277
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "sacroiliac",
+   "parent": "humanoid_root",
+   "spec_center": [
+    0.0,
+    0.9149,
+    0.0016
+   ],
+   "center": [
+    0.0,
+    0.9149,
+    0.0016
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_hip",
+   "parent": "sacroiliac",
+   "spec_center": [
+    0.0961,
+    0.9124,
+    -0.0001
+   ],
+   "center": [
+    0.0961,
+    0.9124,
+    -0.0001
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_knee",
+   "parent": "l_hip",
+   "spec_center": [
+    0.104,
+    0.4867,
+    0.0308
+   ],
+   "center": [
+    0.104,
+    0.4867,
+    0.0308
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_talocrural",
+   "parent": "l_knee",
+   "spec_center": [
+    0.1101,
+    0.0656,
+    -0.0736
+   ],
+   "center": [
+    0.1101,
+    0.0656,
+    -0.0736
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_talocalcaneonavicular",
+   "parent": "l_talocrural",
+   "spec_center": [
+    0.0781,
+    0.0283,
+    -0.097
+   ],
+   "center": [
+    0.0781,
+    0.0283,
+    -0.1218
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_cuneonavicular_1",
+   "parent": "l_talocalcaneonavicular",
+   "spec_center": [
+    0.0672,
+    0.0235,
+    -0.0835
+   ],
+   "center": [
+    0.0672,
+    0.0235,
+    -0.094
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsometatarsal_1",
+   "parent": "l_cuneonavicular_1",
+   "spec_center": [
+    0.0644,
+    0.0147,
+    -0.0577
+   ],
+   "center": [
+    0.0644,
+    0.0147,
+    -0.0408
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_metatarsophalangeal_1",
+   "parent": "l_tarsometatarsal_1",
+   "spec_center": [
+    0.0619,
+    0.0059,
+    -0.0083
+   ],
+   "center": [
+    0.0619,
+    0.0059,
+    0.061
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_interphalangeal_1",
+   "parent": "l_metatarsophalangeal_1",
+   "spec_center": [
+    0,
+    0,
+    0
+   ],
+   "center": [
+    0.0619,
+    0.0039,
+    0.1104
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_cuneonavicular_2",
+   "parent": "l_talocalcaneonavicular",
+   "spec_center": [
+    0.0812,
+    0.025,
+    -0.0805
+   ],
+   "center": [
+    0.0812,
+    0.025,
+    -0.0878
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsometatarsal_2",
+   "parent": "l_cuneonavicular_2",
+   "spec_center": [
+    0.08,
+    0.0175,
+    -0.0608
+   ],
+   "center": [
+    0.08,
+    0.0175,
+    -0.0472
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 2
+  },
+  {
+   "name": "l_metatarsophalangeal_2",
+   "parent": "l_tarsometatarsal_2",
+   "spec_center": [
+    0.0824,
+    0.0064,
+    -0.004
+   ],
+   "center": [
+    0.0824,
+    0.0064,
+    0.0698
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 1
+  },
+  {
+   "name": "l_tarsal_proximal_interphalangeal_2",
+   "parent": "l_metatarsophalangeal_2",
+   "spec_center": [
+    0.0841,
+    0.0041,
+    0.0121
+   ],
+   "center": [
+    0.0841,
+    0.0041,
+    0.103
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_distal_interphalangeal_2",
+   "parent": "l_tarsal_proximal_interphalangeal_2",
+   "spec_center": [
+    0.0841,
+    0.0013,
+    0.0216
+   ],
+   "center": [
+    0.0841,
+    0.0013,
+    0.1226
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 2
+  },
+  {
+   "name": "l_cuneonavicular_3",
+   "parent": "l_talocalcaneonavicular",
+   "spec_center": [
+    0.0928,
+    0.0248,
+    -0.0821
+   ],
+   "center": [
+    0.0928,
+    0.0248,
+    -0.0911
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsometatarsal_3",
+   "parent": "l_cuneonavicular_3",
+   "spec_center": [
+    0.0944,
+    0.0175,
+    -0.0625
+   ],
+   "center": [
+    0.0944,
+    0.0175,
+    -0.0507
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_metatarsophalangeal_3",
+   "parent": "l_tarsometatarsal_3",
+   "spec_center": [
+    0.0963,
+    0.0065,
+    -0.0065
+   ],
+   "center": [
+    0.0963,
+    0.0065,
+    0.0647
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_proximal_interphalangeal_3",
+   "parent": "l_metatarsophalangeal_3",
+   "spec_center": [
+    0.0987,
+    0.0034,
+    0.0086
+   ],
+   "center": [
+    0.0987,
+    0.0034,
+    0.0958
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_distal_interphalangeal_3",
+   "parent": "l_tarsal_proximal_interphalangeal_3",
+   "spec_center": [
+    0.1002,
+    0.0013,
+    0.0178
+   ],
+   "center": [
+    0.1002,
+    0.0013,
+    0.1148
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_calcaneocuboid",
+   "parent": "l_talocrural",
+   "spec_center": [
+    0.0889,
+    0.0494,
+    -0.1278
+   ],
+   "center": [
+    0.0889,
+    0.0494,
+    -0.1853
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_transversetarsal",
+   "parent": "l_calcaneocuboid",
+   "spec_center": [
+    0.1105,
+    0.0267,
+    -0.0998
+   ],
+   "center": [
+    0.1105,
+    0.0267,
+    -0.1276
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsometatarsal_4",
+   "parent": "l_transversetarsal",
+   "spec_center": [
+    0.1063,
+    0.016,
+    -0.0634
+   ],
+   "center": [
+    0.1063,
+    0.016,
+    -0.0526
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_metatarsophalangeal_4",
+   "parent": "l_tarsometatarsal_4",
+   "spec_center": [
+    0.1097,
+    0.0058,
+    -0.0107
+   ],
+   "center": [
+    0.1097,
+    0.0058,
+    0.056
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_proximal_interphalangeal_4",
+   "parent": "l_metatarsophalangeal_4",
+   "spec_center": [
+    0.114,
+    0.0037,
+    0.0044
+   ],
+   "center": [
+    0.114,
+    0.0037,
+    0.0872
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_distal_interphalangeal_4",
+   "parent": "l_tarsal_proximal_interphalangeal_4",
+   "spec_center": [
+    0.1155,
+    0.0008,
+    0.0118
+   ],
+   "center": [
+    0.1155,
+    0.0008,
+    0.1024
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsometatarsal_5",
+   "parent": "l_transversetarsal",
+   "spec_center": [
+    0.1206,
+    0.0124,
+    -0.0671
+   ],
+   "center": [
+    0.1206,
+    0.0124,
+    -0.0602
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_metatarsophalangeal_5",
+   "parent": "l_tarsometatarsal_5",
+   "spec_center": [
+    0.1239,
+    0.0051,
+    -0.0153
+   ],
+   "center": [
+    0.1239,
+    0.0051,
+    0.0466
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_proximal_interphalangeal_5",
+   "parent": "l_metatarsophalangeal_5",
+   "spec_center": [
+    0.1262,
+    0.0023,
+    -0.0077
+   ],
+   "center": [
+    0.1262,
+    0.0023,
+    0.0622
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "l_tarsal_distal_interphalangeal_5",
+   "parent": "l_tarsal_proximal_interphalangeal_5",
+   "spec_center": [
+    0.1271,
+    0.0,
+    0.0
+   ],
+   "center": [
+    0.1271,
+    0.0,
+    0.0781
+   ],
+   "center_source": "R3:foot-stretch-k=2.061",
+   "loa": 4
+  },
+  {
+   "name": "r_hip",
+   "parent": "sacroiliac",
+   "spec_center": [
+    -0.095,
+    0.9171,
+    0.0029
+   ],
+   "center": [
+    -0.095,
+    0.9171,
+    0.0029
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "r_knee",
+   "parent": "r_hip",
+   "spec_center": [
+    -0.0867,
+    0.4913,
+    0.0318
+   ],
+   "center": [
+    -0.0867,
+    0.4913,
+    0.0318
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "r_talocrural",
+   "parent": "r_knee",
+   "spec_center": [
+    -0.0801,
+    0.0712,
+    -0.0766
+   ],
+   "center": [
+    -0.0801,
+    0.0712,
+    -0.0766
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "r_talocalcaneonavicular",
+   "parent": "r_talocrural",
+   "spec_center": [
+    -0.0781,
+    0.0283,
+    -0.097
+   ],
+   "center": [
+    -0.0781,
+    0.0283,
+    -0.118
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_cuneonavicular_1",
+   "parent": "r_talocalcaneonavicular",
+   "spec_center": [
+    -0.0672,
+    0.0235,
+    -0.0835
+   ],
+   "center": [
+    -0.0672,
+    0.0235,
+    -0.0906
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsometatarsal_1",
+   "parent": "r_cuneonavicular_1",
+   "spec_center": [
+    -0.0644,
+    0.0147,
+    -0.0577
+   ],
+   "center": [
+    -0.0644,
+    0.0147,
+    -0.0383
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_metatarsophalangeal_1",
+   "parent": "r_tarsometatarsal_1",
+   "spec_center": [
+    -0.0619,
+    0.0059,
+    -0.0083
+   ],
+   "center": [
+    -0.0619,
+    0.0059,
+    0.0619
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_interphalangeal_1",
+   "parent": "r_metatarsophalangeal_1",
+   "spec_center": [
+    0,
+    0,
+    0
+   ],
+   "center": [
+    -0.0619,
+    0.0039,
+    0.1106
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_cuneonavicular_2",
+   "parent": "r_talocalcaneonavicular",
+   "spec_center": [
+    -0.0812,
+    0.025,
+    -0.0805
+   ],
+   "center": [
+    -0.0812,
+    0.025,
+    -0.0845
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsometatarsal_2",
+   "parent": "r_cuneonavicular_2",
+   "spec_center": [
+    -0.08,
+    0.0175,
+    -0.0608
+   ],
+   "center": [
+    -0.08,
+    0.0175,
+    -0.0445
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 2
+  },
+  {
+   "name": "r_metatarsophalangeal_2",
+   "parent": "r_tarsometatarsal_2",
+   "spec_center": [
+    -0.0823,
+    0.0064,
+    -0.004
+   ],
+   "center": [
+    -0.0823,
+    0.0064,
+    0.0707
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 1
+  },
+  {
+   "name": "r_tarsal_proximal_interphalangeal_2",
+   "parent": "r_metatarsophalangeal_2",
+   "spec_center": [
+    -0.0841,
+    0.0041,
+    0.0121
+   ],
+   "center": [
+    -0.0841,
+    0.0041,
+    0.1033
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_distal_interphalangeal_2",
+   "parent": "r_tarsal_proximal_interphalangeal_2",
+   "spec_center": [
+    -0.0841,
+    0.0013,
+    0.0216
+   ],
+   "center": [
+    -0.0841,
+    0.0013,
+    0.1226
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 2
+  },
+  {
+   "name": "r_cuneonavicular_3",
+   "parent": "r_talocalcaneonavicular",
+   "spec_center": [
+    -0.0928,
+    0.0248,
+    -0.0821
+   ],
+   "center": [
+    -0.0928,
+    0.0248,
+    -0.0878
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsometatarsal_3",
+   "parent": "r_cuneonavicular_3",
+   "spec_center": [
+    -0.0944,
+    0.0175,
+    -0.0625
+   ],
+   "center": [
+    -0.0944,
+    0.0175,
+    -0.048
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_metatarsophalangeal_3",
+   "parent": "r_tarsometatarsal_3",
+   "spec_center": [
+    -0.0963,
+    0.0065,
+    -0.0065
+   ],
+   "center": [
+    -0.0963,
+    0.0065,
+    0.0656
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_proximal_interphalangeal_3",
+   "parent": "r_metatarsophalangeal_3",
+   "spec_center": [
+    -0.0987,
+    0.0034,
+    0.0086
+   ],
+   "center": [
+    -0.0987,
+    0.0034,
+    0.0962
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_distal_interphalangeal_3",
+   "parent": "r_tarsal_proximal_interphalangeal_3",
+   "spec_center": [
+    -0.1002,
+    0.0013,
+    0.0178
+   ],
+   "center": [
+    -0.1002,
+    0.0013,
+    0.1149
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_calcaneocuboid",
+   "parent": "r_talocrural",
+   "spec_center": [
+    -0.0889,
+    0.0494,
+    -0.1278
+   ],
+   "center": [
+    -0.0889,
+    0.0494,
+    -0.1805
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_transversetarsal",
+   "parent": "r_calcaneocuboid",
+   "spec_center": [
+    -0.1105,
+    0.0267,
+    -0.0998
+   ],
+   "center": [
+    -0.1105,
+    0.0267,
+    -0.1237
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsometatarsal_4",
+   "parent": "r_transversetarsal",
+   "spec_center": [
+    -0.1063,
+    0.016,
+    -0.0634
+   ],
+   "center": [
+    -0.1063,
+    0.016,
+    -0.0498
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_metatarsophalangeal_4",
+   "parent": "r_tarsometatarsal_4",
+   "spec_center": [
+    -0.1097,
+    0.0058,
+    -0.0107
+   ],
+   "center": [
+    -0.1097,
+    0.0058,
+    0.0571
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_proximal_interphalangeal_4",
+   "parent": "r_metatarsophalangeal_4",
+   "spec_center": [
+    -0.114,
+    0.0037,
+    0.0044
+   ],
+   "center": [
+    -0.114,
+    0.0037,
+    0.0877
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_distal_interphalangeal_4",
+   "parent": "r_tarsal_proximal_interphalangeal_4",
+   "spec_center": [
+    -0.1155,
+    0.0008,
+    0.0118
+   ],
+   "center": [
+    -0.1155,
+    0.0008,
+    0.1027
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsometatarsal_5",
+   "parent": "r_transversetarsal",
+   "spec_center": [
+    -0.1206,
+    0.0124,
+    -0.0671
+   ],
+   "center": [
+    -0.1206,
+    0.0124,
+    -0.0573
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_metatarsophalangeal_5",
+   "parent": "r_tarsometatarsal_5",
+   "spec_center": [
+    -0.1239,
+    0.0051,
+    -0.0153
+   ],
+   "center": [
+    -0.1239,
+    0.0051,
+    0.0477
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_proximal_interphalangeal_5",
+   "parent": "r_metatarsophalangeal_5",
+   "spec_center": [
+    -0.1262,
+    0.0023,
+    -0.0077
+   ],
+   "center": [
+    -0.1262,
+    0.0023,
+    0.0632
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "r_tarsal_distal_interphalangeal_5",
+   "parent": "r_tarsal_proximal_interphalangeal_5",
+   "spec_center": [
+    -0.1271,
+    0.0,
+    0.0
+   ],
+   "center": [
+    -0.1271,
+    0.0,
+    0.0788
+   ],
+   "center_source": "R3:foot-stretch-k=2.029",
+   "loa": 4
+  },
+  {
+   "name": "vl5",
+   "parent": "humanoid_root",
+   "spec_center": [
+    0.0028,
+    1.0568,
+    -0.0776
+   ],
+   "center": [
+    0.0028,
+    1.0568,
+    -0.0776
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "vl4",
+   "parent": "vl5",
+   "spec_center": [
+    0.0035,
+    1.0925,
+    -0.0787
+   ],
+   "center": [
+    0.0035,
+    1.0925,
+    -0.0787
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vl3",
+   "parent": "vl4",
+   "spec_center": [
+    0.0041,
+    1.1276,
+    -0.0796
+   ],
+   "center": [
+    0.0041,
+    1.1276,
+    -0.0796
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "vl2",
+   "parent": "vl3",
+   "spec_center": [
+    0.0045,
+    1.1546,
+    -0.08
+   ],
+   "center": [
+    0.0045,
+    1.1546,
+    -0.08
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vl1",
+   "parent": "vl2",
+   "spec_center": [
+    0.0048,
+    1.1912,
+    -0.0805
+   ],
+   "center": [
+    0.0048,
+    1.1912,
+    -0.0805
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "vt12",
+   "parent": "vl1",
+   "spec_center": [
+    0.0051,
+    1.2278,
+    -0.0808
+   ],
+   "center": [
+    0.0051,
+    1.2278,
+    -0.0808
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt11",
+   "parent": "vt12",
+   "spec_center": [
+    0.0053,
+    1.2679,
+    -0.081
+   ],
+   "center": [
+    0.0053,
+    1.2679,
+    -0.081
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt10",
+   "parent": "vt11",
+   "spec_center": [
+    0.0056,
+    1.2848,
+    -0.0822
+   ],
+   "center": [
+    0.0056,
+    1.2848,
+    -0.0822
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "vt9",
+   "parent": "vt10",
+   "spec_center": [
+    0.0057,
+    1.3126,
+    -0.0838
+   ],
+   "center": [
+    0.0057,
+    1.3126,
+    -0.0838
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt8",
+   "parent": "vt9",
+   "spec_center": [
+    0.0057,
+    1.3382,
+    -0.0845
+   ],
+   "center": [
+    0.0057,
+    1.3382,
+    -0.0845
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt7",
+   "parent": "vt8",
+   "spec_center": [
+    0.0058,
+    1.3625,
+    -0.0833
+   ],
+   "center": [
+    0.0058,
+    1.3625,
+    -0.0833
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt6",
+   "parent": "vt7",
+   "spec_center": [
+    0.0059,
+    1.3866,
+    -0.08
+   ],
+   "center": [
+    0.0059,
+    1.3866,
+    -0.08
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "vt5",
+   "parent": "vt6",
+   "spec_center": [
+    0.006,
+    1.4102,
+    -0.0745
+   ],
+   "center": [
+    0.006,
+    1.4102,
+    -0.0745
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt4",
+   "parent": "vt5",
+   "spec_center": [
+    0.0061,
+    1.432,
+    -0.0675
+   ],
+   "center": [
+    0.0061,
+    1.432,
+    -0.0675
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt3",
+   "parent": "vt4",
+   "spec_center": [
+    0.0062,
+    1.4583,
+    -0.057
+   ],
+   "center": [
+    0.0062,
+    1.4583,
+    -0.057
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt2",
+   "parent": "vt3",
+   "spec_center": [
+    0.0063,
+    1.4761,
+    -0.0484
+   ],
+   "center": [
+    0.0063,
+    1.4761,
+    -0.0484
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vt1",
+   "parent": "vt2",
+   "spec_center": [
+    0.0065,
+    1.4951,
+    -0.0387
+   ],
+   "center": [
+    0.0065,
+    1.4951,
+    -0.0387
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "vc7",
+   "parent": "vt1",
+   "spec_center": [
+    0.0066,
+    1.5132,
+    -0.0301
+   ],
+   "center": [
+    0.0066,
+    1.5132,
+    -0.0301
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vc6",
+   "parent": "vc7",
+   "spec_center": [
+    0.0066,
+    1.5357,
+    -0.0143
+   ],
+   "center": [
+    0.0066,
+    1.5357,
+    -0.0143
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vc5",
+   "parent": "vc6",
+   "spec_center": [
+    0.0066,
+    1.552,
+    -0.0082
+   ],
+   "center": [
+    0.0066,
+    1.552,
+    -0.0082
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vc4",
+   "parent": "vc5",
+   "spec_center": [
+    0.0066,
+    1.5662,
+    -0.0084
+   ],
+   "center": [
+    0.0066,
+    1.5662,
+    -0.0084
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "vc3",
+   "parent": "vc4",
+   "spec_center": [
+    0.0066,
+    1.58,
+    -0.0103
+   ],
+   "center": [
+    0.0066,
+    1.58,
+    -0.0103
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "vc2",
+   "parent": "vc3",
+   "spec_center": [
+    0.0066,
+    1.5928,
+    -0.0103
+   ],
+   "center": [
+    0.0066,
+    1.5928,
+    -0.0103
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "vc1",
+   "parent": "vc2",
+   "spec_center": [
+    0.0066,
+    1.6144,
+    -0.0034
+   ],
+   "center": [
+    0.0066,
+    1.6144,
+    -0.0034
+   ],
+   "center_source": "spec",
+   "loa": 3
+  },
+  {
+   "name": "skullbase",
+   "parent": "vc1",
+   "spec_center": [
+    0.0044,
+    1.6209,
+    0.0236
+   ],
+   "center": [
+    0.0044,
+    1.6209,
+    0.0236
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_eyelid_joint",
+   "parent": "skullbase",
+   "spec_center": [
+    0.0503,
+    1.4157,
+    -0.0689
+   ],
+   "center": [
+    0.0336,
+    1.6332,
+    0.0502
+   ],
+   "center_source": "R1:loa3-illustrated",
+   "loa": 3
+  },
+  {
+   "name": "r_eyelid_joint",
+   "parent": "skullbase",
+   "spec_center": [
+    -0.0507,
+    1.4157,
+    -0.0689
+   ],
+   "center": [
+    -0.0336,
+    1.6332,
+    0.0502
+   ],
+   "center_source": "R1:loa3-illustrated",
+   "loa": 3
+  },
+  {
+   "name": "l_eyeball_joint",
+   "parent": "skullbase",
+   "spec_center": [
+    0.0479,
+    1.3963,
+    -0.0188
+   ],
+   "center": [
+    0.0336,
+    1.6332,
+    0.0502
+   ],
+   "center_source": "R1:loa3-illustrated",
+   "loa": 3
+  },
+  {
+   "name": "r_eyeball_joint",
+   "parent": "skullbase",
+   "spec_center": [
+    -0.0483,
+    1.3963,
+    -0.0188
+   ],
+   "center": [
+    -0.0336,
+    1.6332,
+    0.0502
+   ],
+   "center_source": "R1:loa3-illustrated",
+   "loa": 3
+  },
+  {
+   "name": "l_eyebrow_joint",
+   "parent": "skullbase",
+   "spec_center": [
+    0.0216,
+    1.4053,
+    0.0051
+   ],
+   "center": [
+    0.0336,
+    1.635,
+    0.0506
+   ],
+   "center_source": "R1:loa3-illustrated",
+   "loa": 3
+  },
+  {
+   "name": "r_eyebrow_joint",
+   "parent": "skullbase",
+   "spec_center": [
+    -0.0219,
+    1.4053,
+    0.0051
+   ],
+   "center": [
+    -0.0336,
+    1.635,
+    0.0506
+   ],
+   "center_source": "R1:loa3-illustrated",
+   "loa": 3
+  },
+  {
+   "name": "temporomandibular",
+   "parent": "skullbase",
+   "spec_center": [
+    -0.0002,
+    1.3043,
+    -0.0865
+   ],
+   "center": [
+    0.0,
+    1.63,
+    0.015
+   ],
+   "center_source": "R1:loa3-illustrated",
+   "loa": 3
+  },
+  {
+   "name": "l_sternoclavicular",
+   "parent": "vt1",
+   "spec_center": [
+    0.082,
+    1.4488,
+    -0.0353
+   ],
+   "center": [
+    0.082,
+    1.4488,
+    -0.0353
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_acromioclavicular",
+   "parent": "l_sternoclavicular",
+   "spec_center": [
+    0.0962,
+    1.4269,
+    -0.0424
+   ],
+   "center": [
+    0.0962,
+    1.4269,
+    -0.0424
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_shoulder",
+   "parent": "l_acromioclavicular",
+   "spec_center": [
+    0.2029,
+    1.4376,
+    -0.0387
+   ],
+   "center": [
+    0.2029,
+    1.4376,
+    -0.0387
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_elbow",
+   "parent": "l_shoulder",
+   "spec_center": [
+    0.2014,
+    1.1357,
+    -0.0682
+   ],
+   "center": [
+    0.2014,
+    1.1357,
+    -0.0682
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_radiocarpal",
+   "parent": "l_elbow",
+   "spec_center": [
+    0.1984,
+    0.8663,
+    -0.0583
+   ],
+   "center": [
+    0.1984,
+    0.8663,
+    -0.0583
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "l_midcarpal_1",
+   "parent": "l_radiocarpal",
+   "spec_center": [
+    0.1811,
+    0.6975,
+    -0.0826
+   ],
+   "center": [
+    0.1963,
+    0.8596,
+    -0.0566
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "l_carpometacarpal_1",
+   "parent": "l_midcarpal_1",
+   "spec_center": [
+    0.1924,
+    0.8472,
+    -0.0534
+   ],
+   "center": [
+    0.1924,
+    0.8472,
+    -0.0534
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_metacarpophalangeal_1",
+   "parent": "l_carpometacarpal_1",
+   "spec_center": [
+    0.1951,
+    0.8226,
+    0.0246
+   ],
+   "center": [
+    0.1951,
+    0.8226,
+    0.0246
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_interphalangeal_1",
+   "parent": "l_metacarpophalangeal_1",
+   "spec_center": [
+    0.1955,
+    0.8159,
+    0.0464
+   ],
+   "center": [
+    0.1955,
+    0.8159,
+    0.0464
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_midcarpal_2",
+   "parent": "l_radiocarpal",
+   "spec_center": [
+    0.1811,
+    0.6984,
+    -0.0935
+   ],
+   "center": [
+    0.1984,
+    0.8439,
+    -0.0477
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "l_carpometacarpal_2",
+   "parent": "l_midcarpal_2",
+   "spec_center": [
+    0.1983,
+    0.8024,
+    -0.028
+   ],
+   "center": [
+    0.1983,
+    0.8024,
+    -0.028
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_metacarpophalangeal_2",
+   "parent": "l_carpometacarpal_2",
+   "spec_center": [
+    0.1983,
+    0.7815,
+    -0.028
+   ],
+   "center": [
+    0.1983,
+    0.7815,
+    -0.028
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_proximal_interphalangeal_2",
+   "parent": "l_metacarpophalangeal_2",
+   "spec_center": [
+    0.2017,
+    0.7363,
+    -0.0248
+   ],
+   "center": [
+    0.2017,
+    0.7363,
+    -0.0248
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_distal_interphalangeal_2",
+   "parent": "l_carpal_proximal_interphalangeal_2",
+   "spec_center": [
+    0.2028,
+    0.7139,
+    -0.0236
+   ],
+   "center": [
+    0.2028,
+    0.7139,
+    -0.0236
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_midcarpal_3",
+   "parent": "l_radiocarpal",
+   "spec_center": [
+    0.1809,
+    0.7,
+    -0.1067
+   ],
+   "center": [
+    0.1985,
+    0.8441,
+    -0.0564
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "l_carpometacarpal_3",
+   "parent": "l_midcarpal_3",
+   "spec_center": [
+    0.1987,
+    0.8029,
+    -0.053
+   ],
+   "center": [
+    0.1987,
+    0.8029,
+    -0.053
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_metacarpophalangeal_3",
+   "parent": "l_carpometacarpal_3",
+   "spec_center": [
+    0.1987,
+    0.7818,
+    -0.053
+   ],
+   "center": [
+    0.1987,
+    0.7818,
+    -0.053
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_proximal_interphalangeal_3",
+   "parent": "l_metacarpophalangeal_3",
+   "spec_center": [
+    0.2013,
+    0.7273,
+    -0.0503
+   ],
+   "center": [
+    0.2013,
+    0.7273,
+    -0.0503
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_distal_interphalangeal_3",
+   "parent": "l_carpal_proximal_interphalangeal_3",
+   "spec_center": [
+    0.2026,
+    0.7011,
+    -0.0494
+   ],
+   "center": [
+    0.2026,
+    0.7011,
+    -0.0494
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_midcarpal_4_5",
+   "parent": "l_radiocarpal",
+   "spec_center": [
+    0.1809,
+    0.6973,
+    -0.1276
+   ],
+   "center": [
+    0.1969,
+    0.8446,
+    -0.0699
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "l_carpometacarpal_4",
+   "parent": "l_midcarpal_4_5",
+   "spec_center": [
+    0.1956,
+    0.8019,
+    -0.0794
+   ],
+   "center": [
+    0.1956,
+    0.8019,
+    -0.0794
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_metacarpophalangeal_4",
+   "parent": "l_carpometacarpal_4",
+   "spec_center": [
+    0.1956,
+    0.7815,
+    -0.0794
+   ],
+   "center": [
+    0.1956,
+    0.7815,
+    -0.0794
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_proximal_interphalangeal_4",
+   "parent": "l_metacarpophalangeal_4",
+   "spec_center": [
+    0.1973,
+    0.7287,
+    -0.0777
+   ],
+   "center": [
+    0.1973,
+    0.7287,
+    -0.0777
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_distal_interphalangeal_4",
+   "parent": "l_carpal_proximal_interphalangeal_4",
+   "spec_center": [
+    0.1983,
+    0.7045,
+    -0.0767
+   ],
+   "center": [
+    0.1983,
+    0.7045,
+    -0.0767
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpometacarpal_5",
+   "parent": "l_midcarpal_4_5",
+   "spec_center": [
+    0.1925,
+    0.8066,
+    -0.1036
+   ],
+   "center": [
+    0.1925,
+    0.8066,
+    -0.1036
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_metacarpophalangeal_5",
+   "parent": "l_carpometacarpal_5",
+   "spec_center": [
+    0.1925,
+    0.7866,
+    -0.1036
+   ],
+   "center": [
+    0.1925,
+    0.7866,
+    -0.1036
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_proximal_interphalangeal_5",
+   "parent": "l_metacarpophalangeal_5",
+   "spec_center": [
+    0.1938,
+    0.7452,
+    -0.1024
+   ],
+   "center": [
+    0.1938,
+    0.7452,
+    -0.1024
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "l_carpal_distal_interphalangeal_5",
+   "parent": "l_carpal_proximal_interphalangeal_5",
+   "spec_center": [
+    0.1948,
+    0.7277,
+    -0.1017
+   ],
+   "center": [
+    0.1948,
+    0.7277,
+    -0.1017
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_sternoclavicular",
+   "parent": "vt1",
+   "spec_center": [
+    -0.0694,
+    1.46,
+    -0.033
+   ],
+   "center": [
+    -0.0694,
+    1.46,
+    -0.033
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_acromioclavicular",
+   "parent": "r_sternoclavicular",
+   "spec_center": [
+    -0.0836,
+    1.4281,
+    -0.0401
+   ],
+   "center": [
+    -0.0836,
+    1.4281,
+    -0.0401
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_shoulder",
+   "parent": "r_acromioclavicular",
+   "spec_center": [
+    -0.1907,
+    1.4407,
+    -0.0325
+   ],
+   "center": [
+    -0.1907,
+    1.4407,
+    -0.0325
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "r_elbow",
+   "parent": "r_shoulder",
+   "spec_center": [
+    -0.1949,
+    1.1388,
+    -0.062
+   ],
+   "center": [
+    -0.1949,
+    1.1388,
+    -0.062
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "r_radiocarpal",
+   "parent": "r_elbow",
+   "spec_center": [
+    -0.1959,
+    0.8694,
+    -0.0521
+   ],
+   "center": [
+    -0.1959,
+    0.8694,
+    -0.0521
+   ],
+   "center_source": "spec",
+   "loa": 1
+  },
+  {
+   "name": "r_midcarpal_1",
+   "parent": "r_radiocarpal",
+   "spec_center": [
+    -0.1811,
+    0.6975,
+    -0.0826
+   ],
+   "center": [
+    -0.1938,
+    0.8627,
+    -0.0504
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "r_carpometacarpal_1",
+   "parent": "r_midcarpal_1",
+   "spec_center": [
+    -0.1899,
+    0.8502,
+    -0.0473
+   ],
+   "center": [
+    -0.1899,
+    0.8502,
+    -0.0473
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_metacarpophalangeal_1",
+   "parent": "r_carpometacarpal_1",
+   "spec_center": [
+    -0.1874,
+    0.8256,
+    0.0306
+   ],
+   "center": [
+    -0.1874,
+    0.8256,
+    0.0306
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_interphalangeal_1",
+   "parent": "r_metacarpophalangeal_1",
+   "spec_center": [
+    -0.1864,
+    0.819,
+    0.0506
+   ],
+   "center": [
+    -0.1864,
+    0.819,
+    0.0506
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_midcarpal_2",
+   "parent": "r_radiocarpal",
+   "spec_center": [
+    -0.1811,
+    0.6984,
+    -0.0935
+   ],
+   "center": [
+    -0.196,
+    0.847,
+    -0.0415
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "r_carpometacarpal_2",
+   "parent": "r_midcarpal_2",
+   "spec_center": [
+    -0.1961,
+    0.8055,
+    -0.0218
+   ],
+   "center": [
+    -0.1961,
+    0.8055,
+    -0.0218
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_metacarpophalangeal_2",
+   "parent": "r_carpometacarpal_2",
+   "spec_center": [
+    -0.1961,
+    0.7846,
+    -0.0218
+   ],
+   "center": [
+    -0.1961,
+    0.7846,
+    -0.0218
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_proximal_interphalangeal_2",
+   "parent": "r_metacarpophalangeal_2",
+   "spec_center": [
+    -0.1954,
+    0.7393,
+    -0.0185
+   ],
+   "center": [
+    -0.1954,
+    0.7393,
+    -0.0185
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_distal_interphalangeal_2",
+   "parent": "r_carpal_proximal_interphalangeal_2",
+   "spec_center": [
+    -0.1945,
+    0.7169,
+    -0.0173
+   ],
+   "center": [
+    -0.1945,
+    0.7169,
+    -0.0173
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_midcarpal_3",
+   "parent": "r_radiocarpal",
+   "spec_center": [
+    -0.1809,
+    0.7,
+    -0.1067
+   ],
+   "center": [
+    -0.1964,
+    0.8472,
+    -0.0502
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "r_carpometacarpal_3",
+   "parent": "r_midcarpal_3",
+   "spec_center": [
+    -0.1972,
+    0.806,
+    -0.0468
+   ],
+   "center": [
+    -0.1972,
+    0.806,
+    -0.0468
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_metacarpophalangeal_3",
+   "parent": "r_carpometacarpal_3",
+   "spec_center": [
+    -0.1972,
+    0.7849,
+    -0.0468
+   ],
+   "center": [
+    -0.1972,
+    0.7849,
+    -0.0468
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_proximal_interphalangeal_3",
+   "parent": "r_metacarpophalangeal_3",
+   "spec_center": [
+    -0.195,
+    0.7304,
+    -0.0441
+   ],
+   "center": [
+    -0.195,
+    0.7304,
+    -0.0441
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_distal_interphalangeal_3",
+   "parent": "r_carpal_proximal_interphalangeal_3",
+   "spec_center": [
+    -0.1939,
+    0.7042,
+    -0.0432
+   ],
+   "center": [
+    -0.1939,
+    0.7042,
+    -0.0432
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_midcarpal_4_5",
+   "parent": "r_radiocarpal",
+   "spec_center": [
+    -0.1809,
+    0.6973,
+    -0.1276
+   ],
+   "center": [
+    -0.1952,
+    0.8476,
+    -0.0637
+   ],
+   "center_source": "R2:interpolated",
+   "loa": 4
+  },
+  {
+   "name": "r_carpometacarpal_4",
+   "parent": "r_midcarpal_4_5",
+   "spec_center": [
+    -0.1951,
+    0.8049,
+    -0.0732
+   ],
+   "center": [
+    -0.1951,
+    0.8049,
+    -0.0732
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_metacarpophalangeal_4",
+   "parent": "r_carpometacarpal_4",
+   "spec_center": [
+    -0.1951,
+    0.7845,
+    -0.0732
+   ],
+   "center": [
+    -0.1951,
+    0.7845,
+    -0.0732
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_proximal_interphalangeal_4",
+   "parent": "r_metacarpophalangeal_4",
+   "spec_center": [
+    -0.192,
+    0.7318,
+    -0.0716
+   ],
+   "center": [
+    -0.192,
+    0.7318,
+    -0.0716
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_distal_interphalangeal_4",
+   "parent": "r_carpal_proximal_interphalangeal_4",
+   "spec_center": [
+    -0.1908,
+    0.7077,
+    -0.0706
+   ],
+   "center": [
+    -0.1908,
+    0.7077,
+    -0.0706
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpometacarpal_5",
+   "parent": "r_midcarpal_4_5",
+   "spec_center": [
+    -0.1926,
+    0.8096,
+    -0.0975
+   ],
+   "center": [
+    -0.1926,
+    0.8096,
+    -0.0975
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_metacarpophalangeal_5",
+   "parent": "r_carpometacarpal_5",
+   "spec_center": [
+    -0.1926,
+    0.7896,
+    -0.0975
+   ],
+   "center": [
+    -0.1926,
+    0.7896,
+    -0.0975
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_proximal_interphalangeal_5",
+   "parent": "r_metacarpophalangeal_5",
+   "spec_center": [
+    -0.1902,
+    0.7483,
+    -0.0963
+   ],
+   "center": [
+    -0.1902,
+    0.7483,
+    -0.0963
+   ],
+   "center_source": "spec",
+   "loa": 2
+  },
+  {
+   "name": "r_carpal_distal_interphalangeal_5",
+   "parent": "r_carpal_proximal_interphalangeal_5",
+   "spec_center": [
+    -0.1908,
+    0.754,
+    -0.096
+   ],
+   "center": [
+    -0.1908,
+    0.754,
+    -0.096
+   ],
+   "center_source": "spec",
+   "loa": 2
+  }
+ ],
+ "segments": [
+  {
+   "name": "sacrum",
+   "joint": "humanoid_root",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "pelvis",
+   "joint": "sacroiliac",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_thigh",
+   "joint": "l_hip",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_calf",
+   "joint": "l_knee",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_talus",
+   "joint": "l_talocrural",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_navicular",
+   "joint": "l_talocalcaneonavicular",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_cuneiform_1",
+   "joint": "l_cuneonavicular_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metatarsal_1",
+   "joint": "l_tarsometatarsal_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_proximal_phalanx_1",
+   "joint": "l_metatarsophalangeal_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_1",
+   "joint": "l_tarsal_interphalangeal_1",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_cuneiform_2",
+   "joint": "l_cuneonavicular_2",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metatarsal_2",
+   "joint": "l_tarsometatarsal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_proximal_phalanx_2",
+   "joint": "l_metatarsophalangeal_2",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_middle_phalanx_2",
+   "joint": "l_tarsal_proximal_interphalangeal_2",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_2",
+   "joint": "l_tarsal_distal_interphalangeal_2",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_cuneiform_3",
+   "joint": "l_cuneonavicular_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metatarsal_3",
+   "joint": "l_tarsometatarsal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_proximal_phalanx_3",
+   "joint": "l_metatarsophalangeal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_middle_phalanx_3",
+   "joint": "l_tarsal_proximal_interphalangeal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_3",
+   "joint": "l_tarsal_distal_interphalangeal_3",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_calcaneus",
+   "joint": "l_calcaneocuboid",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_cuboid",
+   "joint": "l_transversetarsal",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metatarsal_4",
+   "joint": "l_tarsometatarsal_4",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_proximal_phalanx_4",
+   "joint": "l_metatarsophalangeal_4",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_middle_phalanx_4",
+   "joint": "l_tarsal_proximal_interphalangeal_4",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_4",
+   "joint": "l_tarsal_distal_interphalangeal_4",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_metatarsal_5",
+   "joint": "l_tarsometatarsal_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_proximal_phalanx_5",
+   "joint": "l_metatarsophalangeal_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_middle_phalanx_5",
+   "joint": "l_tarsal_proximal_interphalangeal_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_5",
+   "joint": "l_tarsal_distal_interphalangeal_5",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_thigh",
+   "joint": "r_hip",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "r_calf",
+   "joint": "r_knee",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "r_talus",
+   "joint": "r_talocrural",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "r_navicular",
+   "joint": "r_talocalcaneonavicular",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_cuneiform_1",
+   "joint": "r_cuneonavicular_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metatarsal_1",
+   "joint": "r_tarsometatarsal_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_proximal_phalanx_1",
+   "joint": "r_metatarsophalangeal_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_1",
+   "joint": "r_tarsal_interphalangeal_1",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_cuneiform_2",
+   "joint": "r_cuneonavicular_2",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metatarsal_2",
+   "joint": "r_tarsometatarsal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_proximal_phalanx_2",
+   "joint": "r_metatarsophalangeal_2",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_middle_phalanx_2",
+   "joint": "r_tarsal_proximal_interphalangeal_2",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_2",
+   "joint": "r_tarsal_distal_interphalangeal_2",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_cuneiform_3",
+   "joint": "r_cuneonavicular_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metatarsal_3",
+   "joint": "r_tarsometatarsal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_proximal_phalanx_3",
+   "joint": "r_metatarsophalangeal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_middle_phalanx_3",
+   "joint": "r_tarsal_proximal_interphalangeal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_3",
+   "joint": "r_tarsal_distal_interphalangeal_3",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_calcaneus",
+   "joint": "r_calcaneocuboid",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_cuboid",
+   "joint": "r_transversetarsal",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metatarsal_4",
+   "joint": "r_tarsometatarsal_4",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_proximal_phalanx_4",
+   "joint": "r_metatarsophalangeal_4",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_middle_phalanx_4",
+   "joint": "r_tarsal_proximal_interphalangeal_4",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_4",
+   "joint": "r_tarsal_distal_interphalangeal_4",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_metatarsal_5",
+   "joint": "r_tarsometatarsal_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_proximal_phalanx_5",
+   "joint": "r_metatarsophalangeal_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_middle_phalanx_5",
+   "joint": "r_tarsal_proximal_interphalangeal_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_5",
+   "joint": "r_tarsal_distal_interphalangeal_5",
+   "loa": 4,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l5",
+   "joint": "vl5",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l4",
+   "joint": "vl4",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "l3",
+   "joint": "vl3",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l2",
+   "joint": "vl2",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "l1",
+   "joint": "vl1",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "t12",
+   "joint": "vt12",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t11",
+   "joint": "vt11",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t10",
+   "joint": "vt10",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "t9",
+   "joint": "vt9",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t8",
+   "joint": "vt8",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t7",
+   "joint": "vt7",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t6",
+   "joint": "vt6",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "t5",
+   "joint": "vt5",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t4",
+   "joint": "vt4",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t3",
+   "joint": "vt3",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t2",
+   "joint": "vt2",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "t1",
+   "joint": "vt1",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "c7",
+   "joint": "vc7",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "c6",
+   "joint": "vc6",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "c5",
+   "joint": "vc5",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "c4",
+   "joint": "vc4",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "c3",
+   "joint": "vc3",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "c2",
+   "joint": "vc2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "c1",
+   "joint": "vc1",
+   "loa": 3,
+   "source": "model"
+  },
+  {
+   "name": "skull",
+   "joint": "skullbase",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_eyelid",
+   "joint": "l_eyelid_joint",
+   "loa": 3,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_eyelid",
+   "joint": "r_eyelid_joint",
+   "loa": 3,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_eyeball",
+   "joint": "l_eyeball_joint",
+   "loa": 3,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_eyeball",
+   "joint": "r_eyeball_joint",
+   "loa": 3,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_eyebrow",
+   "joint": "l_eyebrow_joint",
+   "loa": 3,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_eyebrow",
+   "joint": "r_eyebrow_joint",
+   "loa": 3,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "jaw",
+   "joint": "temporomandibular",
+   "loa": 3,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_clavicle",
+   "joint": "l_sternoclavicular",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_scapula",
+   "joint": "l_acromioclavicular",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_upperarm",
+   "joint": "l_shoulder",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_forearm",
+   "joint": "l_elbow",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal",
+   "joint": "l_radiocarpal",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "l_trapezium",
+   "joint": "l_midcarpal_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metacarpal_1",
+   "joint": "l_carpometacarpal_1",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_proximal_phalanx_1",
+   "joint": "l_metacarpophalangeal_1",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_distal_phalanx_1",
+   "joint": "l_carpal_interphalangeal_1",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_trapezoid",
+   "joint": "l_midcarpal_2",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metacarpal_2",
+   "joint": "l_carpometacarpal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_proximal_phalanx_2",
+   "joint": "l_metacarpophalangeal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_middle_phalanx_2",
+   "joint": "l_carpal_proximal_interphalangeal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_distal_phalanx_2",
+   "joint": "l_carpal_distal_interphalangeal_2",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_capitate",
+   "joint": "l_midcarpal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metacarpal_3",
+   "joint": "l_carpometacarpal_3",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_proximal_phalanx_3",
+   "joint": "l_metacarpophalangeal_3",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_middle_phalanx_3",
+   "joint": "l_carpal_proximal_interphalangeal_3",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_distal_phalanx_3",
+   "joint": "l_carpal_distal_interphalangeal_3",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_hamate",
+   "joint": "l_midcarpal_4_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "l_metacarpal_4",
+   "joint": "l_carpometacarpal_4",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_proximal_phalanx_4",
+   "joint": "l_metacarpophalangeal_4",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_middle_phalanx_4",
+   "joint": "l_carpal_proximal_interphalangeal_4",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_distal_phalanx_4",
+   "joint": "l_carpal_distal_interphalangeal_4",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "l_metacarpal_5",
+   "joint": "l_carpometacarpal_5",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_proximal_phalanx_5",
+   "joint": "l_metacarpophalangeal_5",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_middle_phalanx_5",
+   "joint": "l_carpal_proximal_interphalangeal_5",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "l_carpal_distal_phalanx_5",
+   "joint": "l_carpal_distal_interphalangeal_5",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_clavicle",
+   "joint": "r_sternoclavicular",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_scapula",
+   "joint": "r_acromioclavicular",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_upperarm",
+   "joint": "r_shoulder",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "r_forearm",
+   "joint": "r_elbow",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal",
+   "joint": "r_radiocarpal",
+   "loa": 1,
+   "source": "model"
+  },
+  {
+   "name": "r_trapezium",
+   "joint": "r_midcarpal_1",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metacarpal_1",
+   "joint": "r_carpometacarpal_1",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_proximal_phalanx_1",
+   "joint": "r_metacarpophalangeal_1",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_distal_phalanx_1",
+   "joint": "r_carpal_interphalangeal_1",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_trapezoid",
+   "joint": "r_midcarpal_2",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metacarpal_2",
+   "joint": "r_carpometacarpal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_proximal_phalanx_2",
+   "joint": "r_metacarpophalangeal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_middle_phalanx_2",
+   "joint": "r_carpal_proximal_interphalangeal_2",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_distal_phalanx_2",
+   "joint": "r_carpal_distal_interphalangeal_2",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_capitate",
+   "joint": "r_midcarpal_3",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metacarpal_3",
+   "joint": "r_carpometacarpal_3",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_proximal_phalanx_3",
+   "joint": "r_metacarpophalangeal_3",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_middle_phalanx_3",
+   "joint": "r_carpal_proximal_interphalangeal_3",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_distal_phalanx_3",
+   "joint": "r_carpal_distal_interphalangeal_3",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_hamate",
+   "joint": "r_midcarpal_4_5",
+   "loa": 4,
+   "source": "model"
+  },
+  {
+   "name": "r_metacarpal_4",
+   "joint": "r_carpometacarpal_4",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_proximal_phalanx_4",
+   "joint": "r_metacarpophalangeal_4",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_middle_phalanx_4",
+   "joint": "r_carpal_proximal_interphalangeal_4",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_distal_phalanx_4",
+   "joint": "r_carpal_distal_interphalangeal_4",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  },
+  {
+   "name": "r_metacarpal_5",
+   "joint": "r_carpometacarpal_5",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_proximal_phalanx_5",
+   "joint": "r_metacarpophalangeal_5",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_middle_phalanx_5",
+   "joint": "r_carpal_proximal_interphalangeal_5",
+   "loa": 2,
+   "source": "model"
+  },
+  {
+   "name": "r_carpal_distal_phalanx_5",
+   "joint": "r_carpal_distal_interphalangeal_5",
+   "loa": 2,
+   "source": "R4:leaf-rule"
+  }
+ ],
+ "sites": [
+  {
+   "name": "buttocks_standing_wall_contact_point_pt",
+   "joint": "humanoid_root",
+   "segment": "sacrum",
+   "translation": [
+    0.0,
+    0.86,
+    -0.145
+   ],
+   "source": "R7:estimated",
+   "bone_distance": 0.1425
+  },
+  {
+   "name": "crotch_pt",
+   "joint": "humanoid_root",
+   "segment": "sacrum",
+   "translation": [
+    0.0034,
+    0.8266,
+    0.0257
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0034
+  },
+  {
+   "name": "l_asis_pt",
+   "joint": "sacroiliac",
+   "segment": "pelvis",
+   "translation": [
+    0.0925,
+    0.9983,
+    0.1052
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.1357
+  },
+  {
+   "name": "l_iliocristale_pt",
+   "joint": "l_elbow",
+   "segment": "l_forearm",
+   "translation": [
+    0.1612,
+    1.0537,
+    0.0008
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0767
+  },
+  {
+   "name": "l_psis_pt",
+   "joint": "humanoid_root",
+   "segment": "sacrum",
+   "translation": [
+    0.0774,
+    1.019,
+    -0.1151
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0898
+  },
+  {
+   "name": "l_trochanterion_pt",
+   "joint": "l_metacarpophalangeal_1",
+   "segment": "l_carpal_proximal_phalanx_1",
+   "translation": [
+    0.1677,
+    0.8336,
+    0.0303
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.03
+  },
+  {
+   "name": "r_asis_pt",
+   "joint": "sacroiliac",
+   "segment": "pelvis",
+   "translation": [
+    -0.0887,
+    1.0021,
+    0.1112
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.1378
+  },
+  {
+   "name": "r_iliocristale_pt",
+   "joint": "r_elbow",
+   "segment": "r_forearm",
+   "translation": [
+    -0.1525,
+    1.0628,
+    0.0035
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0758
+  },
+  {
+   "name": "r_psis_pt",
+   "joint": "humanoid_root",
+   "segment": "sacrum",
+   "translation": [
+    -0.0716,
+    1.019,
+    -0.1138
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0887
+  },
+  {
+   "name": "r_trochanterion_pt",
+   "joint": "r_metacarpophalangeal_1",
+   "segment": "r_carpal_proximal_phalanx_1",
+   "translation": [
+    -0.1689,
+    0.8419,
+    0.0352
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0251
+  },
+  {
+   "name": "navel_pt",
+   "joint": "humanoid_root",
+   "segment": "sacrum",
+   "translation": [
+    0.0069,
+    1.0966,
+    0.1017
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vl5",
+   "bone_distance": 0.1798
+  },
+  {
+   "name": "waist_preferred_anterior_pt",
+   "joint": "vl4",
+   "segment": "l4",
+   "translation": [
+    0.0,
+    1.1166,
+    0.0967
+   ],
+   "source": "R7:estimated+R6:reattached-from-humanoid_root",
+   "bone_distance": 0.176
+  },
+  {
+   "name": "waist_preferred_posterior_pt",
+   "joint": "vl5",
+   "segment": "l5",
+   "translation": [
+    0.0,
+    1.0915,
+    -0.1091
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0306
+  },
+  {
+   "name": "l_femoral_lateral_epicondyles_pt",
+   "joint": "l_hip",
+   "segment": "l_thigh",
+   "translation": [
+    0.1598,
+    0.4967,
+    0.0297
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.056
+  },
+  {
+   "name": "l_femoral_medial_epicondyles_pt",
+   "joint": "l_hip",
+   "segment": "l_thigh",
+   "translation": [
+    0.0398,
+    0.4946,
+    0.0303
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.064
+  },
+  {
+   "name": "l_knee_crease_pt",
+   "joint": "l_knee",
+   "segment": "l_calf",
+   "translation": [
+    0.0993,
+    0.4881,
+    -0.0309
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_hip",
+   "bone_distance": 0.0604
+  },
+  {
+   "name": "l_suprapatella_pt",
+   "joint": "l_hip",
+   "segment": "l_thigh",
+   "translation": [
+    0.104,
+    0.5467,
+    0.0858
+   ],
+   "source": "R7:estimated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0592
+  },
+  {
+   "name": "r_femoral_lateral_epicondyles_pt",
+   "joint": "r_hip",
+   "segment": "r_thigh",
+   "translation": [
+    -0.1421,
+    0.4992,
+    0.031
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0552
+  },
+  {
+   "name": "r_femoral_medial_epicondyles_pt",
+   "joint": "r_hip",
+   "segment": "r_thigh",
+   "translation": [
+    -0.0221,
+    0.5014,
+    0.0289
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0648
+  },
+  {
+   "name": "r_knee_crease_pt",
+   "joint": "r_knee",
+   "segment": "r_calf",
+   "translation": [
+    -0.0825,
+    0.4932,
+    -0.0326
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_hip",
+   "bone_distance": 0.063
+  },
+  {
+   "name": "r_suprapatella_pt",
+   "joint": "r_hip",
+   "segment": "r_thigh",
+   "translation": [
+    -0.0867,
+    0.5513,
+    0.0868
+   ],
+   "source": "R7:estimated+R6:reattached-from-sacroiliac",
+   "bone_distance": 0.0589
+  },
+  {
+   "name": "l_lateral_malleolus_pt",
+   "joint": "l_talocrural",
+   "segment": "l_talus",
+   "translation": [
+    0.1308,
+    0.0597,
+    -0.1032
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.026
+  },
+  {
+   "name": "l_medial_malleolus_pt",
+   "joint": "l_talocrural",
+   "segment": "l_talus",
+   "translation": [
+    0.089,
+    0.0716,
+    -0.0881
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0199
+  },
+  {
+   "name": "l_tibiale_pt",
+   "joint": "l_knee",
+   "segment": "l_calf",
+   "translation": [
+    0.064,
+    0.4767,
+    0.0508
+   ],
+   "source": "R7:estimated+R6:reattached-from-l_hip",
+   "bone_distance": 0.0456
+  },
+  {
+   "name": "l_calcaneus_posterior_pt",
+   "joint": "l_transversetarsal",
+   "segment": "l_cuboid",
+   "translation": [
+    0.0974,
+    0.0259,
+    -0.1171
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_talocrural",
+   "bone_distance": 0.0125
+  },
+  {
+   "name": "l_sphyrion_pt",
+   "joint": "l_talocrural",
+   "segment": "l_talus",
+   "translation": [
+    0.089,
+    0.0575,
+    -0.0943
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0108
+  },
+  {
+   "name": "l_metatarsal_phalanx_1_pt",
+   "joint": "l_tarsometatarsal_2",
+   "segment": "l_metatarsal_2",
+   "translation": [
+    0.0816,
+    0.0232,
+    0.0106
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_metatarsophalangeal_2",
+   "bone_distance": 0.0111
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_1_tip",
+   "joint": "l_tarsal_interphalangeal_1",
+   "segment": "l_tarsal_distal_phalanx_1",
+   "translation": [
+    0.0619,
+    0.0016,
+    0.1354
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_2_tip",
+   "joint": "l_tarsal_distal_interphalangeal_2",
+   "segment": "l_tarsal_distal_phalanx_2",
+   "translation": [
+    0.0841,
+    0.0016,
+    0.1476
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_3_tip",
+   "joint": "l_tarsal_distal_interphalangeal_3",
+   "segment": "l_tarsal_distal_phalanx_3",
+   "translation": [
+    0.1002,
+    0.0016,
+    0.1398
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_4_tip",
+   "joint": "l_tarsal_distal_interphalangeal_4",
+   "segment": "l_tarsal_distal_phalanx_4",
+   "translation": [
+    0.1155,
+    0.0016,
+    0.1274
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_metatarsal_phalanx_5_pt",
+   "joint": "l_tarsal_proximal_interphalangeal_5",
+   "segment": "l_tarsal_middle_phalanx_5",
+   "translation": [
+    0.1825,
+    0.007,
+    0.0928
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_tarsal_distal_interphalangeal_2",
+   "bone_distance": 0.0577
+  },
+  {
+   "name": "l_tarsal_distal_phalanx_5_tip",
+   "joint": "l_tarsal_distal_interphalangeal_5",
+   "segment": "l_tarsal_distal_phalanx_5",
+   "translation": [
+    0.1271,
+    0.0016,
+    0.1031
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_lateral_malleolus_pt",
+   "joint": "r_talocrural",
+   "segment": "r_talus",
+   "translation": [
+    -0.1006,
+    0.0658,
+    -0.1075
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0179
+  },
+  {
+   "name": "r_medial_malleolus_pt",
+   "joint": "r_talocrural",
+   "segment": "r_talus",
+   "translation": [
+    -0.0591,
+    0.076,
+    -0.0928
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0236
+  },
+  {
+   "name": "r_tibiale_pt",
+   "joint": "r_knee",
+   "segment": "r_calf",
+   "translation": [
+    -0.0467,
+    0.4813,
+    0.0518
+   ],
+   "source": "R7:estimated+R6:reattached-from-r_hip",
+   "bone_distance": 0.0455
+  },
+  {
+   "name": "r_calcaneus_posterior_pt",
+   "joint": "r_talocrural",
+   "segment": "r_talus",
+   "translation": [
+    -0.0692,
+    0.0297,
+    -0.1221
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0099
+  },
+  {
+   "name": "r_sphyrion_pt",
+   "joint": "r_talocrural",
+   "segment": "r_talus",
+   "translation": [
+    -0.0603,
+    0.061,
+    -0.1002
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0214
+  },
+  {
+   "name": "r_metatarsal_phalanx_1_pt",
+   "joint": "r_tarsometatarsal_1",
+   "segment": "r_metatarsal_1",
+   "translation": [
+    -0.0521,
+    0.026,
+    0.0127
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_metatarsophalangeal_2",
+   "bone_distance": 0.0192
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_1_tip",
+   "joint": "r_tarsal_interphalangeal_1",
+   "segment": "r_tarsal_distal_phalanx_1",
+   "translation": [
+    -0.0619,
+    0.0016,
+    0.1356
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_2_tip",
+   "joint": "r_tarsal_distal_interphalangeal_2",
+   "segment": "r_tarsal_distal_phalanx_2",
+   "translation": [
+    -0.0841,
+    0.0016,
+    0.1476
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_3_tip",
+   "joint": "r_tarsal_distal_interphalangeal_3",
+   "segment": "r_tarsal_distal_phalanx_3",
+   "translation": [
+    -0.1002,
+    0.0016,
+    0.1399
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_4_tip",
+   "joint": "r_tarsal_distal_interphalangeal_4",
+   "segment": "r_tarsal_distal_phalanx_4",
+   "translation": [
+    -0.1155,
+    0.0016,
+    0.1277
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_metatarsal_phalanx_5_pt",
+   "joint": "r_tarsal_proximal_interphalangeal_5",
+   "segment": "r_tarsal_middle_phalanx_5",
+   "translation": [
+    -0.1523,
+    0.0166,
+    0.0895
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_tarsal_distal_interphalangeal_2",
+   "bone_distance": 0.032
+  },
+  {
+   "name": "r_tarsal_distal_phalanx_5_tip",
+   "joint": "r_tarsal_distal_interphalangeal_5",
+   "segment": "r_tarsal_distal_phalanx_5",
+   "translation": [
+    -0.1271,
+    0.0016,
+    0.1038
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_rib10_pt",
+   "joint": "vl1",
+   "segment": "l1",
+   "translation": [
+    0.0871,
+    1.1925,
+    0.0992
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vl2",
+   "bone_distance": 0.1977
+  },
+  {
+   "name": "r_rib10_pt",
+   "joint": "vl1",
+   "segment": "l1",
+   "translation": [
+    -0.0711,
+    1.1941,
+    0.1016
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vl2",
+   "bone_distance": 0.1973
+  },
+  {
+   "name": "spine_2_middle_back_pt",
+   "joint": "vl3",
+   "segment": "l3",
+   "translation": [
+    0.0041,
+    1.1276,
+    -0.1496
+   ],
+   "source": "R7:estimated",
+   "bone_distance": 0.07
+  },
+  {
+   "name": "substernale_pt",
+   "joint": "vt10",
+   "segment": "t10",
+   "translation": [
+    0.0085,
+    1.2995,
+    0.1147
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.1974
+  },
+  {
+   "name": "l_thelion_pt",
+   "joint": "l_sternoclavicular",
+   "segment": "l_clavicle",
+   "translation": [
+    0.0918,
+    1.3382,
+    0.1192
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vt9",
+   "bone_distance": 0.1844
+  },
+  {
+   "name": "r_thelion_pt",
+   "joint": "r_sternoclavicular",
+   "segment": "r_clavicle",
+   "translation": [
+    -0.0736,
+    1.3385,
+    0.1217
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vt9",
+   "bone_distance": 0.1852
+  },
+  {
+   "name": "l_chest_midsagittal_plane_pt",
+   "joint": "l_sternoclavicular",
+   "segment": "l_clavicle",
+   "translation": [
+    0.05,
+    1.3382,
+    0.1192
+   ],
+   "source": "R7:estimated+R6:reattached-from-vt7",
+   "bone_distance": 0.19
+  },
+  {
+   "name": "mesosternale_pt",
+   "joint": "vt8",
+   "segment": "t8",
+   "translation": [
+    0.0,
+    1.3382,
+    0.1092
+   ],
+   "source": "R7:estimated+R6:reattached-from-vt7",
+   "bone_distance": 0.1935
+  },
+  {
+   "name": "r_chest_midsagittal_plane_pt",
+   "joint": "r_sternoclavicular",
+   "segment": "r_clavicle",
+   "translation": [
+    -0.05,
+    1.3385,
+    0.1217
+   ],
+   "source": "R7:estimated+R6:reattached-from-vt7",
+   "bone_distance": 0.188
+  },
+  {
+   "name": "rear_center_midsagittal_plane_pt",
+   "joint": "vt9",
+   "segment": "t9",
+   "translation": [
+    0.0,
+    1.3382,
+    -0.15
+   ],
+   "source": "R7:estimated+R6:reattached-from-vt7",
+   "bone_distance": 0.0657
+  },
+  {
+   "name": "spine_1_middle_back_pt",
+   "joint": "vt7",
+   "segment": "t7",
+   "translation": [
+    0.0059,
+    1.3866,
+    -0.14
+   ],
+   "source": "R7:estimated+R6:reattached-from-vt6",
+   "bone_distance": 0.0594
+  },
+  {
+   "name": "cervicale_pt",
+   "joint": "vt1",
+   "segment": "t1",
+   "translation": [
+    0.0064,
+    1.52,
+    -0.0815
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0493
+  },
+  {
+   "name": "suprasternale_pt",
+   "joint": "vc7",
+   "segment": "c7",
+   "translation": [
+    0.0084,
+    1.4714,
+    0.0551
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vt1",
+   "bone_distance": 0.0938
+  },
+  {
+   "name": "l_neck_base_pt",
+   "joint": "vt1",
+   "segment": "t1",
+   "translation": [
+    0.0646,
+    1.5141,
+    -0.038
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vc7",
+   "bone_distance": 0.0466
+  },
+  {
+   "name": "r_neck_base_pt",
+   "joint": "vt1",
+   "segment": "t1",
+   "translation": [
+    -0.0419,
+    1.5149,
+    -0.022
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-vc7",
+   "bone_distance": 0.0408
+  },
+  {
+   "name": "l_acromion_pt",
+   "joint": "l_acromioclavicular",
+   "segment": "l_scapula",
+   "translation": [
+    0.2032,
+    1.476,
+    -0.049
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_sternoclavicular",
+   "bone_distance": 0.0398
+  },
+  {
+   "name": "l_axilla_distal_pt",
+   "joint": "l_acromioclavicular",
+   "segment": "l_scapula",
+   "translation": [
+    0.1706,
+    1.4072,
+    -0.0875
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_sternoclavicular",
+   "bone_distance": 0.0547
+  },
+  {
+   "name": "l_axilla_posterior_folds_pt",
+   "joint": "l_shoulder",
+   "segment": "l_upperarm",
+   "translation": [
+    0.1729,
+    1.3576,
+    -0.1087
+   ],
+   "source": "R7:estimated+R6:reattached-from-vt1",
+   "bone_distance": 0.0686
+  },
+  {
+   "name": "l_axilla_proximal_pt",
+   "joint": "l_shoulder",
+   "segment": "l_upperarm",
+   "translation": [
+    0.1777,
+    1.4065,
+    -0.0075
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_sternoclavicular",
+   "bone_distance": 0.0423
+  },
+  {
+   "name": "l_clavicale_pt",
+   "joint": "vc7",
+   "segment": "c7",
+   "translation": [
+    0.0271,
+    1.4943,
+    0.0394
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-vt1",
+   "bone_distance": 0.0708
+  },
+  {
+   "name": "r_acromion_pt",
+   "joint": "r_acromioclavicular",
+   "segment": "r_scapula",
+   "translation": [
+    -0.1905,
+    1.4791,
+    -0.0431
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_sternoclavicular",
+   "bone_distance": 0.0398
+  },
+  {
+   "name": "r_axilla_distal_pt",
+   "joint": "r_acromioclavicular",
+   "segment": "r_scapula",
+   "translation": [
+    -0.1603,
+    1.4098,
+    -0.0826
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_sternoclavicular",
+   "bone_distance": 0.0548
+  },
+  {
+   "name": "r_axilla_posterior_folds_pt",
+   "joint": "r_shoulder",
+   "segment": "r_upperarm",
+   "translation": [
+    -0.1607,
+    1.3607,
+    -0.1025
+   ],
+   "source": "R7:estimated+R6:reattached-from-vt1",
+   "bone_distance": 0.0693
+  },
+  {
+   "name": "r_axilla_proximal_pt",
+   "joint": "r_shoulder",
+   "segment": "r_upperarm",
+   "translation": [
+    -0.1626,
+    1.4072,
+    -0.0031
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_sternoclavicular",
+   "bone_distance": 0.0433
+  },
+  {
+   "name": "r_clavicale_pt",
+   "joint": "vc7",
+   "segment": "c7",
+   "translation": [
+    -0.0115,
+    1.4943,
+    0.04
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-vt1",
+   "bone_distance": 0.0706
+  },
+  {
+   "name": "adams_apple_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    0.0066,
+    1.5662,
+    0.0566
+   ],
+   "source": "R7:estimated+R6:reattached-from-vc3",
+   "bone_distance": 0.0636
+  },
+  {
+   "name": "glabella_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    0.0,
+    1.6512,
+    0.0892
+   ],
+   "source": "R7:estimated+R6:reattached-from-vc1",
+   "bone_distance": 0.0537
+  },
+  {
+   "name": "l_ectocanthus_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    0.0536,
+    1.6332,
+    0.0582
+   ],
+   "source": "R7:estimated+R6:reattached-from-vc1",
+   "bone_distance": 0.0215
+  },
+  {
+   "name": "l_infraorbitale_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    0.0341,
+    1.6171,
+    0.0752
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0297
+  },
+  {
+   "name": "l_tragion_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    0.0739,
+    1.6348,
+    0.0282
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0459
+  },
+  {
+   "name": "nuchale_pt",
+   "joint": "vc3",
+   "segment": "c3",
+   "translation": [
+    0.0039,
+    1.5972,
+    -0.0796
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-skullbase",
+   "bone_distance": 0.0695
+  },
+  {
+   "name": "opisthocranion_pt",
+   "joint": "vc2",
+   "segment": "c2",
+   "translation": [
+    0.0,
+    1.6432,
+    -0.0964
+   ],
+   "source": "R7:estimated+R6:reattached-from-vc1",
+   "bone_distance": 0.0976
+  },
+  {
+   "name": "r_ectocanthus_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    -0.0536,
+    1.6332,
+    0.0582
+   ],
+   "source": "R7:estimated+R6:reattached-from-vc1",
+   "bone_distance": 0.0215
+  },
+  {
+   "name": "r_infraorbitale_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    -0.0237,
+    1.6171,
+    0.0752
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0313
+  },
+  {
+   "name": "r_tragion_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    -0.0646,
+    1.6347,
+    0.0302
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0369
+  },
+  {
+   "name": "sellion_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    0.0058,
+    1.6316,
+    0.0852
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0445
+  },
+  {
+   "name": "skull_vertex_pt",
+   "joint": "skullbase",
+   "segment": "skull",
+   "translation": [
+    0.005,
+    1.7504,
+    0.0055
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.1209
+  },
+  {
+   "name": "l_gonion_pt",
+   "joint": "vc5",
+   "segment": "c5",
+   "translation": [
+    0.0631,
+    1.553,
+    0.033
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-skullbase",
+   "bone_distance": 0.0699
+  },
+  {
+   "name": "menton_pt",
+   "joint": "vc6",
+   "segment": "c6",
+   "translation": [
+    0.0,
+    1.545,
+    0.0752
+   ],
+   "source": "R7:estimated+R6:reattached-from-skullbase",
+   "bone_distance": 0.084
+  },
+  {
+   "name": "r_gonion_pt",
+   "joint": "vc5",
+   "segment": "c5",
+   "translation": [
+    -0.052,
+    1.5529,
+    0.0347
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-skullbase",
+   "bone_distance": 0.0726
+  },
+  {
+   "name": "supramenton_pt",
+   "joint": "vc6",
+   "segment": "c6",
+   "translation": [
+    0.0061,
+    1.541,
+    0.0805
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-skullbase",
+   "bone_distance": 0.0894
+  },
+  {
+   "name": "l_bideltoid_pt",
+   "joint": "l_shoulder",
+   "segment": "l_upperarm",
+   "translation": [
+    0.2479,
+    1.3976,
+    -0.0387
+   ],
+   "source": "R7:estimated+R6:reattached-from-l_acromioclavicular",
+   "bone_distance": 0.0454
+  },
+  {
+   "name": "l_humeral_lateral_epicondyles_pt",
+   "joint": "l_shoulder",
+   "segment": "l_upperarm",
+   "translation": [
+    0.228,
+    1.1482,
+    -0.11
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-l_acromioclavicular",
+   "bone_distance": 0.0504
+  },
+  {
+   "name": "l_humeral_medial_epicondyles_pt",
+   "joint": "l_elbow",
+   "segment": "l_forearm",
+   "translation": [
+    0.1735,
+    1.1272,
+    -0.1113
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-l_shoulder",
+   "bone_distance": 0.0515
+  },
+  {
+   "name": "l_olecranon_pt",
+   "joint": "l_shoulder",
+   "segment": "l_upperarm",
+   "translation": [
+    0.1962,
+    1.1375,
+    -0.1123
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_elbow",
+   "bone_distance": 0.0444
+  },
+  {
+   "name": "l_radial_styloid_pt",
+   "joint": "l_radiocarpal",
+   "segment": "l_carpal",
+   "translation": [
+    0.1901,
+    0.8645,
+    -0.0415
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_elbow",
+   "bone_distance": 0.0166
+  },
+  {
+   "name": "l_radiale_pt",
+   "joint": "l_elbow",
+   "segment": "l_forearm",
+   "translation": [
+    0.2182,
+    1.1212,
+    -0.1167
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0518
+  },
+  {
+   "name": "l_ulnar_styloid_pt",
+   "joint": "l_radiocarpal",
+   "segment": "l_carpal",
+   "translation": [
+    0.2142,
+    0.8529,
+    -0.0648
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0167
+  },
+  {
+   "name": "l_carpal_distal_phalanx_1_tip",
+   "joint": "l_carpal_interphalangeal_1",
+   "segment": "l_carpal_distal_phalanx_1",
+   "translation": [
+    0.1958,
+    0.8109,
+    0.0628
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_metacarpal_phalanx_2_pt",
+   "joint": "l_midcarpal_2",
+   "segment": "l_trapezoid",
+   "translation": [
+    0.2009,
+    0.8139,
+    -0.0237
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_radiocarpal",
+   "bone_distance": 0.0092
+  },
+  {
+   "name": "l_carpal_distal_phalanx_2_tip",
+   "joint": "l_carpal_distal_interphalangeal_2",
+   "segment": "l_carpal_distal_phalanx_2",
+   "translation": [
+    0.2036,
+    0.6971,
+    -0.0227
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_dactylion_pt",
+   "joint": "l_carpal_proximal_interphalangeal_3",
+   "segment": "l_carpal_middle_phalanx_3",
+   "translation": [
+    0.2056,
+    0.6743,
+    -0.0482
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_carpal_distal_interphalangeal_2",
+   "bone_distance": 0.027
+  },
+  {
+   "name": "l_metacarpal_phalanx_3_pt",
+   "joint": "l_metacarpophalangeal_3",
+   "segment": "l_carpal_proximal_phalanx_3",
+   "translation": [
+    0.1987,
+    0.7818,
+    -0.041
+   ],
+   "source": "R7:estimated+R6:reattached-from-l_midcarpal_3",
+   "bone_distance": 0.012
+  },
+  {
+   "name": "l_carpal_distal_phalanx_3_tip",
+   "joint": "l_carpal_distal_interphalangeal_3",
+   "segment": "l_carpal_distal_phalanx_3",
+   "translation": [
+    0.2036,
+    0.6814,
+    -0.0487
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_metacarpal_phalanx_5_pt",
+   "joint": "l_metacarpophalangeal_5",
+   "segment": "l_carpal_proximal_phalanx_5",
+   "translation": [
+    0.1929,
+    0.786,
+    -0.1122
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-l_radiocarpal",
+   "bone_distance": 0.0086
+  },
+  {
+   "name": "l_carpal_distal_phalanx_4_tip",
+   "joint": "l_carpal_distal_interphalangeal_4",
+   "segment": "l_carpal_distal_phalanx_4",
+   "translation": [
+    0.1991,
+    0.6864,
+    -0.076
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "l_carpal_distal_phalanx_5_tip",
+   "joint": "l_carpal_distal_interphalangeal_5",
+   "segment": "l_carpal_distal_phalanx_5",
+   "translation": [
+    0.1956,
+    0.7146,
+    -0.1012
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_bideltoid_pt",
+   "joint": "r_shoulder",
+   "segment": "r_upperarm",
+   "translation": [
+    -0.2357,
+    1.4007,
+    -0.0325
+   ],
+   "source": "R7:estimated+R6:reattached-from-r_acromioclavicular",
+   "bone_distance": 0.0446
+  },
+  {
+   "name": "r_humeral_lateral_epicondyles_pt",
+   "joint": "r_shoulder",
+   "segment": "r_upperarm",
+   "translation": [
+    -0.2224,
+    1.1517,
+    -0.1033
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-r_acromioclavicular",
+   "bone_distance": 0.0506
+  },
+  {
+   "name": "r_humeral_medial_epicondyles_pt",
+   "joint": "r_elbow",
+   "segment": "r_forearm",
+   "translation": [
+    -0.168,
+    1.1298,
+    -0.1062
+   ],
+   "source": "Humanoid4_1+R6:reattached-from-r_shoulder",
+   "bone_distance": 0.052
+  },
+  {
+   "name": "r_olecranon_pt",
+   "joint": "r_shoulder",
+   "segment": "r_upperarm",
+   "translation": [
+    -0.1907,
+    1.1405,
+    -0.1065
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_elbow",
+   "bone_distance": 0.0447
+  },
+  {
+   "name": "r_radial_styloid_pt",
+   "joint": "r_radiocarpal",
+   "segment": "r_carpal",
+   "translation": [
+    -0.1884,
+    0.8676,
+    -0.036
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_elbow",
+   "bone_distance": 0.0157
+  },
+  {
+   "name": "r_radiale_pt",
+   "joint": "r_elbow",
+   "segment": "r_forearm",
+   "translation": [
+    -0.213,
+    1.1305,
+    -0.1091
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0507
+  },
+  {
+   "name": "r_ulnar_styloid_pt",
+   "joint": "r_radiocarpal",
+   "segment": "r_carpal",
+   "translation": [
+    -0.2117,
+    0.8562,
+    -0.0584
+   ],
+   "source": "loa3-illustrated",
+   "bone_distance": 0.0162
+  },
+  {
+   "name": "r_carpal_distal_phalanx_1_tip",
+   "joint": "r_carpal_interphalangeal_1",
+   "segment": "r_carpal_distal_phalanx_1",
+   "translation": [
+    -0.1857,
+    0.814,
+    0.0656
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_metacarpal_phalanx_2_pt",
+   "joint": "r_midcarpal_2",
+   "segment": "r_trapezoid",
+   "translation": [
+    -0.1977,
+    0.8169,
+    -0.0177
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_radiocarpal",
+   "bone_distance": 0.0087
+  },
+  {
+   "name": "r_carpal_distal_phalanx_2_tip",
+   "joint": "r_carpal_distal_interphalangeal_2",
+   "segment": "r_carpal_distal_phalanx_2",
+   "translation": [
+    -0.1938,
+    0.7001,
+    -0.0164
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_dactylion_pt",
+   "joint": "r_carpal_proximal_interphalangeal_3",
+   "segment": "r_carpal_middle_phalanx_3",
+   "translation": [
+    -0.1941,
+    0.6772,
+    -0.0423
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_carpal_distal_interphalangeal_2",
+   "bone_distance": 0.027
+  },
+  {
+   "name": "r_metacarpal_phalanx_3_pt",
+   "joint": "r_metacarpophalangeal_3",
+   "segment": "r_carpal_proximal_phalanx_3",
+   "translation": [
+    -0.1972,
+    0.7849,
+    -0.0348
+   ],
+   "source": "R7:estimated+R6:reattached-from-r_midcarpal_3",
+   "bone_distance": 0.012
+  },
+  {
+   "name": "r_carpal_distal_phalanx_3_tip",
+   "joint": "r_carpal_distal_interphalangeal_3",
+   "segment": "r_carpal_distal_phalanx_3",
+   "translation": [
+    -0.1931,
+    0.6845,
+    -0.0425
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_metacarpal_phalanx_5_pt",
+   "joint": "r_metacarpophalangeal_5",
+   "segment": "r_carpal_proximal_phalanx_5",
+   "translation": [
+    -0.1929,
+    0.789,
+    -0.1064
+   ],
+   "source": "loa3-illustrated+R6:reattached-from-r_radiocarpal",
+   "bone_distance": 0.0089
+  },
+  {
+   "name": "r_carpal_distal_phalanx_4_tip",
+   "joint": "r_carpal_distal_interphalangeal_4",
+   "segment": "r_carpal_distal_phalanx_4",
+   "translation": [
+    -0.1899,
+    0.6896,
+    -0.0698
+   ],
+   "source": "R5:tip-extrapolated"
+  },
+  {
+   "name": "r_carpal_distal_phalanx_5_tip",
+   "joint": "r_carpal_distal_interphalangeal_5",
+   "segment": "r_carpal_distal_phalanx_5",
+   "translation": [
+    -0.1912,
+    0.7583,
+    -0.0958
+   ],
+   "source": "R5:tip-extrapolated"
+  }
+ ],
+ "checks": {
+  "center_mismatch_4_vs_4_1": [
+   "l_talocalcaneonavicular",
+   "l_cuneonavicular_1",
+   "l_tarsometatarsal_1",
+   "l_metatarsophalangeal_1",
+   "l_cuneonavicular_2",
+   "l_tarsometatarsal_2",
+   "l_metatarsophalangeal_2",
+   "l_tarsal_proximal_interphalangeal_2",
+   "l_tarsal_distal_interphalangeal_2",
+   "l_cuneonavicular_3",
+   "l_tarsometatarsal_3",
+   "l_metatarsophalangeal_3",
+   "l_tarsal_proximal_interphalangeal_3",
+   "l_tarsal_distal_interphalangeal_3",
+   "l_calcaneocuboid",
+   "l_transversetarsal",
+   "l_tarsometatarsal_4",
+   "l_metatarsophalangeal_4",
+   "l_tarsal_proximal_interphalangeal_4",
+   "l_tarsal_distal_interphalangeal_4",
+   "l_tarsometatarsal_5",
+   "l_metatarsophalangeal_5",
+   "l_tarsal_proximal_interphalangeal_5",
+   "l_tarsal_distal_interphalangeal_5",
+   "r_talocalcaneonavicular",
+   "r_cuneonavicular_1",
+   "r_tarsometatarsal_1",
+   "r_metatarsophalangeal_1",
+   "r_cuneonavicular_2",
+   "r_tarsometatarsal_2",
+   "r_metatarsophalangeal_2",
+   "r_tarsal_proximal_interphalangeal_2",
+   "r_tarsal_distal_interphalangeal_2",
+   "r_cuneonavicular_3",
+   "r_tarsometatarsal_3",
+   "r_metatarsophalangeal_3",
+   "r_tarsal_proximal_interphalangeal_3",
+   "r_tarsal_distal_interphalangeal_3",
+   "r_calcaneocuboid",
+   "r_transversetarsal",
+   "r_tarsometatarsal_4",
+   "r_metatarsophalangeal_4",
+   "r_tarsal_proximal_interphalangeal_4",
+   "r_tarsal_distal_interphalangeal_4",
+   "r_tarsometatarsal_5",
+   "r_metatarsophalangeal_5",
+   "r_tarsal_proximal_interphalangeal_5",
+   "r_tarsal_distal_interphalangeal_5",
+   "l_eyelid_joint",
+   "r_eyelid_joint",
+   "l_eyeball_joint",
+   "r_eyeball_joint",
+   "l_eyebrow_joint",
+   "r_eyebrow_joint",
+   "temporomandibular",
+   "l_midcarpal_1",
+   "l_midcarpal_2",
+   "l_midcarpal_3",
+   "l_midcarpal_4_5",
+   "r_midcarpal_1",
+   "r_midcarpal_2",
+   "r_midcarpal_3",
+   "r_midcarpal_4_5"
+  ],
+  "joints_not_in_enum": [],
+  "enum_joints_not_in_model": [],
+  "segments_not_in_enum": [],
+  "enum_segments_not_in_model": [
+   "jaw",
+   "l_carpal_distal_phalanx_1",
+   "l_carpal_distal_phalanx_2",
+   "l_carpal_distal_phalanx_3",
+   "l_carpal_distal_phalanx_4",
+   "l_carpal_distal_phalanx_5",
+   "l_eyeball",
+   "l_eyebrow",
+   "l_eyelid",
+   "l_tarsal_distal_phalanx_1",
+   "l_tarsal_distal_phalanx_2",
+   "l_tarsal_distal_phalanx_3",
+   "l_tarsal_distal_phalanx_4",
+   "l_tarsal_distal_phalanx_5",
+   "r_carpal_distal_phalanx_1",
+   "r_carpal_distal_phalanx_2",
+   "r_carpal_distal_phalanx_3",
+   "r_carpal_distal_phalanx_4",
+   "r_carpal_distal_phalanx_5",
+   "r_eyeball",
+   "r_eyebrow",
+   "r_eyelid",
+   "r_tarsal_distal_phalanx_1",
+   "r_tarsal_distal_phalanx_2",
+   "r_tarsal_distal_phalanx_3",
+   "r_tarsal_distal_phalanx_4",
+   "r_tarsal_distal_phalanx_5"
+  ],
+  "sites_not_in_enum": [
+   "l_carpal_distal_phalanx_1_tip",
+   "l_carpal_distal_phalanx_2_tip",
+   "l_carpal_distal_phalanx_3_tip",
+   "l_carpal_distal_phalanx_4_tip",
+   "l_carpal_distal_phalanx_5_tip",
+   "l_clavicale",
+   "l_femoral_lateral_epicondyles",
+   "l_femoral_medial_epicondyles",
+   "l_humeral_lateral_epicondyles",
+   "l_humeral_medial_epicondyles",
+   "l_tarsal_distal_phalanx_1_tip",
+   "l_tarsal_distal_phalanx_2_tip",
+   "l_tarsal_distal_phalanx_3_tip",
+   "l_tarsal_distal_phalanx_4_tip",
+   "l_tarsal_distal_phalanx_5_tip",
+   "r_carpal_distal_phalanx_1_tip",
+   "r_carpal_distal_phalanx_2_tip",
+   "r_carpal_distal_phalanx_3_tip",
+   "r_carpal_distal_phalanx_4_tip",
+   "r_carpal_distal_phalanx_5_tip",
+   "r_clavicale",
+   "r_femoral_lateral_epicondyles",
+   "r_femoral_medial_epicondyles",
+   "r_humeral_lateral_epicondyles",
+   "r_humeral_medial_epicondyles",
+   "r_tarsal_distal_phalanx_1_tip",
+   "r_tarsal_distal_phalanx_2_tip",
+   "r_tarsal_distal_phalanx_3_tip",
+   "r_tarsal_distal_phalanx_4_tip",
+   "r_tarsal_distal_phalanx_5_tip",
+   "spine_2_middle_back"
+  ],
+  "loa3_vs_illustrated_joints": {
+   "only_carlson": [],
+   "only_brutzman": []
+  },
+  "loa3_center_diffs_over_1mm": [
+   [
+    "l_tarsometatarsal_2",
+    3.4469
+   ],
+   [
+    "l_metatarsophalangeal_2",
+    4.7757
+   ],
+   [
+    "l_tarsal_distal_interphalangeal_2",
+    5.8743
+   ],
+   [
+    "r_hip",
+    0.0047
+   ],
+   [
+    "r_knee",
+    0.0173
+   ],
+   [
+    "r_talocrural",
+    0.03
+   ],
+   [
+    "r_tarsometatarsal_2",
+    3.4479
+   ],
+   [
+    "r_metatarsophalangeal_2",
+    4.7757
+   ],
+   [
+    "r_tarsal_distal_interphalangeal_2",
+    5.8743
+   ],
+   [
+    "l_eyeball_joint",
+    4.1053
+   ],
+   [
+    "l_eyelid_joint",
+    2.2029
+   ],
+   [
+    "l_eyebrow_joint",
+    5.1669
+   ],
+   [
+    "r_eyeball_joint",
+    4.1053
+   ],
+   [
+    "r_eyelid_joint",
+    2.2199
+   ],
+   [
+    "r_eyebrow_joint",
+    5.1669
+   ],
+   [
+    "temporomandibular",
+    1.133
+   ],
+   [
+    "r_sternoclavicular",
+    0.0126
+   ],
+   [
+    "r_acromioclavicular",
+    0.0126
+   ],
+   [
+    "r_shoulder",
+    0.0122
+   ],
+   [
+    "r_elbow",
+    0.0065
+   ],
+   [
+    "r_radiocarpal",
+    0.0062
+   ],
+   [
+    "r_carpometacarpal_1",
+    0.0061
+   ],
+   [
+    "r_metacarpophalangeal_1",
+    0.0077
+   ],
+   [
+    "r_carpal_interphalangeal_1",
+    0.0091
+   ],
+   [
+    "r_carpometacarpal_2",
+    0.0062
+   ],
+   [
+    "r_metacarpophalangeal_2",
+    0.0062
+   ],
+   [
+    "r_carpal_proximal_interphalangeal_2",
+    0.0063
+   ],
+   [
+    "r_carpal_distal_interphalangeal_2",
+    0.0083
+   ],
+   [
+    "r_carpometacarpal_3",
+    0.0062
+   ],
+   [
+    "r_metacarpophalangeal_3",
+    0.0062
+   ],
+   [
+    "r_carpal_proximal_interphalangeal_3",
+    0.0063
+   ],
+   [
+    "r_carpal_distal_interphalangeal_3",
+    0.0087
+   ],
+   [
+    "r_carpometacarpal_4",
+    0.0062
+   ],
+   [
+    "r_metacarpophalangeal_4",
+    0.0062
+   ],
+   [
+    "r_carpal_proximal_interphalangeal_4",
+    0.0061
+   ],
+   [
+    "r_carpal_distal_interphalangeal_4",
+    0.0075
+   ],
+   [
+    "r_carpometacarpal_5",
+    0.0061
+   ],
+   [
+    "r_metacarpophalangeal_5",
+    0.0061
+   ],
+   [
+    "r_carpal_proximal_interphalangeal_5",
+    0.0061
+   ],
+   [
+    "r_carpal_distal_interphalangeal_5",
+    0.0263
+   ]
+  ]
+ },
+ "provenance": {
+  "x3d.py": {
+   "file": "x3d.py",
+   "sha256_16": "6040804a4b0c003a"
+  },
+  "models": {
+   "Humanoid1.x3d": "038f0fccccdde5b0",
+   "Humanoid2.x3d": "5702920bca40f552",
+   "Humanoid3.x3d": "722cf91ef2344655",
+   "Humanoid4.x3d": "912b66d0400cc3e6",
+   "Humanoid4_1.x3d": "61203423b83550fc",
+   "HAnim2SpecificationLOA3Illustrated.x3d": "05a7880829e004d3"
+  },
+  "repo": "coderextreme/x3dschema (Apache-2.0)"
+ }
+}

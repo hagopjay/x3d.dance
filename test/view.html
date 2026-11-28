@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#222}x3d-canvas{width:100vw;height:100vh;display:block}</style></head>
+<body><x3d-canvas id="c" src="" debug="false" contextMenu="false"></x3d-canvas>
+<script src="../web/vendor/x_ite/x_ite.min.js"></script>
+<script>
+const q=new URLSearchParams(location.search); const c=document.getElementById('c');
+window.__log=[]; const ol=console.error; console.error=(...a)=>{__log.push(a.join(' '));ol(...a)};
+c.setAttribute('src', q.get('src'));
+X3D(async()=>{ const b=c.browser; await new Promise(r=>{b.addBrowserCallback('t',X3D.X3DConstants.INITIALIZED_EVENT,()=>r())}); window.__ready=true; });
+</script></body></html>

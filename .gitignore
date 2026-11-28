@@ -1,0 +1,7 @@
+music/
+out/
+web/vendor/
+node_modules/
+__pycache__/
+*.pyc
+third_party/

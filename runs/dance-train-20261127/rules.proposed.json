@@ -1,0 +1,212 @@
+{
+ "rules": [
+  {
+   "move": "two_step",
+   "witness": "balance",
+   "rate": 0.741,
+   "frames": 7075,
+   "limit": 0.25,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Ada@synthetic hiphop"
+   ],
+   "action": {
+    "weight": 0.5,
+    "maxScale": 0.85
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.5,
+   "maxScale": 0.85,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "two_step",
+   "witness": "slide",
+   "rate": 0.058,
+   "frames": 7075,
+   "limit": 0.05,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Ada@synthetic hiphop"
+   ],
+   "action": {
+    "weight": 0.6
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.6,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "kick_ball_change",
+   "witness": "balance",
+   "rate": 0.288,
+   "frames": 5162,
+   "limit": 0.25,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Rex@synthetic house"
+   ],
+   "action": {
+    "weight": 0.5,
+    "maxScale": 0.85
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.5,
+   "maxScale": 0.85,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "kick_ball_change",
+   "witness": "slide",
+   "rate": 0.089,
+   "frames": 5162,
+   "limit": 0.05,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Rex@synthetic house"
+   ],
+   "action": {
+    "weight": 0.6
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.6,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "running_man",
+   "witness": "balance",
+   "rate": 0.683,
+   "frames": 520,
+   "limit": 0.25,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Ada@local file dq.f32 @60s (not redistributed)"
+   ],
+   "action": {
+    "weight": 0.5,
+    "maxScale": 0.85
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.5,
+   "maxScale": 0.85,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "running_man",
+   "witness": "slide",
+   "rate": 0.206,
+   "frames": 520,
+   "limit": 0.05,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Ada@local file dq.f32 @60s (not redistributed)"
+   ],
+   "action": {
+    "weight": 0.6
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.6,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "spin",
+   "witness": "balance",
+   "rate": 0.607,
+   "frames": 1098,
+   "limit": 0.25,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Rex@synthetic house"
+   ],
+   "action": {
+    "weight": 0.5,
+    "maxScale": 0.85
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.5,
+   "maxScale": 0.85,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "spin",
+   "witness": "slide",
+   "rate": 0.839,
+   "frames": 1098,
+   "limit": 0.05,
+   "counterexample": [
+    "Ada@synthetic house",
+    "Rex@synthetic house"
+   ],
+   "action": {
+    "weight": 0.6
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.6,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "skate",
+   "witness": "balance",
+   "rate": 0.879,
+   "frames": 1074,
+   "limit": 0.25,
+   "counterexample": [
+    "Rex@synthetic house",
+    "Ada@synthetic house"
+   ],
+   "action": {
+    "weight": 0.5,
+    "maxScale": 0.85
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.5,
+   "maxScale": 0.85,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "skate",
+   "witness": "slide",
+   "rate": 0.07,
+   "frames": 1074,
+   "limit": 0.05,
+   "counterexample": [
+    "Rex@synthetic house",
+    "Ada@synthetic house"
+   ],
+   "action": {
+    "weight": 0.6
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.6,
+   "born": "runs/dance-train-20261127"
+  },
+  {
+   "move": "body_roll",
+   "witness": "slide",
+   "rate": 0.058,
+   "frames": 4655,
+   "limit": 0.05,
+   "counterexample": [
+    "Rex@synthetic funk",
+    "Ada@synthetic funk"
+   ],
+   "action": {
+    "weight": 0.6
+   },
+   "grade": "L",
+   "active": true,
+   "weight": 0.6,
+   "born": "runs/dance-train-20261127"
+  }
+ ]
+}

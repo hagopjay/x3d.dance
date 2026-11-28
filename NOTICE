@@ -1,0 +1,13 @@
+hanim/spec.json is derived from:
+  * HAnim joint/segment/feature-point name enumerations in x3d.py 4.0.65.8 (X3DUOM-generated, Web3D Consortium)
+  * hierarchy, joint centers and site positions in coderextreme/x3dschema examples Humanoid1-4.x3d,
+    Humanoid4_1.x3d and HAnim2SpecificationLOA3Illustrated.x3d (commit 3c10248, Apache License 2.0),
+    which reproduce ISO/IEC 19774-1:2019 Annex A suggested values.
+  Reconciliation rules R0-R7 are documented in docs/HANIM-SPEC-NOTES.md; raw values are kept as spec_center.
+The lab loads X_ITE (MIT, create3000) from web/vendor, installed by `npm run setup`, not committed.
+No music is included; demo grooves are synthesised by web/src/synth.js.
+Dancer bodies (web/stage-*.x3d geometry, web/assets/mh/* textures) are derived from MakeHuman assets released
+as CC0 in September 2020 (hm08 base mesh, macro targets, default rig + weights, eyes, ponytail01, short02,
+female_sportsuit01, male_casualsuit06, shoes01, shoes05, eyebrow001, eyelashes01). Sources, pinned in
+tools/fetch_mh_assets.sh: makehumancommunity/makehuman @ a8bc2d5, and the system-asset mirror
+vidya-hub/makehuman-core @ 06e129a. Credit: MakeHuman team / Data Collection AB (attribution not required by CC0).

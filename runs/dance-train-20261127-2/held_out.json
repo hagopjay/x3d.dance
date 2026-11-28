@@ -1,0 +1,89 @@
+{
+ "tracks": [
+  "synthetic house (synth seed 8)",
+  "synthetic hiphop (synth seed 8)",
+  "synthetic funk (synth seed 8)",
+  "local file dq.f32 @60s (not redistributed) (+40 s)"
+ ],
+ "perform_seed": 6,
+ "baseline": {
+  "fit": {
+   "ada": 13.215,
+   "rex": 13.063
+  },
+  "pass": {
+   "ada": 1,
+   "rex": 0.975
+  },
+  "witnesses": {
+   "ada": {
+    "groove.bounce_cm": 2.5944,
+    "groove.knee_deg": 31.1482,
+    "musicality.bounce_on_beat": 0.4585,
+    "smoothness.wrist_jerk_median": 166.441,
+    "involvement.joints_moving": 1,
+    "overlap.lockstep_stops": 0,
+    "balance.com_supported": 0.9296,
+    "contact.foot_slide_mm": 0.6101,
+    "contact.hands_in_torso": 0,
+    "limits.clamps_per_frame": 0.0078,
+    "partner.phase_coherence": 0.9916,
+    "variety.entropy": 0.8439
+   },
+   "rex": {
+    "groove.bounce_cm": 3.8547,
+    "groove.knee_deg": 36.8416,
+    "musicality.bounce_on_beat": 0.5424,
+    "smoothness.wrist_jerk_median": 170.9102,
+    "involvement.joints_moving": 1,
+    "overlap.lockstep_stops": 0,
+    "balance.com_supported": 0.9266,
+    "contact.foot_slide_mm": 1.018,
+    "contact.hands_in_torso": 0,
+    "limits.clamps_per_frame": 0.0089,
+    "partner.phase_coherence": 0.9916,
+    "variety.entropy": 0.8418
+   }
+  }
+ },
+ "trained": {
+  "fit": {
+   "ada": 12.962,
+   "rex": 13.552
+  },
+  "pass": {
+   "ada": 0.975,
+   "rex": 1
+  },
+  "witnesses": {
+   "ada": {
+    "groove.bounce_cm": 2.6861,
+    "groove.knee_deg": 30.5822,
+    "musicality.bounce_on_beat": 0.5364,
+    "smoothness.wrist_jerk_median": 109.8196,
+    "involvement.joints_moving": 1,
+    "overlap.lockstep_stops": 0.0018,
+    "balance.com_supported": 0.9278,
+    "contact.foot_slide_mm": 0.5097,
+    "contact.hands_in_torso": 0,
+    "limits.clamps_per_frame": 0.0352,
+    "partner.phase_coherence": 0.9657,
+    "variety.entropy": 0.889
+   },
+   "rex": {
+    "groove.bounce_cm": 3.8996,
+    "groove.knee_deg": 35.4766,
+    "musicality.bounce_on_beat": 0.5316,
+    "smoothness.wrist_jerk_median": 163.3658,
+    "involvement.joints_moving": 1,
+    "overlap.lockstep_stops": 0.0006,
+    "balance.com_supported": 0.9696,
+    "contact.foot_slide_mm": 0.0653,
+    "contact.hands_in_torso": 0,
+    "limits.clamps_per_frame": 0.0161,
+    "partner.phase_coherence": 0.9657,
+    "variety.entropy": 0.8556
+   }
+  }
+ }
+}

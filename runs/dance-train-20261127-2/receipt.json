@@ -1,0 +1,160 @@
+{
+ "kind": "dance-training",
+ "grade": "C",
+ "created": "2026-11-28T00:14:26.727Z",
+ "out": "runs/dance-train-20261127-2",
+ "inputs": {
+  "limits_sha256": "e320aa8ac1f364c7a77abc0cbd104a4d715a7bed709fc03b630226fd05ac6ad3",
+  "code_commit": "961ac46+dirty",
+  "candidate_inventory_sha256": "52b93c21f7e6f76e9ded425fa42ef045ccb18349d025947622f8ae1f366ca130",
+  "inventory": {
+   "web/src/dancer.js": "9c67b84ea98d827a62ee744bd996fcd1ce304ec9a3b052958d37d2831d4c5747",
+   "web/src/style.js": "90ca1767538c22621d8f972ea01c17f97f7bca9700772f9fa1d31daeedc40322",
+   "web/src/ik.js": "8c9b7cd7c387f7b73b9a356f8f73aeb463290d7407499e7d24263b9c980f9236",
+   "web/src/witness.js": "ce217b45a7e4770d932fe78157ee1ab4c1e4d4ecc54e40f4c4fc481e48288fe9",
+   "web/src/genome.js": "27cc0ae2cfec816acefc319e7b2bf45959da9cae43e3d48d5b8a2a58ed4efeb1",
+   "web/src/evolve.js": "d0131ce8eba7f2196d35d46afa1e5f40d4e7dc5aafd6d881af19f692689725fc",
+   "web/src/dsp.js": "cd2fab0bbc792671591a8bcdf89874208dd626acdc1eb922235936b6bf541551",
+   "web/data/moves.json": "68925b4d1732a85faf48c570dc48de22c8eb1467280c80d4e92938e1eb09c000",
+   "web/data/skeleton_ada.json": "8ab17e420c72b67d4b71a8226c389565574a83c0cbb5565261c109e52508829d",
+   "web/data/skeleton_rex.json": "466df564209ae0328d16c5ac75a0e64c10af2fa03ca31505b46ab63ce9ea4f3b",
+   "tools/train.mjs": "3af6e04652d67d3f727300c4f840b902d29f69da22ccebd93cc9bd569e14eb99",
+   "test/witness_run.mjs": "4fc94cab68d9e6b7a2679baef408d654a72aecc5765932f9cb117120bc157072"
+  },
+  "tracks": [
+   {
+    "name": "synthetic house",
+    "seconds": 20,
+    "pcm_sha256": "0489db512b68c6b2e8655a9d072dbe5089fd0f06c386c567a3ff03f822afe91a"
+   },
+   {
+    "name": "synthetic hiphop",
+    "seconds": 20,
+    "pcm_sha256": "d99d59a3a92b819416d8b29ea49cec3011fad39ae32b9977b7b67d6c53e41d55"
+   },
+   {
+    "name": "synthetic funk",
+    "seconds": 20,
+    "pcm_sha256": "e72e4a181a7a74bd99d831ec29d055c576f469b955785251425bebaf2f18fef1"
+   },
+   {
+    "name": "local file dq.f32 @60s (not redistributed)",
+    "seconds": 20,
+    "pcm_sha256": "49dd3b1414a193e53f744a09066aa9a05b360ad78e27ef732dad3fda5ba09411"
+   }
+  ],
+  "seeds": {
+   "ada": 31,
+   "rex": 37,
+   "perform": 5,
+   "held_out_perform": 6,
+   "held_out_synth": 8
+  },
+  "fitness": "mean of (paired partner, reference partner)",
+  "generations": 6,
+  "population": 6,
+  "rules_in": 0
+ },
+ "results": {
+  "fitness": {
+   "gen0_mean": {
+    "ada": 13.033,
+    "rex": 13.446
+   },
+   "last_mean": {
+    "ada": 13.214,
+    "rex": 13.48
+   }
+  },
+  "witness_pass_rate": {
+   "gen0_mean": {
+    "ada": 0.996,
+    "rex": 0.996
+   },
+   "last_mean": {
+    "ada": 0.992,
+    "rex": 0.996
+   }
+  },
+  "folded_rules": 9,
+  "best": {
+   "ada": "80du38",
+   "rex": "f7tyo7"
+  },
+  "best_by_generation": [
+   {
+    "gen": 0,
+    "ada": 13.302,
+    "rex": 13.568
+   },
+   {
+    "gen": 1,
+    "ada": 13.355,
+    "rex": 13.56
+   },
+   {
+    "gen": 2,
+    "ada": 13.313,
+    "rex": 13.555
+   },
+   {
+    "gen": 3,
+    "ada": 13.308,
+    "rex": 13.57
+   },
+   {
+    "gen": 4,
+    "ada": 13.304,
+    "rex": 13.551
+   },
+   {
+    "gen": 5,
+    "ada": 13.312,
+    "rex": 13.536
+   }
+  ],
+  "held_out": {
+   "baseline": {
+    "ada": 13.215,
+    "rex": 13.063
+   },
+   "trained": {
+    "ada": 12.962,
+    "rex": 13.552
+   },
+   "pass_baseline": {
+    "ada": 1,
+    "rex": 0.975
+   },
+   "pass_trained": {
+    "ada": 0.975,
+    "rex": 1
+   },
+   "verdict": "trained does NOT beat baseline on held-out for both dancers"
+  }
+ },
+ "budget": {
+  "paid_calls": 0,
+  "cloud_resources": 0,
+  "wall_seconds": 368
+ },
+ "limitations": [
+  "Witnesses read FK of the HAnim skeleton, not the skinned mesh; the CoM is a crude 9-point estimate.",
+  "Fitness comes from witnesses only: no human ratings in this run (the lab adds them).",
+  "Synthetic drum-machine grooves dominate the playlist; one local commercial track at most, not redistributed.",
+  "One machine, Node only; the lab in X_ITE replays the same code but was not part of this run.",
+  "Unsigned receipt: it shows drift; it does not authenticate authorship."
+ ],
+ "not_run": [
+  {
+   "witness": "eyes",
+   "status": "not_run",
+   "reason": "No person watched these generations; take films are reviewed separately."
+  },
+  {
+   "witness": "human_ratings",
+   "status": "not_run",
+   "reason": "Offline run."
+  }
+ ]
+}

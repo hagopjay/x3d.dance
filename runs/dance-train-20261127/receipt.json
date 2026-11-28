@@ -1,0 +1,106 @@
+{
+ "kind": "dance-training",
+ "grade": "C",
+ "created": "2026-11-27T23:55:59.930Z",
+ "out": "runs/dance-train-20261127",
+ "inputs": {
+  "limits_sha256": "e320aa8ac1f364c7a77abc0cbd104a4d715a7bed709fc03b630226fd05ac6ad3",
+  "code_commit": "1b6a0ef+dirty",
+  "candidate_inventory_sha256": "844495c2dc9dbdf972fc7702d9de3ebed187465d232ead5044ef32691648d251",
+  "inventory": {
+   "web/src/dancer.js": "304fbef094a5ea7b93364f957e93d796302f9da4a09edb5cf90df0988a710c4c",
+   "web/src/style.js": "bfe98d236c67cfe42c015b19c5791470cd6d7d51df285fbcdcbf999b746cc6ef",
+   "web/src/ik.js": "4269a135894e324ea28ee855e267bcc3c0ead15dec166438a7c30c3f0df6b343",
+   "web/src/witness.js": "f55905e34dcc1076129632a48ed01573c605c03ba1245d1b5de150655d3ac234",
+   "web/src/genome.js": "27cc0ae2cfec816acefc319e7b2bf45959da9cae43e3d48d5b8a2a58ed4efeb1",
+   "web/src/evolve.js": "d0131ce8eba7f2196d35d46afa1e5f40d4e7dc5aafd6d881af19f692689725fc",
+   "web/src/dsp.js": "cd2fab0bbc792671591a8bcdf89874208dd626acdc1eb922235936b6bf541551",
+   "web/data/moves.json": "293c4f63a78c6163e4065b516c6f5c24b47d3ac592e1d59b2ccb9e36547e02de",
+   "web/data/skeleton_ada.json": "f4ba154c0989afac5474ae5cdac9b13ac9efcdcf776fb9af555246c76be3929c",
+   "web/data/skeleton_rex.json": "1eb05bc08fb1f4745186a4be2a342419302e3d9f54ee66fc689023b554385530",
+   "tools/train.mjs": "e7f20edeb92dbd54b41cf04f333ce42c309738e9b02d29a5775f66633d17eb14",
+   "test/witness_run.mjs": "d3b1b09a03999dd743d596274efa7097db848ef553513d73e508fdba73812d4d"
+  },
+  "tracks": [
+   {
+    "name": "synthetic house",
+    "seconds": 20,
+    "pcm_sha256": "0489db512b68c6b2e8655a9d072dbe5089fd0f06c386c567a3ff03f822afe91a"
+   },
+   {
+    "name": "synthetic hiphop",
+    "seconds": 20,
+    "pcm_sha256": "d99d59a3a92b819416d8b29ea49cec3011fad39ae32b9977b7b67d6c53e41d55"
+   },
+   {
+    "name": "synthetic funk",
+    "seconds": 20,
+    "pcm_sha256": "e72e4a181a7a74bd99d831ec29d055c576f469b955785251425bebaf2f18fef1"
+   },
+   {
+    "name": "local file dq.f32 @60s (not redistributed)",
+    "seconds": 20,
+    "pcm_sha256": "49dd3b1414a193e53f744a09066aa9a05b360ad78e27ef732dad3fda5ba09411"
+   }
+  ],
+  "seeds": {
+   "ada": 31,
+   "rex": 37,
+   "perform": 5
+  },
+  "generations": 5,
+  "population": 6,
+  "rules_in": 0
+ },
+ "results": {
+  "fitness": {
+   "gen0_mean": {
+    "ada": 10.828,
+    "rex": 11.673
+   },
+   "last_mean": {
+    "ada": 10.291,
+    "rex": 11.411
+   }
+  },
+  "witness_pass_rate": {
+   "gen0_mean": {
+    "ada": 0.879,
+    "rex": 0.9
+   },
+   "last_mean": {
+    "ada": 0.825,
+    "rex": 0.879
+   }
+  },
+  "folded_rules": 11,
+  "best": {
+   "ada": "8bi3sk",
+   "rex": "8a92x8"
+  }
+ },
+ "budget": {
+  "paid_calls": 0,
+  "cloud_resources": 0,
+  "wall_seconds": 102
+ },
+ "limitations": [
+  "Witnesses read FK of the HAnim skeleton, not the skinned mesh; the CoM is a crude 9-point estimate.",
+  "Fitness comes from witnesses only: no human ratings in this run (the lab adds them).",
+  "Synthetic drum-machine grooves dominate the playlist; one local commercial track at most, not redistributed.",
+  "One machine, Node only; the lab in X_ITE replays the same code but was not part of this run.",
+  "Unsigned receipt: it shows drift; it does not authenticate authorship."
+ ],
+ "not_run": [
+  {
+   "witness": "eyes",
+   "status": "not_run",
+   "reason": "No person watched these generations; take films are reviewed separately."
+  },
+  {
+   "witness": "human_ratings",
+   "status": "not_run",
+   "reason": "Offline run."
+  }
+ ]
+}
