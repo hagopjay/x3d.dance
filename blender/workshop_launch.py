@@ -1,0 +1,173 @@
+"""Open the dance workshop: Ada and Rex in Blender, imported by x3d-blender-io, with the Dance tab ready.
+
+    Blender --python blender/workshop_launch.py -- [--stage web/stage-4.0.x3d] [--verify OUT.json]
+
+X3D_IO_SOURCE points at x3d-blender-io's source folder (the add-on that imports the HAnim stage as armatures). With
+--verify (use -b) the tools are exercised on Ada and a report is written instead of leaving a window open.
+"""
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
+
+import addon_utils
+import bpy
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+STAGE = REPO / (ARGS[ARGS.index("--stage") + 1] if "--stage" in ARGS else "web/stage-4.0.x3d")
+VERIFY = ARGS[ARGS.index("--verify") + 1] if "--verify" in ARGS else None
+sys.path.insert(0, str(HERE))
+import dance_workshop as dw  # noqa: E402
+
+
+def load_x3d_io():
+    source = Path(os.environ.get("X3D_IO_SOURCE", "")).expanduser()
+    if not (source / "__init__.py").is_file():
+        raise SystemExit("set X3D_IO_SOURCE to x3d-blender-io's source folder")
+    shelf = Path(tempfile.mkdtemp(prefix="x3d_dance_pkg_"))
+    (shelf / "x3d_blender_io").symlink_to(source, target_is_directory=True)
+    sys.path.insert(0, str(shelf))
+    if addon_utils.enable("x3d_blender_io", default_set=True, handle_error=None) is None:
+        raise SystemExit("the X3D add-on did not enable")
+
+
+def stage(fresh=True):
+    if fresh:                                   # headless: a clean file; in a window, keep its screen and clear the scene
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+    else:
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o, do_unlink=True)
+    load_x3d_io()
+    dw.register()
+    scene = bpy.context.scene
+    scene.render.fps = 30
+    scene.frame_start, scene.frame_end = 1, 120
+    result = bpy.ops.import_scene.x3d(filepath=str(STAGE))
+    dancers = [o for o in scene.objects if o.type == "ARMATURE"]
+    for ob in dancers:
+        ob.animation_data_clear()
+        for pb in ob.pose.bones:
+            pb.rotation_mode = "QUATERNION"
+    return scene, dancers, result
+
+
+def run_op(name, ob, **kw):
+    with bpy.context.temp_override(active_object=ob, object=ob, selected_objects=[ob]):
+        return getattr(bpy.ops.dance, name)(**kw)
+
+
+def verify(path):
+    scene, dancers, result = stage()
+    ada = next(o for o in dancers if o.name.startswith("Ada"))
+    bpy.context.view_layer.objects.active = ada
+    report = {"import": sorted(result), "dancers": [o.name for o in dancers], "bones": len(ada.pose.bones)}
+    scene.dance_bpm = 101.0
+    scene.frame_set(1)
+    for move in ("skate", "running_man", "point"):
+        scene.dance_move = move
+        report.setdefault("performed", []).append([move, sorted(run_op("perform", ada))])
+    scene.frame_end = scene.frame_current
+    frames = list(range(scene.frame_start, scene.frame_end + 1))
+    # a pose a move sets must arrive on the skeleton: the left knee bends forward in skate, by the key's angle
+    scene.frame_set(1)
+    report["foot_slide_before_mm"] = dw.foot_slide_mm(ada, frames)
+    report["foot_lock"] = sorted(run_op("foot_lock", ada))
+    report["foot_slide_after_mm"] = dw.foot_slide_mm(ada, frames)
+    # pop: the joint is at the old pose one frame before the hit and past the new pose on it
+    f = 70
+    scene.frame_set(f)
+    pb = ada.pose.bones["l_shoulder"]
+    old = dw.rotation_before(ada, pb, f)
+    target = dw.to_bone(pb, dw.euler_zxy_quat(0, 0, 120))
+    dw.key_rotation(pb, target, f)                     # pose and key it (I), as a dancer would, then Pop
+    run_op("pop", ada, bones="l_shoulder")
+    hit = dw.rotation_at(ada, pb, f)
+    fmt = lambda q: [round(v, 3) for v in q]
+    report["pop_debug"] = {"old_f-3": fmt(old), "target": fmt(target), "key_f-1": fmt(dw.rotation_at(ada, pb, f - 1)),
+                           "key_f": fmt(hit), "key_f+2": fmt(dw.rotation_at(ada, pb, f + 2))}
+    report["pop"] = {"before_hit_equals_old": round(dw.rotation_at(ada, pb, f - 1).rotation_difference(old).angle, 4),
+                     "hit_past_target_deg": round(math.degrees(old.rotation_difference(hit).angle)
+                                                  - math.degrees(old.rotation_difference(target).angle), 2),
+                     "settled_deg": round(math.degrees(dw.rotation_at(ada, pb, f + 2).rotation_difference(target).angle), 3)}
+    # lock: every keyed joint is identical across the hold
+    scene.frame_set(90)
+    report["lock_result"] = sorted(run_op("lock", ada))
+    kc = [c for c in dw._fcurves(ada.animation_data.action) if c.data_path == 'pose.bones["l_knee"].rotation_quaternion']
+    report["lock_knee_keys"] = [(round(k.co[0], 2), round(k.co[1], 3), k.interpolation) for k in kc[0].keyframe_points
+                                if 85 <= k.co[0] <= 130] if kc else "no curve"
+    fpb = dw.frames_per_beat(scene)
+    end = 90 + scene.dance_lock_beats * fpb
+    drifts = sorted(((dw.rotation_at(ada, b, 90).rotation_difference(dw.rotation_at(ada, b, (90 + end) / 2)).angle, b.name)
+                     for b in ada.pose.bones), reverse=True)
+    drift = drifts[0][0]
+    report["lock_worst"] = [(n, round(math.degrees(d), 1)) for d, n in drifts[:4]]
+    report["lock"] = {"hold_frames": [90, round(end, 1)], "max_drift_deg": round(math.degrees(drift), 4)}
+    report["limit_slide_mm_per_frame"] = dw.LIMITS.get("slide_mm_per_frame")
+    Path(path).write_text(json.dumps(report, indent=1))
+    print("[workshop] verify", json.dumps(report))
+
+
+def open_window():
+    """The import runs once the window exists: x3d-blender-io's HAnimHumanoid import switches the armature into Edit
+    Mode through an operator, which needs a window context (a script run before the window has none)."""
+    def ready():
+        win = bpy.context.window_manager.windows[0]
+        area = next(a for a in win.screen.areas if a.type == "VIEW_3D")
+        region = next(r for r in area.regions if r.type == "WINDOW")
+        with bpy.context.temp_override(window=win, area=area, region=region):
+            scene, dancers, result = stage(fresh=False)
+        win = bpy.context.window_manager.windows[0]
+        area = next(a for a in win.screen.areas if a.type == "VIEW_3D")
+        region = next(r for r in area.regions if r.type == "WINDOW")
+        ada = next(o for o in dancers if o.name.startswith("Ada"))
+        bpy.context.view_layer.objects.active = ada
+        for o in scene.objects:
+            o.select_set(o is ada)
+        scene.frame_set(1)
+        for move in ("bounce", "point", "freeze"):           # a starting routine on Ada; Rex is left for you to pose
+            scene.dance_move = move
+            run_op("perform", ada)
+        scene.frame_end = scene.frame_current
+        scene.frame_set(1)
+        with bpy.context.temp_override(window=win, area=area, region=region, active_object=ada, object=ada,
+                                       selected_objects=[ada]):
+            bpy.ops.object.mode_set(mode="POSE")
+        space = area.spaces.active
+        space.show_region_ui = True
+        space.shading.type = "MATERIAL"
+        r3d = space.region_3d                       # both dancers, front three-quarter, at about chest height
+        r3d.view_perspective = "PERSP"
+        r3d.view_location = (0.0, 0.0, 0.95)
+        r3d.view_distance = 4.2
+        from mathutils import Euler
+        r3d.view_rotation = Euler((math.radians(78), 0.0, math.radians(18))).to_quaternion()
+
+        def dance_tab():
+            try:
+                next(r for r in area.regions if r.type == "UI").active_panel_category = "Dance"
+            except Exception as error:
+                print("[workshop] tab:", error, flush=True)
+            return None
+        bpy.app.timers.register(dance_tab, first_interval=0.5)   # after the sidebar has drawn once
+        status = f"[workshop] ready: {[o.name for o in dancers]}; Ada in Pose Mode, frames 1-{scene.frame_end}"
+        print(status, flush=True)
+        out = os.environ.get("DANCE_STATUS")                 # optional: where a launcher can read that it is up
+        if out:
+            Path(out).write_text(status + "\n")
+            def snap():
+                with bpy.context.temp_override(window=bpy.context.window_manager.windows[0]):
+                    bpy.ops.screen.screenshot(filepath=str(Path(out).with_suffix(".png")))
+                return None
+            bpy.app.timers.register(snap, first_interval=1.0)
+        return None
+    bpy.app.timers.register(ready, first_interval=1.5)
+
+import math  # noqa: E402  (verify uses it)
+
+if VERIFY:
+    verify(VERIFY)
+else:
+    open_window()
