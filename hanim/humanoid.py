@@ -438,6 +438,10 @@ def mh_skin_for(spec, dancer_key, loa, tex_dir):
 
 def document(body: str, title: str, x3d_version="4.0", description="", extra_meta=None) -> str:
     comps = "<component name='HAnim' level='3'/>" if x3d_version == "4.1" else "<component name='HAnim' level='2'/>"
+    if "<PhysicalMaterial" in body:
+        # PhysicalMaterial is Shape level 2 and is not in the Immersive profile's node list
+        # (X3DUOM 4.0; x3d_mcp validate_semantic 'profile-component'). X_ITE 16.8.1 loads it anyway.
+        comps += "\n    <component name='Shape' level='2'/>"
     meta = [("title", title), ("description", description), ("creator", "x3d.dance"),
             ("generator", "x3d.dance hanim/humanoid.py"), ("license", "CC BY 4.0 (models); MIT (code)"),
             ("reference", "ISO/IEC 19774-1:2019 HAnim 2.0; X3D 4.0 clause 26"
