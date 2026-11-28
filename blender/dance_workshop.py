@@ -310,13 +310,36 @@ class DANCE_OT_lock(bpy.types.Operator):
 
 # -- Foot lock (no foot slide) --------------------------------------------------------------------------------------
 
-def foot_track(ob, foot_bone, frames, depsgraph=None):
+def foot_tracks(obs, frames):
+    """Every ankle of every dancer, in one pass over the timeline: {(dancer name, ankle bone): [world position]}.
+
+    Only bones are measured, so the skinned meshes (16,824 vertices per part) are paused meanwhile: stepping the
+    timeline then costs the armatures' pose and IK, not the skins. The cursor shows the progress."""
     scene = bpy.context.scene
-    out = []
-    for f in frames:
-        scene.frame_set(f)
-        out.append((ob.matrix_world @ ob.pose.bones[foot_bone].head).copy())
+    paused = [m for o in scene.objects if o.type == "MESH" for m in o.modifiers
+              if m.type == "ARMATURE" and m.show_viewport]
+    for m in paused:
+        m.show_viewport = False
+    wm = bpy.context.window_manager
+    wm.progress_begin(0, len(frames))
+    out = {(o.name, a): [] for o in obs for _s, _k, a in FEET if a in o.pose.bones}
+    try:
+        for i, f in enumerate(frames):
+            scene.frame_set(f)
+            for (name, ankle), track in out.items():
+                ob = scene.objects[name]
+                track.append((ob.matrix_world @ ob.pose.bones[ankle].head).copy())
+            if i % 25 == 0:
+                wm.progress_update(i)
+    finally:
+        for m in paused:
+            m.show_viewport = True
+        wm.progress_end()
     return out
+
+
+def foot_track(ob, foot_bone, frames, depsgraph=None):
+    return foot_tracks([ob], frames)[(ob.name, foot_bone)]
 
 
 def planted_spans(track, floor, height=0.035, speed=0.012, shortest=2):
@@ -348,12 +371,15 @@ class DANCE_OT_foot_lock(bpy.types.Operator):
         scene = context.scene
         frames = list(range(scene.frame_start, scene.frame_end + 1))
         report = []
+        for _side, knee, _ankle in FEET:                     # measure the feet as danced, without an old lock
+            if knee in ob.pose.bones:
+                for c in [c for c in ob.pose.bones[knee].constraints if c.name == "Dance foot lock"]:
+                    ob.pose.bones[knee].constraints.remove(c)
+        tracks = foot_tracks([ob], frames)
         for side, knee, ankle in FEET:
             if knee not in ob.pose.bones:
                 continue
-            for c in [c for c in ob.pose.bones[knee].constraints if c.name == "Dance foot lock"]:
-                ob.pose.bones[knee].constraints.remove(c)
-            track = foot_track(ob, ankle, frames)
+            track = tracks[(ob.name, ankle)]
             # lock below the kit's planted line plus a margin: pinning a foot low moves the 20th-percentile line, so
             # the locked frames must cover every frame the witness will call planted, and the blends happen above it
             spans = planted_spans(track, planted_height(track) + LOCK_MARGIN_M, height=0.0, speed=1.0)
@@ -399,10 +425,11 @@ def foot_slide_mm(ob, frames):
     planted line on both frames, the mean horizontal travel per frame, in mm (limit: dance/limits.json
     slide_mm_per_frame). Blender's Z is the kit's Y, so horizontal is Blender's XY."""
     out = {}
+    tracks = foot_tracks([ob], frames)
     for side, _knee, ankle in FEET:
         if ankle not in ob.pose.bones:
             continue
-        track = foot_track(ob, ankle, frames)
+        track = tracks[(ob.name, ankle)]
         line = planted_height(track)
         travel, pairs = 0.0, 0
         for i in range(1, len(track)):
