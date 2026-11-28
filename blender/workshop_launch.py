@@ -131,6 +131,36 @@ def coach_example(dancers):
     ada.dance_coach.show_more = rex.dance_coach.show_more = True
 
 
+def live_channel(folder):
+    """--live FOLDER: the window runs each FOLDER/*.py dropped in (oldest first) with bpy, dw and the scene in hand,
+    writes what it printed (or the error) to the same name .out, and renames the script .done. Off unless asked: it
+    lets a session at the keyboard drive the workshop while you watch the panel and the dancers change."""
+    import contextlib
+    import io
+    import traceback
+    box = Path(folder).expanduser()
+    box.mkdir(parents=True, exist_ok=True)
+
+    def poll():
+        for job in sorted(box.glob("*.py"), key=lambda p: p.stat().st_mtime):
+            buf = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    exec(compile(job.read_text(), str(job), "exec"),
+                         {"bpy": bpy, "dw": dw, "scene": bpy.context.scene, "Path": Path, "json": json})
+            except Exception:                                   # noqa: BLE001  (reported back, the window stays up)
+                buf.write(traceback.format_exc())
+            job.with_suffix(".out").write_text(buf.getvalue())
+            job.rename(job.with_suffix(".done"))
+            for win in bpy.context.window_manager.windows:     # show the change now
+                for area in win.screen.areas:
+                    area.tag_redraw()
+            return 0.05
+        return 0.25
+    bpy.app.timers.register(poll, first_interval=2.0, persistent=True)
+    print(f"[workshop] live channel: {box}", flush=True)
+
+
 def open_window():
     """The import runs once the window exists: x3d-blender-io's HAnimHumanoid import switches the armature into Edit
     Mode through an operator, which needs a window context (a script run before the window has none)."""
@@ -217,6 +247,8 @@ def open_window():
             bpy.app.timers.register(snap, first_interval=1.0)
         return None
     bpy.app.timers.register(ready, first_interval=1.5)
+    if "--live" in ARGS:
+        live_channel(ARGS[ARGS.index("--live") + 1])
 
 import math  # noqa: E402  (verify uses it)
 

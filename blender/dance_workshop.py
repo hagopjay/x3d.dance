@@ -391,21 +391,32 @@ class DANCE_OT_foot_lock(bpy.types.Operator):
             target.animation_data_clear()
             ik = ob.pose.bones[knee].constraints.new("IK")
             ik.name, ik.target, ik.chain_count = "Dance foot lock", target, 2
-            ik.influence = 0.0
-            ik.keyframe_insert("influence", frame=frames[0])
+            # a schedule per frame, so neighbouring spans cannot overwrite each other's keys: full strength from the
+            # frame before touchdown (still in the air, so the blend never happens on the ground) to the last planted
+            # frame, half a frame either side of that; a frame claimed by two spans goes to the stronger claim
+            inf, spot = [0.0] * len(frames), [None] * len(frames)
             for a, b in spans:
-                spot = track[a].copy()                       # where it touched down: a planted foot stays there
-                # full strength from the frame before touchdown (still in the air, so the blend is never on the ground)
-                # to the last planted frame; released as the foot lifts
-                for i, inf in ((a - 3, 0.0), (a - 1, 1.0), (b, 1.0), (b + 2, 0.0)):
-                    if 0 <= i < len(frames):
-                        ik.influence = inf
-                        ik.keyframe_insert("influence", frame=frames[i])
-                target.location = spot
-                for i in (a - 3, a - 1, b, b + 2):
-                    if 0 <= i < len(frames):
-                        target.keyframe_insert("location", frame=frames[i])
-                set_interpolation(target, [], (), "CONSTANT")
+                for i in range(a, b + 1):
+                    inf[i], spot[i] = 1.0, track[a]
+            for a, b in spans:
+                for i, v, at in ((a - 1, 1.0, track[a]), (a - 2, 0.5, track[a]), (b + 1, 0.5, track[a])):
+                    if 0 <= i < len(frames) and v > inf[i]:
+                        inf[i], spot[i] = v, at
+            last = None
+            for i, f in enumerate(frames):
+                ik.influence = inf[i]
+                ik.keyframe_insert("influence", frame=f)
+                if spot[i] is not None and spot[i] is not last:
+                    target.location = spot[i]
+                    target.keyframe_insert("location", frame=f)
+                    last = spot[i]
+            for fc in _fcurves(target.animation_data.action):     # the spot jumps between spans, never drifts
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "CONSTANT"
+            for fc in _fcurves(ob.animation_data.action):
+                if fc.data_path == f'pose.bones["{knee}"].constraints["Dance foot lock"].influence':
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "LINEAR"
             report.append(f"{side}: {len(spans)} planted span(s)")
         scene.frame_set(frames[0])
         self.report({"INFO"}, "; ".join(report) or "no feet found")
@@ -420,12 +431,12 @@ def planted_height(track):
     return heights[int(0.2 * (len(heights) - 1))] + 0.01
 
 
-def foot_slide_mm(ob, frames):
+def foot_slide_mm(ob, frames, tape=None):
     """contact.foot_slide_mm exactly as the kit's witness measures it: over the frame pairs where the ankle is below its
     planted line on both frames, the mean horizontal travel per frame, in mm (limit: dance/limits.json
     slide_mm_per_frame). Blender's Z is the kit's Y, so horizontal is Blender's XY."""
     out = {}
-    tracks = foot_tracks([ob], frames)
+    tracks = ({(ob.name, a): t for a, t in tape["p"].items()} if tape is not None else foot_tracks([ob], frames))
     for side, _knee, ankle in FEET:
         if ankle not in ob.pose.bones:
             continue
@@ -679,7 +690,7 @@ def choreograph(scene, lead, partner, first_beat_s, seed=1):
     return plans
 
 
-def insights(ob, plan, frames):
+def insights(ob, plan, frames, tape=None, music=None):
     """What a dancer did, in a few numbers: family mix, average energy, pops, locks, foot slide."""
     by_id = {m["id"]: m for m in MOVES}
     fams, energies = {}, []
@@ -692,10 +703,194 @@ def insights(ob, plan, frames):
     budget = json.loads(ob.get("dance_budget", "{}") or "{}")
     total = sum(fams.values()) or 1
     top = sorted(fams.items(), key=lambda kv: -kv[1])[:3]
-    return {"moves": len(plan), "mix": {f: round(n / total * 100) for f, n in top},
+    info = {"moves": len(plan), "mix": {f: round(n / total * 100) for f, n in top},
             "energy": round(sum(energies) / max(1, len(energies)), 2),
             "pops": sum(budget.get("pops", [])), "locks": sum(budget.get("locks", [])),
-            "foot_slide_mm_per_frame": foot_slide_mm(ob, frames)}
+            "foot_slide_mm_per_frame": foot_slide_mm(ob, frames, tape)}
+    if tape is not None:
+        scene = bpy.context.scene
+        info["witness"] = witness(tape, plan, scene.render.fps / scene.render.fps_base, music or {})
+    return info
+
+
+# -- the kit's witness, measured on the Blender dancers ----------------------------------------------------------------
+# Same instruments and limits as web/src/witness.js (dance/limits.json); Blender is Z up where the kit is Y up.
+MAJOR = ("sacroiliac", "vl5", "vt6", "skullbase", "l_shoulder", "r_shoulder", "l_elbow", "r_elbow", "l_hip", "r_hip",
+         "l_knee", "r_knee")
+POINTS = ("sacroiliac", "vt6", "l_radiocarpal", "r_radiocarpal", "l_talocrural", "r_talocrural")
+
+
+def pct(values, p):
+    s = sorted(values)
+    return s[min(len(s) - 1, max(0, round(p * (len(s) - 1))))]
+
+
+def local_rotation(pb):
+    """The joint's rotation from rest as evaluated (keys, IK and other constraints included)."""
+    if pb.parent is None:
+        return (pb.bone.matrix_local.inverted() @ pb.matrix).to_quaternion()
+    rest = pb.parent.bone.matrix_local.inverted() @ pb.bone.matrix_local
+    return ((pb.parent.matrix @ rest).inverted() @ pb.matrix).to_quaternion()
+
+
+def body_tape(obs, frames):
+    """One pass over the timeline for every dancer: world positions of POINTS and local rotations of MAJOR joints.
+    The skinned meshes are paused meanwhile (only bones are measured); the cursor shows progress."""
+    scene = bpy.context.scene
+    paused = [m for o in scene.objects if o.type == "MESH" for m in o.modifiers
+              if m.type == "ARMATURE" and m.show_viewport]
+    for m in paused:
+        m.show_viewport = False
+    wm = bpy.context.window_manager
+    wm.progress_begin(0, len(frames))
+    tape = {o.name: {"p": {j: [] for j in POINTS if j in o.pose.bones},
+                     "q": {j: [] for j in MAJOR if j in o.pose.bones}} for o in obs}
+    try:
+        for i, f in enumerate(frames):
+            scene.frame_set(f)
+            for o in obs:
+                t = tape[o.name]
+                for j, track in t["p"].items():
+                    track.append((o.matrix_world @ o.pose.bones[j].head).copy())
+                for j, track in t["q"].items():
+                    track.append(local_rotation(o.pose.bones[j]))
+            if i % 25 == 0:
+                wm.progress_update(i)
+    finally:
+        for m in paused:
+            m.show_viewport = True
+        wm.progress_end()
+    return tape
+
+
+def witness(tape, plan, fps, music):
+    """The kit's checks on one dancer's tape: [(name, value, cmp, limit, status, instrument)]."""
+    out = []
+    P, Q = tape["p"], tape["q"]
+    n = len(P["sacroiliac"])
+    dt = 1.0 / fps
+
+    def R(name, value, cmp, limit, instrument):
+        ok = value >= limit if cmp == ">=" else value <= limit
+        out.append((name, round(value, 4), cmp, limit, "pass" if ok else "fail", instrument))
+
+    pz = [p.z for p in P["sacroiliac"]]
+    R("groove.bounce_cm", (pct(pz, 0.95) - pct(pz, 0.05)) / 2 * 100, ">=", LIMITS["groove_bounce_cm"],
+      "pelvis height p95-p5 / 2")
+    knee = sum(math.degrees(Q["l_knee"][i].angle) + math.degrees(Q["r_knee"][i].angle) for i in range(n)) / (2 * n)
+    R("groove.knee_deg", knee, ">=", LIMITS["groove_knee_deg"], "mean knee rotation from rest (constraints included)")
+    if music.get("bpm"):
+        period, first = 60.0 / music["bpm"], music.get("first_beat_s", 0.0)
+        mean = sum(pz) / n
+        cx = cy = e2 = 0.0
+        for i, z in enumerate(pz):
+            y, ph = z - mean, ((i * dt - first) / period) % 1.0
+            cx += y * math.cos(2 * math.pi * ph)
+            cy += y * math.sin(2 * math.pi * ph)
+            e2 += y * y
+        conc = math.sqrt(2) * math.hypot(cx, cy) / math.sqrt(n * e2 or 1)
+        R("musicality.bounce_on_beat", conc, ">=", LIMITS["musicality_conc"],
+          "beat-rate concentration of pelvis height")
+        out[-1] = out[-1] + (round(((math.atan2(cy, cx) / (2 * math.pi) + 1.5) % 1) - 0.5, 3),)
+
+    def jerk(track):
+        v = [((track[i] - 3 * track[i - 1] + 3 * track[i - 2] - track[i - 3]) / dt ** 3).length for i in range(3, n)]
+        return pct(v, 0.5)
+    R("smoothness.wrist_jerk_median", (jerk(P["l_radiocarpal"]) + jerk(P["r_radiocarpal"])) / 2, "<=",
+      LIMITS["smooth_wrist_jerk_median"], "median |3rd difference| of wrist position, m/s^3")
+    speeds = {j: [math.degrees(q[i - 1].rotation_difference(q[i]).angle) / dt for i in range(1, n)] for j, q in Q.items()}
+    moving = sum(1 for v in speeds.values() if math.sqrt(sum(x * x for x in v) / len(v)) > 10)
+    R("involvement.joints_moving", moving / len(MAJOR), ">=", LIMITS["involvement"],
+      "RMS angular speed > 10 deg/s over 12 major joints")
+    stops = sum(1 for i in range(n - 1) if sum(1 for v in speeds.values() if v[i] < 5) / len(MAJOR) >= 0.7)
+    R("overlap.lockstep_stops", stops / (n - 1), "<=", LIMITS["lockstep_stop_share"],
+      "share of frames where >=70% of 12 major joints are still (<5 deg/s)")
+    inside = 0
+    for i in range(n):
+        a, b = P["sacroiliac"][i], P["vt6"][i]
+        ab = b - a
+        for w in (P["l_radiocarpal"][i], P["r_radiocarpal"][i]):
+            u = (w - a).dot(ab) / ab.length_squared
+            if 0 < u < 1 and ((w - a) - u * ab).length < LIMITS["torso_radius_m"]:
+                inside += 1
+    R("contact.hands_in_torso", inside / (2 * n), "<=", LIMITS["hands_in_torso_share"],
+      "wrist within torso radius of the pelvis-chest axis")
+    seq = []
+    for _p, _b, label in plan:
+        if not seq or seq[-1] != label:
+            seq.append(label)
+    counts = {m: seq.count(m) for m in set(seq)}
+    H = -sum(c / len(seq) * math.log(c / len(seq)) for c in counts.values()) / math.log(max(2, len(seq)))
+    R("variety.entropy", H, ">=", LIMITS["variety_entropy"], "normalised entropy of move changes")
+    return out
+
+
+# -- body mechanics the kit's dancer has and keyed moves lack ----------------------------------------------------------
+
+OVERLAP = {"vt6": 1, "skullbase": 2, "l_shoulder": 1, "r_shoulder": 1, "l_elbow": 2, "r_elbow": 2,
+           "l_radiocarpal": 3, "r_radiocarpal": 3}            # frames each joint trails the body (distal looser)
+
+
+def follow_through(ob):
+    """Undo the robot: keys get free (unclamped) handles, so a joint passes through a key still moving instead of
+    stopping on it, and the upper body trails the hips by OVERLAP frames (the kit's dancer uses springs for both)."""
+    for fc in _fcurves(ob.animation_data.action if ob.animation_data else None):
+        m = re.match(r'pose\.bones\["([^"]+)"\]\.rotation_quaternion', fc.data_path)
+        if not m:
+            continue
+        lag = OVERLAP.get(m.group(1), 0)
+        for kp in fc.keyframe_points:
+            if kp.interpolation == "BEZIER":
+                kp.handle_left_type = kp.handle_right_type = "AUTO"
+            if lag:
+                kp.co.x += lag
+                kp.handle_left.x += lag
+                kp.handle_right.x += lag
+        fc.update()
+
+
+def ground(obs, frames):
+    """Keep a foot on the floor, as the kit's skeleton.plant does: each frame the pelvis drops (or rises) until the
+    lower supporting ankle (not a kicking or lifted leg) is at its rest height, keyed on humanoid_root. Bent knees then lower the body instead of lifting the
+    feet. Foot-lock IK is muted meanwhile (it runs after this); the skins are paused."""
+    scene = bpy.context.scene
+    iks = [c for o in obs for pb in o.pose.bones for c in pb.constraints if c.name == "Dance foot lock" and not c.mute]
+    for c in iks:
+        c.mute = True
+    try:
+        tape = body_tape(obs, frames)
+    finally:
+        for c in iks:
+            c.mute = False
+    shifts = {}
+    for o in obs:
+        root = o.pose.bones.get("humanoid_root")
+        if root is None:
+            continue
+        rest = min((o.matrix_world @ o.pose.bones[a].bone.head_local).z for _s, _k, a in FEET)
+        P = tape[o.name]["p"]
+        to_arm = o.matrix_world.inverted().to_3x3()
+        to_bone_space = root.bone.matrix_local.to_3x3().inverted()
+        fc = {c.array_index: c for c in _fcurves(o.animation_data.action)
+              if c.data_path == 'pose.bones["humanoid_root"].location'}
+        # read every frame's keyed root first: a key inserted at f would change what the curve says at f + 1
+        bases = [Vector([fc[k].evaluate(f) if k in fc else 0.0 for k in range(3)]) for f in frames]
+        Q = tape[o.name]["q"]
+
+        def support(i):
+            """The ankle heights of the feet holding the body: a leg is lifted (a kick, a knee drawn up) when its hip
+            or knee turns well past the other's, as the kit's dancer.js decides it."""
+            deg = {j: math.degrees(Q[j][i].angle) for j in ("l_hip", "r_hip", "l_knee", "r_knee")}
+            lifted = {sd: deg[f"{sd}_hip"] - deg[f"{ot}_hip"] > 10 or deg[f"{sd}_knee"] - deg[f"{ot}_knee"] > 25
+                      for sd, ot in (("l", "r"), ("r", "l"))}
+            feet = [P[f"{sd}_talocrural"][i].z for sd in ("l", "r") if not lifted[sd]]
+            return feet or [P["l_talocrural"][i].z, P["r_talocrural"][i].z]
+        drops = [rest - min(support(i)) for i in range(len(frames))]
+        for f, base, dz in zip(frames, bases, drops):
+            root.location = base + to_bone_space @ (to_arm @ Vector((0.0, 0.0, dz)))
+            root.keyframe_insert("location", frame=f, group=root.name)
+        shifts[o.name] = (round(min(drops) * 100, 1), round(max(drops) * 100, 1))
+    return shifts            # cm the pelvis moved, lowest and highest
 
 
 def advice(info, coach):
@@ -717,6 +912,16 @@ def advice(info, coach):
         tips.append("no pops landed: pops need arm or isolation moves, try 'more arms'")
     if info.get("energy", 0) < coach.energy - 0.15:
         tips.append(f"danced calmer ({info['energy']}) than asked ({coach.energy:.2f})")
+    hints = {"groove.bounce_cm": "no bounce: try 'more groove'", "groove.knee_deg": "legs too straight: try 'more groove'",
+             "musicality.bounce_on_beat": "bounce is off the beat: try less pocket or 'sharp'",
+             "smoothness.wrist_jerk_median": "jerky wrists: try 'smooth' or fewer pops",
+             "involvement.joints_moving": "too few joints moving: try 'more isolation'",
+             "overlap.lockstep_stops": "robotic stops: try 'smooth' or fewer locks",
+             "contact.hands_in_torso": "hands pass through the body: try 'less arms'",
+             "variety.entropy": "repeats itself: lower a slider that is maxed out"}
+    for name, value, cmp, limit, status, *_ in info.get("witness", []):
+        if status == "fail":
+            tips.append(f"{name} {value} (needs {cmp} {limit}): {hints.get(name, '')}")
     return tips or ["clean run: nothing to fix"]
 
 
@@ -907,14 +1112,19 @@ class DANCE_OT_choreograph(bpy.types.Operator):
             return {"CANCELLED"}
         music = json.loads(scene.get("dance_music", "{}") or "{}")
         plans = choreograph(scene, dancers[0], dancers[1], music.get("first_beat_s", 0.0), self.seed)
+        frames = list(range(scene.frame_start, scene.frame_end + 1))
+        for ob in dancers:
+            follow_through(ob)
+        scene["dance_grounded_cm"] = json.dumps(ground(dancers, frames))
         for ob in dancers:
             with context.temp_override(active_object=ob, object=ob, selected_objects=[ob]):
                 bpy.ops.dance.foot_lock()
         frames = list(range(scene.frame_start, scene.frame_end + 1))
         scene["dance_plan"] = json.dumps(plans)
         report = {}
+        tapes = body_tape(dancers, frames)                   # one pass measures both dancers
         for ob in dancers:
-            info = insights(ob, plans[ob.name], frames)
+            info = insights(ob, plans[ob.name], frames, tapes[ob.name], music)
             info["advice"] = advice(info, ob.dance_coach)
             report[ob.name] = info
         scene["dance_insights"] = json.dumps(report)
@@ -1066,6 +1276,14 @@ class DANCE_PT_workshop(bpy.types.Panel):
             col.label(text=f"pops {report['pops']}, locks {report['locks']}")
             col.label(text="slide " + ", ".join(f"{k} {v}" for k, v in report["foot_slide_mm_per_frame"].items())
                            + " mm/frame")
+            checks = report.get("witness", [])
+            if checks:
+                passed = sum(1 for c in checks if c[4] == "pass")
+                col.label(text=f"kit checks: {passed} of {len(checks)} pass",
+                          icon="CHECKMARK" if passed == len(checks) else "ERROR")
+                for name, value, cmp, limit, status, *_ in checks:
+                    if status == "fail":
+                        col.label(text=f"{name.split('.')[-1]} {value:g} (needs {cmp} {limit})", icon="X")
             for tip in report.get("advice", []):
                 col.label(text=tip, icon="LIGHT")
 
