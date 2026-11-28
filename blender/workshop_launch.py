@@ -14,6 +14,9 @@ from pathlib import Path
 import addon_utils
 import bpy
 
+# No splash: Blender shows it after the startup scripts run, and only if this preference is on.
+bpy.context.preferences.view.show_splash = False
+
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -50,6 +53,7 @@ def stage(fresh=True):
     result = bpy.ops.import_scene.x3d(filepath=str(STAGE))
     dancers = [o for o in scene.objects if o.type == "ARMATURE"]
     for ob in dancers:
+        dw.tidy_skeleton(ob)                    # no claws: fingers, toes and face bones tucked away
         ob.animation_data_clear()
         for pb in ob.pose.bones:
             pb.rotation_mode = "QUATERNION"
@@ -172,7 +176,8 @@ def open_window():
                     if note:
                         Path(note).write_text(f"[workshop] preview {sorted(result)} {scene.get('dance_last_preview')}\n")
                     return None
-                bpy.app.timers.register(preview, first_interval=(scene.frame_end - scene.frame_start) / 30 + 1.5)
+                if "--preview" in ARGS:                       # the render is slow: only when asked
+                    bpy.app.timers.register(preview, first_interval=(scene.frame_end - scene.frame_start) / 30 + 1.5)
                 return None
             bpy.app.timers.register(show, first_interval=3.0)
         status = f"[workshop] ready: {[o.name for o in dancers]}; Ada in Pose Mode, frames 1-{scene.frame_end}"

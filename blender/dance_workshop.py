@@ -157,6 +157,34 @@ def set_interpolation(ob, bone_names, frames, kind):
                 kp.interpolation = kind
 
 
+# -- A tidy skeleton: body bones to pose, fingers, toes and face tucked away ------------------------------------------
+
+BODY_BONES = re.compile(r"^(humanoid_root|sacroiliac|[lr]_(hip|knee|talocrural|sternoclavicular|acromioclavicular|"
+                        r"shoulder|elbow|radiocarpal)|v[lct]\d+|skullbase)$")
+
+
+def tidy_skeleton(ob, show_detail=False):
+    """Body joints in a visible bone collection, the 80-odd short ones (fingers, toes, eyes, face) in a hidden one,
+    drawn as thin sticks behind the skin: an HAnim LOA-4 skeleton drawn whole looks like claws."""
+    arm = ob.data
+    body = arm.collections.get("Body") or arm.collections.new("Body")
+    detail = arm.collections.get("Fingers, toes, face") or arm.collections.new("Fingers, toes, face")
+    for bone in arm.bones:
+        target = body if BODY_BONES.match(bone.name) else detail
+        target.assign(bone)
+        (detail if target is body else body).unassign(bone)
+    detail.is_visible = show_detail
+    arm.display_type = "STICK"
+    ob.show_in_front = False
+    return len(body.bones), len(detail.bones)
+
+
+def _show_detail(self, context):
+    for ob in context.scene.objects:
+        if ob.type == "ARMATURE" and ob.data.collections.get("Fingers, toes, face"):
+            ob.data.collections["Fingers, toes, face"].is_visible = self.dance_show_detail
+
+
 # -- Perform move ------------------------------------------------------------------------------------------------------
 
 def perform(ob, move, frame0, fpb, mirror=False):
@@ -640,6 +668,7 @@ class DANCE_PT_workshop(bpy.types.Panel):
         col.operator("dance.lock", icon="LOCKED")
         self.layout.separator()
         col = self.layout.column(align=True)
+        col.prop(s, "dance_show_detail", icon="HAND")
         col.operator("dance.foot_lock", icon="CON_KINEMATIC")
         col.operator("dance.check", icon="CHECKMARK")
         last = s.get("dance_last_check")
@@ -655,6 +684,8 @@ def register():
     bpy.types.Scene.dance_move = EnumProperty(name="Move", items=move_items)
     bpy.types.Scene.dance_pop_strength = FloatProperty(name="Pop overshoot", default=0.18, min=0.0, max=0.6)
     bpy.types.Scene.dance_lock_beats = IntProperty(name="Hold (beats)", default=2, min=1, max=8)
+    bpy.types.Scene.dance_show_detail = bpy.props.BoolProperty(name="Show fingers & toes", default=False,
+                                                               update=_show_detail)
     for c in CLASSES:
         bpy.utils.register_class(c)
 
