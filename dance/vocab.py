@@ -273,6 +273,60 @@ def build_moves():
                  (2, merge(plie(10)))],
                 accents=[0.75, 1.5], sync=0.7, parts=["arms"], check_in=True,
                 note="Answer the partner's phrase with syncopated claps."))
+    # --- locking (funk): fast moves that stop dead and hold, then melt ------------------------------------------
+    LOCKED = merge(plie(26), {"l_shoulder": [-15, 0, 60], "l_elbow": [-95, 0, 0], "l_radiocarpal": [-30, 0, 0],
+                              "r_shoulder": [-15, 0, -60], "r_elbow": [-95, 0, 0], "r_radiocarpal": [-30, 0, 0]},
+                   chest(10), head(-10))
+    mv.append(M("lock", "The lock", ["funk"], "hit", 2, (0.9, 1.0, 0.2, 0.9), 0.8,
+                [(0, merge(plie(10), arms((-20, 0, 20), (-40, 0, 0)))),
+                 (0.25, LOCKED, True),
+                 (1.5, LOCKED),
+                 (2, merge(plie(10), arms((-20, 0, 20), (-40, 0, 0))))],
+                accents=[0.25], parts=["whole body"],
+                note="Snap into a crouch, elbows pulled back, and hold dead still: the freeze locking is named for."))
+    def roll(k):
+        """Forearms circling round each other in front of the chest; k = quarter of the circle."""
+        y, z = [(20, 0), (0, 20), (-20, 0), (0, -20)][k % 4]
+        return {"l_shoulder": [-40, 0, 20], "l_elbow": [-100, y, 0], "l_radiocarpal": [0, 0, z],
+                "r_shoulder": [-40, 0, -20], "r_elbow": [-100, -y, 0], "r_radiocarpal": [0, 0, -z]}
+    mv.append(M("wrist_roll", "Wrist roll to point", ["funk"], "arms", 2, (0.3, 0.6, 0.4, -0.2), 0.65,
+                [(0, merge(plie(12), roll(0))), (0.25, merge(plie(14), roll(1))), (0.5, merge(plie(12), roll(2))),
+                 (0.75, merge(plie(14), roll(3))),
+                 (1, merge(weight("l"), plie(16), {"l_shoulder": [-80, 0, 20], "l_elbow": [-5, 0, 0],
+                                                   "r_shoulder": [-20, 0, -30], "r_elbow": [-90, 0, 0]}, head(-5, 20)), True),
+                 (1.75, merge(weight("l"), plie(16), {"l_shoulder": [-80, 0, 20], "l_elbow": [-5, 0, 0],
+                                                      "r_shoulder": [-20, 0, -30], "r_elbow": [-90, 0, 0]}, head(-5, 20))),
+                 (2, merge(plie(12), roll(0)))],
+                accents=[1], parts=["arms", "head"], note="Roll the forearms round each other, then shoot a point and hold it."))
+    mv.append(M("knee_drop_lock", "Knee drop and lock", ["funk"], "footwork", 2, (0.7, 0.8, 0.1, 0.6), 0.75,
+                [(0, merge(plie(10))),
+                 (0.5, merge(plie(40), lift("r", hip=-20, knee=70, ankle=10), chest(14), head(-8)), True),
+                 (1, merge(plie(40), lift("r", hip=-20, knee=70, ankle=10), chest(14), head(-8))),
+                 (1.5, merge(plie(18), arms((-30, 0, 40), (-70, 0, 0))), True),
+                 (2, merge(plie(10)))],
+                accents=[0.5, 1.5], parts=["legs", "torso"], note="Drop low on one knee, hold, spring back up into the arms."))
+    # --- popping (hiphop): muscles flexed on the beat, segment by segment ------------------------------------------
+    mv.append(M("arm_pop", "Arm pop (segments)", ["hiphop"], "isolation", 2, (0.8, 0.9, 0.5, 0.8), 0.6,
+                [(0, merge(plie(10), arms((-10, 0, 10), (-60, 0, 0)))),
+                 (0.5, merge(plie(14), {"l_shoulder": [-10, 0, 85], "l_elbow": [-90, 0, 0]}), True),
+                 (1, merge(plie(10), {"l_shoulder": [-10, 0, 85], "l_elbow": [-10, 0, 0]}), True),
+                 (1.5, merge(plie(14), {"l_shoulder": [-10, 0, 85], "l_elbow": [-10, 0, 0], "l_radiocarpal": [0, 0, 40]}), True),
+                 (2, merge(plie(10), arms((-10, 0, 10), (-60, 0, 0))))],
+                accents=[0.5, 1, 1.5], sync=0.5, parts=["arms"],
+                note="Shoulder, then elbow, then wrist, one pop each on the 'and': the arm unfolds in hits."))
+    mv.append(M("chest_pop", "Chest pop", ["hiphop"], "isolation", 1, (0.9, 1.0, 0.0, 0.9), 0.55,
+                [(0, merge(plie(8), chest(0))), (0.1, merge(plie(12), chest(-16), head(6)), True),
+                 (0.5, merge(plie(8), chest(2))), (1, merge(plie(8), chest(0)))],
+                accents=[0.1], loop=True, parts=["torso"], note="The chest snaps forward on the beat and eases back."))
+    mv.append(M("dime_stop", "Glide and dime stop", ["hiphop"], "isolation", 2, (0.2, 0.9, 0.6, 0.9), 0.5,
+                [(0, merge(plie(10), arms((-20, 0, 10), (-80, 0, 0)), head(0, -20))),
+                 (1.5, merge(plie(10), {"l_shoulder": [-80, -40, 10], "l_elbow": [-20, 0, 0],
+                                        "r_shoulder": [-20, 0, -10], "r_elbow": [-80, 0, 0]}, head(0, 25)), True),
+                 (1.9, merge(plie(10), {"l_shoulder": [-80, -40, 10], "l_elbow": [-20, 0, 0],
+                                        "r_shoulder": [-20, 0, -10], "r_elbow": [-80, 0, 0]}, head(0, 25))),
+                 (2, merge(plie(10), arms((-20, 0, 10), (-80, 0, 0)), head(0, -20)))],
+                accents=[1.5], parts=["arms", "head"],
+                note="A slow robot glide that stops dead on the beat (the stop is the move: lockstep on purpose)."))
     for m in mv:
         for i, r in REACH.get(m["id"], {}).items():
             m["keys"][i]["reach"] = r

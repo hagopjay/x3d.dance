@@ -6982,6 +6982,2114 @@
    "mirrorable": true,
    "checkIn": true,
    "note": "Answer the partner's phrase with syncopated claps."
+  },
+  {
+   "id": "lock",
+   "name": "The lock",
+   "genres": [
+    "funk"
+   ],
+   "family": "hit",
+   "beats": 2,
+   "effort": {
+    "weight": 0.9,
+    "time": 1.0,
+    "space": 0.2,
+    "flow": 0.9
+   },
+   "energy": 0.8,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -20,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -40,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -20
+      ],
+      "r_elbow": [
+       -40,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "l_hip": [
+       -14.3,
+       0,
+       0
+      ],
+      "r_hip": [
+       -14.3,
+       0,
+       0
+      ],
+      "l_knee": [
+       26,
+       0,
+       0
+      ],
+      "r_knee": [
+       26,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -11.700000000000001,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -11.700000000000001,
+       0,
+       0
+      ],
+      "vl5": [
+       4.68,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -15,
+       0,
+       60
+      ],
+      "l_elbow": [
+       -95,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       -30,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -15,
+       0,
+       -60
+      ],
+      "r_elbow": [
+       -95,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       -30,
+       0,
+       0
+      ],
+      "vt6": [
+       10,
+       0,
+       0
+      ],
+      "vl1": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "skullbase": [
+       -10,
+       0,
+       0
+      ],
+      "vc4": [
+       -5.0,
+       0.0,
+       0.0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "l_hip": [
+       -14.3,
+       0,
+       0
+      ],
+      "r_hip": [
+       -14.3,
+       0,
+       0
+      ],
+      "l_knee": [
+       26,
+       0,
+       0
+      ],
+      "r_knee": [
+       26,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -11.700000000000001,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -11.700000000000001,
+       0,
+       0
+      ],
+      "vl5": [
+       4.68,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -15,
+       0,
+       60
+      ],
+      "l_elbow": [
+       -95,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       -30,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -15,
+       0,
+       -60
+      ],
+      "r_elbow": [
+       -95,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       -30,
+       0,
+       0
+      ],
+      "vt6": [
+       10,
+       0,
+       0
+      ],
+      "vl1": [
+       5.0,
+       0.0,
+       0.0
+      ],
+      "skullbase": [
+       -10,
+       0,
+       0
+      ],
+      "vc4": [
+       -5.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "t": 2,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -20,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -40,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -20
+      ],
+      "r_elbow": [
+       -40,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "accents": [
+    0.25
+   ],
+   "syncopation": 0.0,
+   "loop": false,
+   "bodyParts": [
+    "whole body"
+   ],
+   "startPose": "neutral",
+   "endPose": "neutral",
+   "mirrorable": true,
+   "checkIn": false,
+   "note": "Snap into a crouch, elbows pulled back, and hold dead still: the freeze locking is named for."
+  },
+  {
+   "id": "wrist_roll",
+   "name": "Wrist roll to point",
+   "genres": [
+    "funk"
+   ],
+   "family": "arms",
+   "beats": 2,
+   "effort": {
+    "weight": 0.3,
+    "time": 0.6,
+    "space": 0.4,
+    "flow": -0.2
+   },
+   "energy": 0.65,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "l_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "r_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "l_knee": [
+       12,
+       0,
+       0
+      ],
+      "r_knee": [
+       12,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "vl5": [
+       2.16,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -40,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -100,
+       20,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -40,
+       0,
+       -20
+      ],
+      "r_elbow": [
+       -100,
+       -20,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.25,
+     "pose": {
+      "l_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "r_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "l_knee": [
+       14,
+       0,
+       0
+      ],
+      "r_knee": [
+       14,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "vl5": [
+       2.52,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -40,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -100,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       20
+      ],
+      "r_shoulder": [
+       -40,
+       0,
+       -20
+      ],
+      "r_elbow": [
+       -100,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       -20
+      ]
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "l_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "r_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "l_knee": [
+       12,
+       0,
+       0
+      ],
+      "r_knee": [
+       12,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "vl5": [
+       2.16,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -40,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -100,
+       -20,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -40,
+       0,
+       -20
+      ],
+      "r_elbow": [
+       -100,
+       20,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.75,
+     "pose": {
+      "l_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "r_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "l_knee": [
+       14,
+       0,
+       0
+      ],
+      "r_knee": [
+       14,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "vl5": [
+       2.52,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -40,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -100,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       -20
+      ],
+      "r_shoulder": [
+       -40,
+       0,
+       -20
+      ],
+      "r_elbow": [
+       -100,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       20
+      ]
+     }
+    },
+    {
+     "t": 1,
+     "pose": {
+      "root": [
+       0.04,
+       0,
+       0,
+       0
+      ],
+      "sacroiliac": [
+       0,
+       0,
+       -6.0
+      ],
+      "vl5": [
+       2.88,
+       0,
+       4.0
+      ],
+      "r_knee": [
+       28.0,
+       0,
+       0
+      ],
+      "r_hip": [
+       -13.8,
+       0,
+       0
+      ],
+      "l_hip": [
+       -8.8,
+       0,
+       0
+      ],
+      "l_knee": [
+       16,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -7.2,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -7.2,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -80,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -5,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -30
+      ],
+      "r_elbow": [
+       -90,
+       0,
+       0
+      ],
+      "skullbase": [
+       -5,
+       20,
+       0
+      ],
+      "vc4": [
+       -2.5,
+       8.0,
+       0.0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 1.75,
+     "pose": {
+      "root": [
+       0.04,
+       0,
+       0,
+       0
+      ],
+      "sacroiliac": [
+       0,
+       0,
+       -6.0
+      ],
+      "vl5": [
+       2.88,
+       0,
+       4.0
+      ],
+      "r_knee": [
+       28.0,
+       0,
+       0
+      ],
+      "r_hip": [
+       -13.8,
+       0,
+       0
+      ],
+      "l_hip": [
+       -8.8,
+       0,
+       0
+      ],
+      "l_knee": [
+       16,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -7.2,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -7.2,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -80,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -5,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -30
+      ],
+      "r_elbow": [
+       -90,
+       0,
+       0
+      ],
+      "skullbase": [
+       -5,
+       20,
+       0
+      ],
+      "vc4": [
+       -2.5,
+       8.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "t": 2,
+     "pose": {
+      "l_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "r_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "l_knee": [
+       12,
+       0,
+       0
+      ],
+      "r_knee": [
+       12,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "vl5": [
+       2.16,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -40,
+       0,
+       20
+      ],
+      "l_elbow": [
+       -100,
+       20,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -40,
+       0,
+       -20
+      ],
+      "r_elbow": [
+       -100,
+       -20,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "accents": [
+    1
+   ],
+   "syncopation": 0.0,
+   "loop": false,
+   "bodyParts": [
+    "arms",
+    "head"
+   ],
+   "startPose": "neutral",
+   "endPose": "neutral",
+   "mirrorable": true,
+   "checkIn": false,
+   "note": "Roll the forearms round each other, then shoot a point and hold it."
+  },
+  {
+   "id": "knee_drop_lock",
+   "name": "Knee drop and lock",
+   "genres": [
+    "funk"
+   ],
+   "family": "footwork",
+   "beats": 2,
+   "effort": {
+    "weight": 0.7,
+    "time": 0.8,
+    "space": 0.1,
+    "flow": 0.6
+   },
+   "energy": 0.75,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "l_hip": [
+       -22.0,
+       0,
+       0
+      ],
+      "r_hip": [
+       -42.0,
+       0,
+       0
+      ],
+      "l_knee": [
+       40,
+       0,
+       0
+      ],
+      "r_knee": [
+       110,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -18.0,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -8.0,
+       0,
+       0
+      ],
+      "vl5": [
+       7.199999999999999,
+       0,
+       0
+      ],
+      "vt6": [
+       14,
+       0,
+       0
+      ],
+      "vl1": [
+       7.0,
+       0.0,
+       0.0
+      ],
+      "skullbase": [
+       -8,
+       0,
+       0
+      ],
+      "vc4": [
+       -4.0,
+       0.0,
+       0.0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 1,
+     "pose": {
+      "l_hip": [
+       -22.0,
+       0,
+       0
+      ],
+      "r_hip": [
+       -42.0,
+       0,
+       0
+      ],
+      "l_knee": [
+       40,
+       0,
+       0
+      ],
+      "r_knee": [
+       110,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -18.0,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -8.0,
+       0,
+       0
+      ],
+      "vl5": [
+       7.199999999999999,
+       0,
+       0
+      ],
+      "vt6": [
+       14,
+       0,
+       0
+      ],
+      "vl1": [
+       7.0,
+       0.0,
+       0.0
+      ],
+      "skullbase": [
+       -8,
+       0,
+       0
+      ],
+      "vc4": [
+       -4.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "l_hip": [
+       -9.9,
+       0,
+       0
+      ],
+      "r_hip": [
+       -9.9,
+       0,
+       0
+      ],
+      "l_knee": [
+       18,
+       0,
+       0
+      ],
+      "r_knee": [
+       18,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -8.1,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -8.1,
+       0,
+       0
+      ],
+      "vl5": [
+       3.2399999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -30,
+       0,
+       40
+      ],
+      "l_elbow": [
+       -70,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -30,
+       0,
+       -40
+      ],
+      "r_elbow": [
+       -70,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 2,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "accents": [
+    0.5,
+    1.5
+   ],
+   "syncopation": 0.0,
+   "loop": false,
+   "bodyParts": [
+    "legs",
+    "torso"
+   ],
+   "startPose": "neutral",
+   "endPose": "neutral",
+   "mirrorable": true,
+   "checkIn": false,
+   "note": "Drop low on one knee, hold, spring back up into the arms."
+  },
+  {
+   "id": "arm_pop",
+   "name": "Arm pop (segments)",
+   "genres": [
+    "hiphop"
+   ],
+   "family": "isolation",
+   "beats": 2,
+   "effort": {
+    "weight": 0.8,
+    "time": 0.9,
+    "space": 0.5,
+    "flow": 0.8
+   },
+   "energy": 0.6,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -10,
+       0,
+       10
+      ],
+      "l_elbow": [
+       -60,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -10,
+       0,
+       -10
+      ],
+      "r_elbow": [
+       -60,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "l_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "r_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "l_knee": [
+       14,
+       0,
+       0
+      ],
+      "r_knee": [
+       14,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "vl5": [
+       2.52,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -10,
+       0,
+       85
+      ],
+      "l_elbow": [
+       -90,
+       0,
+       0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 1,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -10,
+       0,
+       85
+      ],
+      "l_elbow": [
+       -10,
+       0,
+       0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "l_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "r_hip": [
+       -7.700000000000001,
+       0,
+       0
+      ],
+      "l_knee": [
+       14,
+       0,
+       0
+      ],
+      "r_knee": [
+       14,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -6.3,
+       0,
+       0
+      ],
+      "vl5": [
+       2.52,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -10,
+       0,
+       85
+      ],
+      "l_elbow": [
+       -10,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       40
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 2,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -10,
+       0,
+       10
+      ],
+      "l_elbow": [
+       -60,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -10,
+       0,
+       -10
+      ],
+      "r_elbow": [
+       -60,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "accents": [
+    0.5,
+    1,
+    1.5
+   ],
+   "syncopation": 0.5,
+   "loop": false,
+   "bodyParts": [
+    "arms"
+   ],
+   "startPose": "neutral",
+   "endPose": "neutral",
+   "mirrorable": true,
+   "checkIn": false,
+   "note": "Shoulder, then elbow, then wrist, one pop each on the 'and': the arm unfolds in hits."
+  },
+  {
+   "id": "chest_pop",
+   "name": "Chest pop",
+   "genres": [
+    "hiphop"
+   ],
+   "family": "isolation",
+   "beats": 1,
+   "effort": {
+    "weight": 0.9,
+    "time": 1.0,
+    "space": 0.0,
+    "flow": 0.9
+   },
+   "energy": 0.55,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "l_hip": [
+       -4.4,
+       0,
+       0
+      ],
+      "r_hip": [
+       -4.4,
+       0,
+       0
+      ],
+      "l_knee": [
+       8,
+       0,
+       0
+      ],
+      "r_knee": [
+       8,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -3.6,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -3.6,
+       0,
+       0
+      ],
+      "vl5": [
+       1.44,
+       0,
+       0
+      ],
+      "vt6": [
+       0,
+       0,
+       0
+      ],
+      "vl1": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "t": 0.1,
+     "pose": {
+      "l_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "r_hip": [
+       -6.6000000000000005,
+       0,
+       0
+      ],
+      "l_knee": [
+       12,
+       0,
+       0
+      ],
+      "r_knee": [
+       12,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -5.4,
+       0,
+       0
+      ],
+      "vl5": [
+       2.16,
+       0,
+       0
+      ],
+      "vt6": [
+       -16,
+       0,
+       0
+      ],
+      "vl1": [
+       -8.0,
+       0.0,
+       0.0
+      ],
+      "skullbase": [
+       6,
+       0,
+       0
+      ],
+      "vc4": [
+       3.0,
+       0.0,
+       0.0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 0.5,
+     "pose": {
+      "l_hip": [
+       -4.4,
+       0,
+       0
+      ],
+      "r_hip": [
+       -4.4,
+       0,
+       0
+      ],
+      "l_knee": [
+       8,
+       0,
+       0
+      ],
+      "r_knee": [
+       8,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -3.6,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -3.6,
+       0,
+       0
+      ],
+      "vl5": [
+       1.44,
+       0,
+       0
+      ],
+      "vt6": [
+       2,
+       0,
+       0
+      ],
+      "vl1": [
+       1.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "t": 1,
+     "pose": {
+      "l_hip": [
+       -4.4,
+       0,
+       0
+      ],
+      "r_hip": [
+       -4.4,
+       0,
+       0
+      ],
+      "l_knee": [
+       8,
+       0,
+       0
+      ],
+      "r_knee": [
+       8,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -3.6,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -3.6,
+       0,
+       0
+      ],
+      "vl5": [
+       1.44,
+       0,
+       0
+      ],
+      "vt6": [
+       0,
+       0,
+       0
+      ],
+      "vl1": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "accents": [
+    0.1
+   ],
+   "syncopation": 0.0,
+   "loop": true,
+   "bodyParts": [
+    "torso"
+   ],
+   "startPose": "neutral",
+   "endPose": "neutral",
+   "mirrorable": true,
+   "checkIn": false,
+   "note": "The chest snaps forward on the beat and eases back."
+  },
+  {
+   "id": "dime_stop",
+   "name": "Glide and dime stop",
+   "genres": [
+    "hiphop"
+   ],
+   "family": "isolation",
+   "beats": 2,
+   "effort": {
+    "weight": 0.2,
+    "time": 0.9,
+    "space": 0.6,
+    "flow": 0.9
+   },
+   "energy": 0.5,
+   "keys": [
+    {
+     "t": 0,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -20,
+       0,
+       10
+      ],
+      "l_elbow": [
+       -80,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -10
+      ],
+      "r_elbow": [
+       -80,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "skullbase": [
+       0,
+       -20,
+       0
+      ],
+      "vc4": [
+       0.0,
+       -8.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "t": 1.5,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -80,
+       -40,
+       10
+      ],
+      "l_elbow": [
+       -20,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -10
+      ],
+      "r_elbow": [
+       -80,
+       0,
+       0
+      ],
+      "skullbase": [
+       0,
+       25,
+       0
+      ],
+      "vc4": [
+       0.0,
+       10.0,
+       0.0
+      ]
+     },
+     "hit": true
+    },
+    {
+     "t": 1.9,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -80,
+       -40,
+       10
+      ],
+      "l_elbow": [
+       -20,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -10
+      ],
+      "r_elbow": [
+       -80,
+       0,
+       0
+      ],
+      "skullbase": [
+       0,
+       25,
+       0
+      ],
+      "vc4": [
+       0.0,
+       10.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "t": 2,
+     "pose": {
+      "l_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "r_hip": [
+       -5.5,
+       0,
+       0
+      ],
+      "l_knee": [
+       10,
+       0,
+       0
+      ],
+      "r_knee": [
+       10,
+       0,
+       0
+      ],
+      "l_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "r_talocrural": [
+       -4.5,
+       0,
+       0
+      ],
+      "vl5": [
+       1.7999999999999998,
+       0,
+       0
+      ],
+      "l_shoulder": [
+       -20,
+       0,
+       10
+      ],
+      "l_elbow": [
+       -80,
+       0,
+       0
+      ],
+      "l_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "r_shoulder": [
+       -20,
+       0,
+       -10
+      ],
+      "r_elbow": [
+       -80,
+       0,
+       0
+      ],
+      "r_radiocarpal": [
+       0,
+       0,
+       0
+      ],
+      "skullbase": [
+       0,
+       -20,
+       0
+      ],
+      "vc4": [
+       0.0,
+       -8.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "accents": [
+    1.5
+   ],
+   "syncopation": 0.0,
+   "loop": false,
+   "bodyParts": [
+    "arms",
+    "head"
+   ],
+   "startPose": "neutral",
+   "endPose": "neutral",
+   "mirrorable": true,
+   "checkIn": false,
+   "note": "A slow robot glide that stops dead on the beat (the stop is the move: lockstep on purpose)."
   }
  ]
 }
