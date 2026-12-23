@@ -67,9 +67,12 @@ For the film, decode audio first: `ffmpeg -i song.mp3 -ac 1 -ar 44100 -f f32le s
 | `web/index.html`, `src/app.js`, `src/listen-worklet.js` | **The lab.** |
 | `blender/x3d_dance_blender.py` | **The Blender lane:** the X3D node editor (custom NodeTree), the armature, HAnimMotion → Action, Cycles renders. |
 | `web/src/style.js`, `witness.js` | **Body style** (follow-through, weight on the beat, the pocket, head, hands) and **the movement witnesses**, with controls in `test/witness.test.mjs`. |
+| `web/moves.html`, `web/src/motion/` | **The dance lab for finished moves:** today's moves beside rebuilt ones, captured dances (couples too), bred and machine moves, a live breeder, a crowd. `npm run serve`, then `/moves.html`. |
+| `tools/motion/` | **The motion lane:** BVH → 23 HAnim joints, loops on the beat, planted feet (`make_library.mjs`); seeded evolution (`evolve.mjs`); output for the reels (`bake_reel.mjs`) and as arrays (`export_npz.py`). |
+| `blender/dance_moves.py` | **The same moves in Blender:** the textured bodies, keyed on the 146-joint armature at any tempo, with crossfades and couples. |
 | `tools/train.mjs`, `runs/` | **Training under the Loom:** limits committed first, reference partner, held-out check, fold-back rules, a receipt per run. |
 | `dance/rules.json`, `dance/trained.json` | **What was adopted** from the runs, and why. |
-| `docs/` | **Spec notes, learning design, findings and `MOVEMENT-PLAYBOOK.md`** (patterns, witnesses, failure modes DM1–DM18). |
+| `docs/` | **Spec notes, learning design, findings and `MOVEMENT-PLAYBOOK.md`** (patterns, witnesses, failure modes DM1–DM23). |
 
 ## Units and conventions
 

@@ -1,3 +1,28 @@
+# Findings, v0.4 (23 Dec 2026): moves that move like people
+
+**The complaint:** the dancing in the Blender reels was stiff. **The cause, measured:** the pelvis never rotates in 23 of the 26 hand-written moves, easing stops every joint at every key, and the reels baked raw poses, so the body layers in `web/src/style.js` never reached the screen.
+
+**What was added:** 20 looping captures from the CMU database (17 solo, 3 couples), the 26 moves rebuilt, 8 bred moves (one dancer's legs, another's arms), and 5 machine cuts. All play on both bodies in `web/moves.html`.
+
+| Distance from real dancers (15 measurements; lower is closer to their middle) | Ada | Rex |
+|---|---|---|
+| Hand-written moves, before | 1.671 | 1.680 |
+| The same moves, rebuilt | 0.629 | 0.629 |
+| Bred moves | 0.404 | 0.407 |
+| Real dancers, each half judged against the other | 1.035 | |
+
+- **Held out:** the captures were split in two. The tuning saw one half; the table is scored on the other. Rex's body was never used in the tuning.
+- **Repeatable:** seed 7 gives the same file twice, sha256 a50db83729cff0d6…, in about 90 s on 4 cores.
+- **Controls that must fail, and do:** a dance leaned 34° fails balance; the original moves fail the human score.
+- **Rejected:** run 1 scored better than real dancers by making every move alike (playbook L9). AIST++ was not used: its annotations are CC BY 4.0, but the dance videos under them need a licence for commercial use and may not be redistributed.
+
+**Limits**
+- The score is our own yardstick, and 17 clips is a small reference. Nobody has rated the moves by eye yet.
+- The rebuilt and bred moves still score nearer the middle than a real dancer does (0.63 and 0.40 against 1.04), so they are a little more average than people are.
+- The spin is the weakest: 1.48 after, from 1.64. No capture here has a clean spin to learn from.
+- Captures are retimed to the beat. Tempi far from the captured one will look rushed or lazy.
+- The live lab (`index.html`) still dances the original vocabulary. The new clips are not wired into its choreographer.
+
 # Findings, v0.3 (27 Nov 2026, night): the Loom applied to movement
 
 The method is x3d.loom's:

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dance lab</title>
+<meta name="claude:search" content="Interactive 3D dance lab. Two digital dancers, Ada and Rex, perform hand-written moves beside rebuilt versions, real motion capture, bred and robot variations. Turn, slow down, change tempo, mix one dancer's legs with another's arms, and fill the floor with a crowd.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light; --ink: #18241e; --soft: #46564c; --paper: #eef1ea; --line: #c3cdc0; --mark: #b5330f; --pine: #1f5e4b; --wall: #b7c4b5; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { font: 16px/1.45 "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", sans-serif; color: var(--ink); background: var(--paper); display: grid; grid-template: "stage panel" 1fr "bar panel" auto / 1fr 340px; }
+  #stage { grid-area: stage; position: relative; min-height: 0; min-width: 0; background: var(--wall); overflow: hidden; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  .tag { position: absolute; left: 0; top: 0; padding: 2px 10px; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 600; pointer-events: none; white-space: nowrap; will-change: transform; }
+  .tag.new { background: var(--mark); }
+  #wait { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; background: var(--wall); padding: 20px; }
+  #wait progress { width: 220px; accent-color: var(--pine); }
+  #panel { grid-area: panel; overflow: auto; padding: 18px 20px 24px; border-left: 1px solid var(--line); }
+  #bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; border-top: 1px solid var(--line); }
+  h1 { font-size: 22px; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 16px; margin: 22px 0 6px; }
+  p { margin: 6px 0; } .soft { color: var(--soft); }
+  button, select { font: inherit; color: inherit; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 0 14px; cursor: pointer; }
+  select { width: 100%; }
+  button:hover, select:hover { border-color: var(--soft); }
+  :focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
+  .seg { display: flex; } .seg button { border-radius: 0; margin-left: -1px; flex: 1; padding: 0 10px; }
+  .seg button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; } .seg button:last-child { border-radius: 0 8px 8px 0; }
+  [aria-pressed="true"], [aria-pressed="true"]:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+  #play { min-width: 84px; background: var(--pine); border-color: var(--pine); color: #fff; font-weight: 600; }
+  label.row { display: grid; grid-template-columns: 1fr auto; margin-top: 10px; } label.row input { grid-column: 1 / -1; }
+  input[type=range] { width: 100%; height: 32px; margin: 0; accent-color: var(--pine); }
+  label.tick { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; } label.tick input { width: 20px; height: 20px; accent-color: var(--pine); }
+  output, .num { font-variant-numeric: tabular-nums; }
+  .pair { display: flex; gap: 8px; align-items: center; margin-top: 10px; } .pair select { min-width: 0; } .pair button { min-width: 48px; padding: 0; }
+  .meter { display: grid; grid-template-columns: 74px 1fr 44px; gap: 8px; align-items: center; margin: 6px 0; }
+  .meter i { display: block; height: 14px; border-radius: 0 3px 3px 0; background: var(--soft); min-width: 2px; } .meter .new { background: var(--mark); } .meter .real { background: var(--pine); }
+  #bar .tempo { flex: 1 1 170px; max-width: 260px; margin: 0; } #speed button { min-width: 50px; }
+  details { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 6px; } summary { padding: 10px 0; cursor: pointer; font-weight: 600; }
+  [hidden] { display: none !important; }
+  @media (max-width: 760px) {
+    html, body { height: auto; } body { display: block; }
+    #stage { height: 56vh; height: 56svh; min-height: 320px; position: sticky; top: 0; z-index: 1; } #panel { border: 0; } #bar { padding: 8px 12px; } #bar .tempo { max-width: none; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+</head>
+<body>
+<main id="stage">
+  <canvas id="view" aria-label="Ada and Rex dancing. Drag to turn, pinch or scroll to zoom."></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <div id="wait" role="status"><span id="waitText">Loading the dancers</span><progress id="waitBar" max="1" value="0"></progress></div>
+</main>
+<div id="bar">
+  <button id="play" type="button">Pause</button>
+  <div class="seg" id="speed" role="group" aria-label="Speed"><button type="button" data-v="0.25">¼</button><button type="button" data-v="0.5">½</button><button type="button" data-v="1" aria-pressed="true">1×</button></div>
+  <label class="row tempo"><span>Tempo</span><output id="bpmOut">120 bpm</output><input id="bpm" type="range" min="80" max="160" value="120"></label>
+  <label class="tick"><input id="beat" type="checkbox">Drum beat</label>
+  <label class="tick"><input id="feet" type="checkbox" checked>Planted feet</label>
+  <label class="tick"><input id="trails" type="checkbox">Hand trails</label>
+</div>
+<aside id="panel">
+  <h1>Dance lab</h1>
+  <div class="seg" id="mode" role="group" aria-label="What to look at">
+    <button type="button" data-v="compare" aria-pressed="true">Compare</button><button type="button" data-v="dance">Dance</button><button type="button" data-v="breed">Breed</button><button type="button" data-v="crowd">Crowd</button>
+  </div>
+
+  <section id="pick">
+    <h2 id="pickTitle">Move</h2>
+    <div class="pair"><button id="prev" type="button" aria-label="Previous move">←</button><select id="clip" aria-labelledby="pickTitle"></select><button id="next" type="button" aria-label="Next move">→</button></div>
+    <p id="about" class="soft"></p>
+  </section>
+
+  <section id="who" hidden>
+    <h2>Dancer</h2>
+    <div class="seg" id="dancer" role="group" aria-label="Dancer"><button type="button" data-v="Ada" aria-pressed="true">Ada</button><button type="button" data-v="Rex">Rex</button><button type="button" data-v="both">Both</button></div>
+  </section>
+
+  <section id="genes" hidden>
+    <h2>Make a move</h2>
+    <button id="roll" type="button" style="width:100%">Roll a new one</button>
+    <p id="seedNote" class="soft num"></p>
+    <label class="row"><span>Legs from</span><span></span></label><select id="legs" aria-label="Legs from"></select>
+    <label class="row"><span>Arms from</span><span></span></label><select id="arms" aria-label="Arms from"></select>
+    <label class="row"><span>Arms run late</span><output id="lagOut"></output><input id="lag" type="range" min="-0.25" max="0.5" step="0.01" value="0.06"></label>
+    <label class="row"><span>Arm size</span><output id="armAmpOut"></output><input id="armAmp" type="range" min="0.4" max="1.6" step="0.05" value="1"></label>
+    <label class="row"><span>Hip and spine size</span><output id="hipAmpOut"></output><input id="hipAmp" type="range" min="0.4" max="1.8" step="0.05" value="1"></label>
+    <label class="row"><span>Spine follows the arms</span><output id="mixOut"></output><input id="mix" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+    <label class="tick"><input id="mirrorArms" type="checkbox">Mirror the arms</label>
+    <h2>Machine</h2>
+    <div class="seg" id="robot" role="group" aria-label="Machine cut"><button type="button" data-v="0" aria-pressed="true">Off</button><button type="button" data-v="1">1 beat</button><button type="button" data-v="0.5">½</button><button type="button" data-v="0.25">¼</button></div>
+    <p class="soft">Holds each pose, then snaps to the next one on the grid you choose.</p>
+  </section>
+
+  <section id="canon" hidden>
+    <h2>Ripple</h2>
+    <label class="row"><span>Delay between rows</span><output id="delayOut"></output><input id="delay" type="range" min="0" max="1" step="0.25" value="0.25"></label>
+  </section>
+
+  <section id="score">
+    <h2>Distance from real dancers</h2>
+    <div id="meters"></div>
+    <p id="scoreNote" class="soft"></p>
+  </section>
+
+  <details>
+    <summary>Where the movement comes from</summary>
+    <p>Fifteen measurements of each loop, such as hip turn, bounce, lean and how separate the arms are, compared with captured dancers that the tuning never saw. It is a home-made yardstick, so trust your eyes first.</p>
+    <p>The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217. Tempo has been changed to fit the beat.</p>
+    <p>Bodies made with MakeHuman (CC0).</p>
+  </details>
+</aside>
+<script type="module" src="src/motion/lab.js"></script>
+</body>
+</html>
