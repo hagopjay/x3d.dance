@@ -9,6 +9,7 @@
     "build": "python3 -m dance.vocab && python3 tools/build_web.py",
     "serve": "node tools/serve.mjs web 8642",
     "test": "node --test test/*.test.mjs && python3 -m unittest discover -s tests",
+    "motion": "node tools/motion/evolve.mjs web/data/captured.json out/motion 7",
     "film": "node test/render_video.mjs"
   },
   "license": "MIT"

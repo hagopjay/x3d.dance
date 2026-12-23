@@ -5,6 +5,11 @@ hanim/spec.json is derived from:
     which reproduce ISO/IEC 19774-1:2019 Annex A suggested values.
   Reconciliation rules R0-R7 are documented in docs/HANIM-SPEC-NOTES.md; raw values are kept as spec_center.
 The lab loads X_ITE (MIT, create3000) from web/vendor, installed by `npm run setup`, not committed.
+Captured dances (web/data/captured.json, and the parts of web/data/evolved.json derived from them) come from the
+Carnegie Mellon University Graphics Lab Motion Capture Database, in Bruce Hahne's BVH conversion
+(meshula/cmu-mocap). It is free for research and commercial projects. Requested acknowledgement: "The data used in
+this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+web/moves.html loads three.js 0.187.0 (MIT) from cdn.jsdelivr.net.
 No music is included; demo grooves are synthesised by web/src/synth.js.
 Dancer bodies (web/stage-*.x3d geometry, web/assets/mh/* textures) are derived from MakeHuman assets released
 as CC0 in September 2020 (hm08 base mesh, macro targets, default rig + weights, eyes, ponytail01, short02,
