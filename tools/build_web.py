@@ -14,6 +14,8 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 from hanim.humanoid import DANCERS, ROM, X, Figure, document, f, load_spec, metadata_set, mfstring, mh_skin_for, skin_for, write_humanoid  # noqa: E402
 
+from soft import displacers as soft_tissue  # noqa: E402
+
 PLACES = {"ada": (-0.75, 14), "rex": (0.75, -14)}  # x, yaw (deg) toward each other
 
 
@@ -57,6 +59,8 @@ def mh_body(spec, key, loa):
     if key not in MH:
         centres, sk = mh_skin_for(spec, key, loa, os.path.join(ROOT, "web", "assets", "mh"))
         sk["tex_prefix"] = "assets/mh/"
+        soft = soft_tissue.body(sk, centres, spec, DANCERS[key].gender)
+        sk["displacers"], sk["live"] = soft_tissue.displacers(soft), soft_tissue.live(soft)
         MH[key] = (centres, sk)
     return MH[key]
 
@@ -117,6 +121,8 @@ def main():
     for key, d in DANCERS.items():
         fig, _ = figure_for(spec, key, a.loa, ap_body)
         json.dump(skeleton_json(fig, d.name), open(os.path.join(data, f"skeleton_{key}.json"), "w"))
+    if a.body == "mh":
+        json.dump({key: mh_body(spec, key, a.loa)[1]["live"] for key in DANCERS}, open(os.path.join(data, "soft.json"), "w"), indent=1)
     shutil.copy(os.path.join(ROOT, "dance", "moves.json"), os.path.join(data, "moves.json"))
     shutil.copy(os.path.join(ROOT, "dance", "ontology.ttl"), os.path.join(data, "ontology.ttl"))
     for name in ("limits.json", "rules.json", "trained.json"):   # Loom artefacts the lab reads

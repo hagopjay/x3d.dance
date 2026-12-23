@@ -7,14 +7,15 @@ import { Recorder, performanceScene, chain } from "./export.js";
 import { Tape, witness, fitnessFrom } from "./witness.js";
 import { quatFromEuler, qAxisAngle } from "./math.js";
 import { render as renderGroove, STYLES } from "./synth.js";
+import { SoftBody } from "./soft.js";
 
 const $ = (id) => document.getElementById(id);
 const log = (...a) => { const el = $("log"); el.textContent = `${new Date().toLocaleTimeString()} ${a.join(" ")}\n` + el.textContent.slice(0, 4000); console.log(...a); };
 const json = (u) => fetch(u).then((r) => r.json());
 
 const opt = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-const [lib, skA, skR, trained, rulesDoc, limits] = await Promise.all([json("data/moves.json"), json("data/skeleton_ada.json"), json("data/skeleton_rex.json"),
-  opt("data/trained.json"), opt("data/rules.json"), opt("data/limits.json")]);
+const [lib, skA, skR, trained, rulesDoc, limits, softData] = await Promise.all([json("data/moves.json"), json("data/skeleton_ada.json"), json("data/skeleton_rex.json"),
+  opt("data/trained.json"), opt("data/rules.json"), opt("data/limits.json"), opt("data/soft.json")]);
 const library = new Library(lib);
 const ruleMap = rulesDoc ? makeRuleMap(rulesDoc.rules) : null;
 const evo = { ada: new Evolver("ada", { seed: 3, initial: trained?.ada }), rex: new Evolver("rex", { seed: 4, initial: trained?.rex }) };
@@ -42,6 +43,20 @@ for (const [key, d] of Object.entries(dancers)) {
   for (const j of d.skeleton.joints) { try { nodes[key][j.name] = scene.getNamedNode(`${d.name}_${j.name}`); } catch {} }
 }
 let beatLight = null; try { beatLight = scene.getNamedNode("BeatLight"); } catch {}
+// soft tissue: one HAnimDisplacer per region, mass and axis; a stage without them simply stays firm
+const soft = {}, displacers = { ada: {}, rex: {} };
+if (softData) for (const [key, d] of Object.entries(dancers)) {
+  soft[key] = new SoftBody(d.skeleton, softData[key]);
+  for (const n of Object.keys(soft[key].weights)) { try { displacers[key][n] = scene.getNamedNode(`${d.name}_${n}`); } catch {} }
+  if (!Object.keys(displacers[key]).length) delete soft[key];
+}
+$("soft").oninput = (e) => { for (const s of Object.values(soft)) s.amount = +e.target.value; $("softv").textContent = +e.target.value ? `${Math.round(e.target.value * 100)}%` : "off"; };
+if (!Object.keys(soft).length) $("soft").disabled = true;
+function applySoft(key, dt, out) {
+  if (!soft[key]) return;
+  const w = soft[key].step(dt, out.pose, out.root);
+  for (const [n, node] of Object.entries(displacers[key])) if (node.weight !== w[n]) node.weight = w[n];
+}
 const posed = { ada: new Set(), rex: new Set() };
 const hold = { ada: 0, rex: 0 };
 
@@ -217,7 +232,7 @@ function frame() {
     outs[k] = d.update(dt, clockT, o, partner, ev, onsets);
   }
   for (const [k, out] of Object.entries(outs)) {
-    if (performance.now() > hold[k]) apply(k, out);
+    if (performance.now() > hold[k]) { apply(k, out); applySoft(k, dt, out); }
     if (recording && playing) rec[k].maybe(clockT, out.pose, out.root, out.info);
     if (playing && (tapes[k].f.length === 0 || clockT - tapes[k].f[tapes[k].f.length - 1].t >= 1 / 30)) tapes[k].push(clockT, out, o, out.info.move);
     const d = dancers[k];
@@ -243,6 +258,6 @@ function frame() {
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
-window.__lab = { dancers, evo, rec, library, get obs() { return obs; }, rate, nextGenome, playBuffer, ensureAudio, get ctx() { return ctx; } };
+window.__lab = { dancers, soft, displacers, evo, rec, library, get obs() { return obs; }, rate, nextGenome, playBuffer, ensureAudio, get ctx() { return ctx; } };
 log(trained ? `trained genomes from ${trained.from}` : "untrained seeds", ruleMap ? `· ${Object.keys(ruleMap).length} fold-back rules` : "", limits ? "· witnesses on" : "");
 log("lab ready:", library.moves.length, "moves,", Object.keys(nodes.ada).length, "+", Object.keys(nodes.rex).length, "joints bound");

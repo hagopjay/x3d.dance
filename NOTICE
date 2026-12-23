@@ -10,6 +10,9 @@ Carnegie Mellon University Graphics Lab Motion Capture Database, in Bruce Hahne'
 (meshula/cmu-mocap). It is free for research and commercial projects. Requested acknowledgement: "The data used in
 this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
 web/moves.html loads three.js 0.187.0 (MIT) from cdn.jsdelivr.net.
+web/jiggle/vendor holds three.js r188 (MIT, licence beside it). web/jiggle/tex and the bodies in web/jiggle/data come from
+MakeHuman's CC0 assets (skins, hair, clothes, shoes, teeth), with the shirts recoloured; the dances in web/jiggle/data/clips
+are the ones above, so CMU's acknowledgement covers them.
 No music is included; demo grooves are synthesised by web/src/synth.js.
 Dancer bodies (web/stage-*.x3d geometry, web/assets/mh/* textures) are derived from MakeHuman assets released
 as CC0 in September 2020 (hm08 base mesh, macro targets, default rig + weights, eyes, ponytail01, short02,

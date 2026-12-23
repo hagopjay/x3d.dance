@@ -4,6 +4,7 @@ Two HAnim 2.0 dancers, Ada and Rex, who **listen** to any audio (file, URL, mic)
 - the bodies are HAnimHumanoid;
 - the performances are HAnimMotion (ISO/IEC 19774-2);
 - the key poses are HAnimPose (X3D 4.1 draft);
+- the soft tissue is HAnimDisplacer, moved by springs;
 - the learning lives in MetadataSets, with a SHA-256 hash chain.
 
 The move vocabulary is also an OWL ontology. Blender is a first-class lane: X3D ⇄ Blender node editor, with lossless round trips.
@@ -31,6 +32,7 @@ npm run serve          # http://localhost:8642/   (must be http://, not file://)
 ```
 
 - **Get them dancing:** drop any audio file on the panel, or click a demo groove (house 124, hip-hop 92, funk 108, all synthesised in the page, so there are no rights issues).
+- **Soft tissue:** the slider sets how much the springs move, from off to double.
 - **Rate:** A/Z rates Ada up/down, K/M rates Rex, B rates both. Each genome dances a stint of 8 bars (adjustable); when every genome in the population has danced, the next generation is bred.
 - **Export:**
   - **Performance .x3d:** the session as HAnimMotion on both dancers, with genomes, ratings and the lineage hash chain in WorldInfo.
@@ -38,7 +40,7 @@ npm run serve          # http://localhost:8642/   (must be http://, not file://)
   - **Ontology .ttl**
 
 ```bash
-npm test                                   # node --test test/*.test.mjs (12) + python unittest (17, incl. Blender round trip)
+npm test                                   # node (30 tests) + python unittest (34, incl. Blender round trip)
 python3 -m hanim.humanoid --loa 4 --dancer rex --body mh --out out/Rex.x3d   # or --body skin | mannequin
 python3 -m hanim.lint web/stage-4.1.x3d    # X3D fields (x3d.py/X3DUOM) + HAnim 2.0 rules
 python3 -m blender.x3d_dance_blender roundtrip web/stage-4.1.x3d out/rt.x3d
@@ -70,9 +72,12 @@ For the film, decode audio first: `ffmpeg -i song.mp3 -ac 1 -ar 44100 -f f32le s
 | `web/moves.html`, `web/src/motion/` | **The dance lab for finished moves:** today's moves beside rebuilt ones, captured dances (couples too), bred and machine moves, a live breeder, a crowd. `npm run serve`, then `/moves.html`. |
 | `tools/motion/` | **The motion lane:** BVH → 23 HAnim joints, loops on the beat, planted feet (`make_library.mjs`); seeded evolution (`evolve.mjs`); output for the reels (`bake_reel.mjs`) and as arrays (`export_npz.py`). |
 | `blender/dance_moves.py` | **The same moves in Blender:** the textured bodies, keyed on the 146-joint armature at any tempo, with crossfades and couples. |
+| `soft/`, `web/src/soft.js` | **Soft tissue:** a spring solver on the HAnim skeleton, as displacers for the stage, live springs for improvised dancing, and bones for Blender. See `docs/SOFT-TISSUE.md`. |
+| `web/jiggle/` | **The jiggle lab:** tune the springs on 59 dances and 4 bodies, and see that the page and Python agree to the last bit. `npm run serve`, then `/jiggle/index.html`. |
+| `hanim/refine.py` | **Muscle-aware topology:** loops around the pecs, breasts and glutes, sculpt targets for each dancer, and a softness mask for each region. |
 | `tools/train.mjs`, `runs/` | **Training under the Loom:** limits committed first, reference partner, held-out check, fold-back rules, a receipt per run. |
 | `dance/rules.json`, `dance/trained.json` | **What was adopted** from the runs, and why. |
-| `docs/` | **Spec notes, learning design, findings and `MOVEMENT-PLAYBOOK.md`** (patterns, witnesses, failure modes DM1–DM23). |
+| `docs/` | **Spec notes, learning design, findings and `MOVEMENT-PLAYBOOK.md`** (patterns, witnesses, failure modes DM1–DM25). |
 
 ## Units and conventions
 

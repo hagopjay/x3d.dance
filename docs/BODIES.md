@@ -4,6 +4,8 @@ The stages use human bodies built from MakeHuman's hm08 base mesh, macro targets
 
 **Licence:** MakeHuman's licence was clarified in September 2020. The base mesh, targets and proxies are CC0, and every system asset file carries a CC0 header. The procedural bodies remain available: `--body skin` (implicit volumes) and `--body mannequin`.
 
+**Since V2** both dancers go through `hanim/refine.py`: MakeHuman sculpt targets reshape face and body, then loops of quads are laid around the pecs, breasts and glutes. There are four outfits: `ada` (crop top), `ada_bra` (sports bra), `rex` (tee) and `rex_bare` (shirtless). The stages use `ada` and `rex`. Soft tissue is in `SOFT-TISSUE.md`.
+
 ## Pipeline (`hanim/mh.py`, about 1 s per dancer)
 1. **Body:** hm08 plus macro targets (gender, young adult, muscle/weight, ethnic mix).
    - **Ada:** female; muscle 0.45, weight 0.35; mix African 0.5 / Caucasian 0.3 / Asian 0.2.
@@ -35,7 +37,7 @@ python3 tools/build_web.py         # --body mh (default) | skin | mannequin
 The resulting textures (`web/assets/mh`, ≤1024 px) and stage geometry are committed, so the lab runs without fetching.
 
 ## Measured
-- **Ada:** 16,869 vertices. **Rex:** 16,037 vertices.
+- **Ada:** 17,179 vertices. **Rex:** 16,407 vertices.
 - Both stages lint clean, including the skin rules (indices in range, every vertex weighted, sums = 1, texCoordIndex lengths).
 - **Arm IK on fitted skeletons:** the fitted arms are slightly bent at rest, so the hinge is the rest arm's bend-plane normal and the elbow angle is signed. Wrists land on target to < 0.1 mm.
 

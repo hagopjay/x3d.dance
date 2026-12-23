@@ -25,18 +25,23 @@ import shutil
 
 import numpy as np
 
+from . import refine
+
 _TP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "third_party")
 MH_ROOT = os.environ.get("MH_ROOT", os.path.join(_TP, "makehuman", "makehuman", "data"))      # tools/fetch_mh_assets.sh
 MH_ASSETS = os.environ.get("MH_ASSETS", os.path.join(_TP, "makehuman-core", "data"))
 
 OUTFITS = {
-    "ada": dict(gender="female", muscle=0.45, weight=0.35, ethnic=dict(african=0.5, caucasian=0.3, asian=0.2),
+    "ada": dict(refine="ada", gender="female", muscle=0.45, weight=0.35, ethnic=dict(african=0.5, caucasian=0.3, asian=0.2),
                 skin=(0.62, 0.43, 0.32), proxies=["hair/ponytail01", "clothes/female_sportsuit01", "clothes/shoes01",
                                                    "eyebrows/eyebrow001", "eyelashes/eyelashes01"]),
-    "rex": dict(gender="male", muscle=0.65, weight=0.2, ethnic=dict(caucasian=0.4, asian=0.35, african=0.25),
+    "rex": dict(refine="rex", gender="male", muscle=0.65, weight=0.2, ethnic=dict(caucasian=0.4, asian=0.35, african=0.25),
                 skin=(0.80, 0.62, 0.50), proxies=["hair/short02", "clothes/male_casualsuit06", "clothes/shoes05",
                                                   "eyebrows/eyebrow001", "eyelashes/eyelashes01"]),
 }
+
+OUTFITS["ada_bra"] = {**OUTFITS["ada"], "bare": "female_sportsuit01", "bra": True, "skin_tex": "young_african_female"}
+OUTFITS["rex_bare"] = {**OUTFITS["rex"], "bare": "male_casualsuit06", "skin_tex": "young_caucasian_male"}
 
 # MakeHuman default rig bone -> HAnim joint (the joint that moves that bone's skin)
 def bone_map():
@@ -218,10 +223,11 @@ def rot_between(a, b):
 def build(spec, dancer_key, height, asset_out=None):
     o = OUTFITS[dancer_key]
     V0, VT0, groups = load_obj(os.path.join(MH_ROOT, "3dobjs", "base.obj"))
-    V = macro_mesh(V0, o)
+    V = macro_mesh(V0, o); Vm = V.copy()  # the skeleton is fitted to the unshaped body, so motion clips keep their joints
+    V = refine.shape(V, o.get("refine"), load_target, MH_ROOT)
     skel = json.load(open(os.path.join(MH_ROOT, "rigs", "default.mhskel")))
     wts = json.load(open(os.path.join(MH_ROOT, "rigs", "default_weights.mhw")))["weights"]
-    bones = rig_positions(V, skel)
+    bones = rig_positions(Vm, skel)
     bmap = bone_map()
     centres = fit_centres(spec, bones, bmap)
     hj = [j["name"] for j in spec["joints"]]
@@ -262,13 +268,31 @@ def build(spec, dancer_key, height, asset_out=None):
                     acc[jn] = acc.get(jn, 0.0) + jw * w_
             PW.append(acc)
         faces = [f for g in pf.values() for f in g]
+        if "refine" in o and name == refine.REFINE[o["refine"]]["garment"]:
+            fs = [f for f, _ in faces]; part = refine._charts(fs, fs, len(P))
+            y = {k: np.mean([P[f][:, 1].mean() for f, q in zip(fs, part) if q == k]) for k in set(part.tolist())}
+            low, high = min(y, key=y.get), max(y, key=y.get); on = lambda c: P[sorted({v for f, q in zip(fs, part) if q == c for v in f})]
+            if o.get("bare") or o["gender"] == "female":  # the waist shows
+                refine.waistband(P, PW, sorted({v for f, q in zip(fs, part) if q == low for v in f}), V, BW)
+                show, hide = refine.reclaim(V, on(low), None if o.get("bare") else on(high)); deleted = deleted - show | hide
+            else:
+                refine.untuck(P, sorted({v for f, q in zip(fs, part) if q == low for v in f}), on(high))
+            if not o.get("bare") and o["gender"] == "female":  # the stock list leaves two islands of skin on the chest that would show through a closer fit
+                deleted |= set(np.where((V[:, 2] > 0.5) & (V[:, 1] > 3.15) & (V[:, 1] < 4.2) & (np.abs(V[:, 0]) > 0.35) & (np.abs(V[:, 0]) < 1.5))[0].tolist())
+            if o.get("bare"):  # top off: keep only the trousers of the suit
+                faces = [f for f, q in zip(faces, part) if q == low]
+                keep = sorted({v for f, _ in faces for v in f}); at = {v: i for i, v in enumerate(keep)}
+                P, PW, faces = P[keep], [PW[v] for v in keep], [([at[v] for v in f], t) for f, t in faces]
         kind = p.split("/")[0]
         proxies.append(dict(name=name, kind=kind, V=P, W=PW, VT=PVT, faces=faces, dir=d))
+    if o.get("bra"):  # a sports bra grown from the skin; the skin it covers is removed
+        top, cover, V = refine.bra(V, groups["body"], BW)
+        proxies.append(top); deleted |= cover
     body_faces = [f for f in groups.get("body", []) if not any(v in deleted for v in f[0])]
     used = sorted({v for f, _ in body_faces for v in f})
     remap = {v: i for i, v in enumerate(used)}
-    meshes = [dict(name="body", kind="body", V=V[used], W=[BW[v] for v in used], VT=None,
-                   faces=[([remap[v] for v in f], t) for f, t in body_faces], dir=None)]
+    meshes = [dict(name="body", kind="body", V=V[used], W=[BW[v] for v in used], VT=VT0, bare=bool(o.get("bare")) and not o.get("bra"),
+                   faces=[([remap[v] for v in f], t) for f, t in body_faces], dir=os.path.join(MH_ASSETS, "skins", o["skin_tex"]) if o.get("skin_tex") else None)]
     meshes += proxies
     # eyes (low-poly proxy from the core data)
     ed = os.path.join(MH_ROOT, "eyes", "low-poly")
@@ -278,6 +302,8 @@ def build(spec, dancer_key, height, asset_out=None):
         P = np.array([w[0] * V[vi[0]] + w[1] * V[vi[1]] + w[2] * V[vi[2]] + np.array(off) * 0 for vi, w, off in refs])
         EW = [{("l_eyeball_joint" if P[k][0] > 0 else "r_eyeball_joint"): 1.0} for k in range(len(P))]
         meshes.append(dict(name="eyes", kind="eyes", V=P, W=EW, VT=EVT, faces=[f for g in ef.values() for f in g], dir=ed))
+
+    refine.refine(meshes, o.get("refine"))  # loops around the pecs, breasts and glutes; soft-tissue masks
 
     # ---- pose: MakeHuman A-pose -> HAnim rest (arms down, legs under the hips) by LBS ----
     R_of = {}
@@ -322,9 +348,11 @@ def build(spec, dancer_key, height, asset_out=None):
 
     # ---- weights: top 4, normalised, as joint -> [(global index, w)] ----
     coords, normals, shapes, jw = [], [], [], {}
-    base = 0
+    base, soft = 0, {}
     for m in meshes:
         n = len(m["V"])
+        for region, mask in m.get("soft", {}).items():
+            soft[region] = [(base + i, round(w, 4)) for i, w in sorted(mask.items())]
         for i, w in enumerate(m["W"]):
             items = sorted(w.items(), key=lambda x: -x[1])[:4] or [("skullbase", 1.0)]
             t = sum(x for _, x in items)
@@ -338,13 +366,13 @@ def build(spec, dancer_key, height, asset_out=None):
         tex = None
         if m["dir"] and asset_out:
             tex = copy_texture(m, asset_out, dancer_key)
-        shapes.append(dict(name=m["name"], kind=m["kind"], base=base,
+        shapes.append(dict(name=m["name"], kind=m["kind"], base=base, dir=m["dir"],
                            faces=[[base + v for v in f] for f, _ in m["faces"]],
                            tfaces=[t for _, t in m["faces"]] if m["VT"] is not None and len(m["VT"]) else None,
                            VT=m["VT"], texture=tex))
         base += n
     return {"coords": np.vstack(coords), "normals": np.vstack(normals), "shapes": shapes, "joint_weights": jw,
-            "centres": centres, "skin_color": o["skin"], "outfit": o["proxies"]}
+            "centres": centres, "soft": soft, "skin_color": o["skin"], "outfit": o["proxies"]}
 
 
 def subtree(spec, root):
@@ -384,7 +412,7 @@ def copy_texture(m, out_dir, key):
     im = im.convert("RGBA" if alpha else "RGB")
     im.thumbnail((1024, 1024))
     os.makedirs(out_dir, exist_ok=True)
-    name = f"{m['name']}.{'png' if alpha else 'jpg'}"
+    name = f"{m['name'] if m['kind'] != 'body' else os.path.basename(d)}.{'png' if alpha else 'jpg'}"
     dst = os.path.join(out_dir, name)
     if not os.path.exists(dst):
         im.save(dst, quality=88) if not alpha else im.save(dst, optimize=True)

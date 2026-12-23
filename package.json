@@ -1,6 +1,6 @@
 {
   "name": "x3d.dance",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "description": "HAnim 2.0 dancers that listen to any audio, evolve with human ratings, and write it all back as X3D",
   "type": "module",
@@ -10,6 +10,7 @@
     "serve": "node tools/serve.mjs web 8642",
     "test": "node --test test/*.test.mjs && python3 -m unittest discover -s tests",
     "motion": "node tools/motion/evolve.mjs web/data/captured.json out/motion 7",
+    "soft": "node web/jiggle/test.mjs",
     "film": "node test/render_video.mjs"
   },
   "license": "MIT"

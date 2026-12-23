@@ -342,6 +342,10 @@ def write_humanoid(x: X, fig: Figure, prefix: str, x3d_version="4.0", poses=None
                skinCoordIndex=" ".join(str(i) for i, _ in jw) if jw else None,
                skinCoordWeight=" ".join(f"{w:.4f}".rstrip("0").rstrip(".") for _, w in jw) if jw else None)
         segment(jn)
+        for d in (skin or {}).get("displacers", {}).get(jn, []):  # soft tissue: weight = metres along one axis (soft/displacers.py)
+            x.leaf("HAnimDisplacer", DEF_=P(d["name"]), cf="displacers", name=d["name"] + "_action", weight="0",
+                   coordIndex=" ".join(map(str, d["index"])),
+                   displacements=" ".join(" ".join(f"{c:.3f}".rstrip("0").rstrip(".") for c in v) for v in d["vectors"]))
         for k in fig.kids.get(jn, []):
             joint(k, "children")
         x.close("HAnimJoint")
@@ -395,7 +399,7 @@ def write_mh_skin(x: X, P, skin):
         x.open("Shape", DEF_=P(f"skin_{sh['name']}"), cf="skin")
         alpha = tex and tex["alpha"]
         x.open("Appearance", alphaMode="MASK" if alpha else None, alphaCutoff="0.35" if alpha else None)
-        col = tuple(c ** 2.2 for c in skin["skin_color"]) if sh["kind"] == "body" else (1, 1, 1)  # sRGB -> linear
+        col = tuple(c ** 2.2 for c in skin["skin_color"]) if sh["kind"] == "body" and not tex else (1, 1, 1)  # sRGB -> linear
         x.open("PhysicalMaterial", baseColor=f(col), roughness=look["rough"], metallic="0")
         if tex:
             x.leaf("ImageTexture", cf="baseTexture", url=f'"{pre}{tex["file"]}"', repeatS="false", repeatT="false")
@@ -417,11 +421,11 @@ def write_mh_skin(x: X, P, skin):
         x.close("Shape")
 
 
-def mh_skin_for(spec, dancer_key, loa, tex_dir):
+def mh_skin_for(spec, dancer_key, loa, tex_dir, outfit=None):
     """MakeHuman body for a dancer: (centres, skin) with weights folded to the LOA."""
     from .mh import build
     d = DANCERS[dancer_key]
-    sk = build(spec, dancer_key, d.height, tex_dir)
+    sk = build(spec, outfit or dancer_key, d.height, tex_dir)
     alljoints = {j["name"]: j for j in spec["joints"]}
     keep = {j["name"] for j in spec["joints"] if j["loa"] <= loa}
     folded = {}
@@ -474,9 +478,9 @@ def skin_for(fig):
 
 
 def humanoid_scene(spec, dancer_key="ada", loa=4, x3d_version="4.0", poses=None, motions=None, body="mannequin",
-                   tex_dir=None, tex_prefix="assets/mh/"):
+                   tex_dir=None, tex_prefix="assets/mh/", outfit=None):
     if body == "mh":
-        centres, skin = mh_skin_for(spec, dancer_key, loa, tex_dir or "out/assets/mh")
+        centres, skin = mh_skin_for(spec, dancer_key, loa, tex_dir or "out/assets/mh", outfit)
         skin["tex_prefix"] = tex_prefix
         fig = Figure(spec, DANCERS[dancer_key], loa, centres)
     else:
@@ -497,11 +501,12 @@ def main():
     ap.add_argument("--dancer", default="ada", choices=sorted(DANCERS))
     ap.add_argument("--x3d", default="4.0", choices=["4.0", "4.1"])
     ap.add_argument("--body", default="mannequin", choices=["mannequin", "skin", "mh"])
+    ap.add_argument("--outfit", help="with --body mh: another entry of hanim/mh.py OUTFITS, e.g. ada_bra or rex_bare")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out_dir = os.path.dirname(os.path.abspath(a.out))
     fig, xml = humanoid_scene(load_spec(), a.dancer, a.loa, a.x3d, body=a.body,
-                              tex_dir=os.path.join(out_dir, "assets", "mh"), tex_prefix="assets/mh/")
+                              tex_dir=os.path.join(out_dir, "assets", "mh"), tex_prefix="assets/mh/", outfit=a.outfit)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     open(a.out, "w", encoding="utf-8").write(xml)
     print(f"{a.out}: {len(fig.joints)} joints, {len(fig.segments)} segments, {len(fig.sites)} sites")

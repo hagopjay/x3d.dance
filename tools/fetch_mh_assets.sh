@@ -21,8 +21,9 @@ fetch() { # url dir commit paths...
   echo "$dir @ $commit"
 }
 fetch https://github.com/makehumancommunity/makehuman makehuman $MH_COMMIT \
-  '/makehuman/data/3dobjs/' '/makehuman/data/targets/macrodetails/' '/makehuman/data/rigs/' '/makehuman/data/eyes/' '/LICENSE.md'
+  '/makehuman/data/3dobjs/' '/makehuman/data/targets/macrodetails/' '/makehuman/data/targets/breast/female-young*' '/makehuman/data/targets/breast/breast-*' \
+  '/makehuman/data/targets/buttocks/' '/makehuman/data/targets/torso/' '/makehuman/data/targets/armslegs/' '/makehuman/data/targets/cheek/' '/makehuman/data/targets/chin/' '/makehuman/data/targets/eyebrows/' '/makehuman/data/targets/eyes/' '/makehuman/data/targets/head/' '/makehuman/data/targets/mouth/' '/makehuman/data/targets/neck/' '/makehuman/data/targets/nose/' '/makehuman/data/rigs/' '/makehuman/data/eyes/' '/LICENSE.md'
 fetch https://github.com/vidya-hub/makehuman-core makehuman-core $CORE_COMMIT \
-  '/data/hair/ponytail01/' '/data/hair/short02/' '/data/clothes/female_sportsuit01/' '/data/clothes/male_casualsuit06/' \
+  '/data/skins/young_african_female/' '/data/skins/young_caucasian_male/' '/data/hair/ponytail01/' '/data/hair/short02/' '/data/clothes/female_sportsuit01/' '/data/clothes/male_casualsuit06/' \
   '/data/clothes/shoes01/' '/data/clothes/shoes05/' '/data/eyebrows/eyebrow001/' '/data/eyelashes/eyelashes01/'
 echo "MH_ROOT=$(pwd)/makehuman/makehuman/data MH_ASSETS=$(pwd)/makehuman-core/data"

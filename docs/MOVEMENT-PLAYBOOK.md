@@ -47,6 +47,8 @@ How to make an HAnim figure dance like a person and not like a keyframed robot, 
 | B19 | **Lock the ball, free the heel.** A plant pins the ball of the foot; the heel may peel and swivel, which is how people turn. | `motion/feet.js` plantFeet | ≤ 3 mm per frame on every clip except the Twist (≤ 5.5), which grinds by design |
 | B20 | **A loop is as long as everything in it.** Borrowed motion with an 8-beat cycle inside a 4-beat loop jumped by up to 8 cm at the seam. Use the least common multiple. | `motion/authored.js` | Worst extra step at any seam 8.7 → 3.0 cm |
 | B21 | **Pulling footfalls onto the beat must not squeeze time.** Two corrections close together ran the capture nine source frames in one pose. Neighbouring corrections may differ by at most 0.35 of the gap between them, across the seam too. | `tools/motion/loops.mjs` | One captured clip's ankle step 26.7 → 8.4 cm |
+| B22 | **Soft tissue moves where it stands out.** Centre the soft area on the fullest point of the shape, not on the middle of a painted patch, and let the skin's own joints share the load. | `soft/jiggle.py` `_bust`, `CARRIERS` | Travel at the round of Ada's bust 18 → 75 mm in the running man |
+| B23 | **A quick mass on a slow one.** One spring for the whole region and a second, quicker one for the round of it, so a hit leaves a quiver. | `soft/jiggle.py`, `web/src/soft.js` | The round travels more than 1.1 times as far as without it |
 
 ## 3. Witness patterns (how we know)
 
@@ -135,3 +137,5 @@ How to make an HAnim figure dance like a person and not like a keyframed robot, 
 | DM21 | A time warp runs backwards or races between two close footfalls | B21 | C |
 | DM22 | Optimising toward "typical" collapses variety | L9, and the variety test | C |
 | DM23 | A contact sheet sampled between beats showed a kick as gone; it was there, at full height, on the beat | Measure the peak before believing a sheet | C |
+| DM24 | The springs passed every test while the audience saw almost no movement: the tests read the spring, not the skin at the point people look at | B22, and a test on the skin itself | C |
+| DM25 | A narrow soft area with a large slide pulls the skin into a point | A dome that is wide and flat on top, and a small limit on the second mass | C, by eye |
