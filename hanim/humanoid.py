@@ -342,6 +342,10 @@ def write_humanoid(x: X, fig: Figure, prefix: str, x3d_version="4.0", poses=None
                skinCoordIndex=" ".join(str(i) for i, _ in jw) if jw else None,
                skinCoordWeight=" ".join(f"{w:.4f}".rstrip("0").rstrip(".") for _, w in jw) if jw else None)
         segment(jn)
+        for d in (skin or {}).get("displacers", {}).get(jn, []):  # soft tissue: weight = metres along one axis (soft/displacers.py)
+            x.leaf("HAnimDisplacer", DEF_=P(d["name"]), cf="displacers", name=d["name"] + "_action", weight="0",
+                   coordIndex=" ".join(map(str, d["index"])),
+                   displacements=" ".join(" ".join(f"{c:.3f}".rstrip("0").rstrip(".") for c in v) for v in d["vectors"]))
         for k in fig.kids.get(jn, []):
             joint(k, "children")
         x.close("HAnimJoint")

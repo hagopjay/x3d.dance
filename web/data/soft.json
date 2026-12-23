@@ -1,0 +1,192 @@
+{
+ "ada": {
+  "regions": {
+   "breast_L": {
+    "anchor": "vt5",
+    "centre": [
+     0.093659,
+     1.209593,
+     0.163275
+    ],
+    "pull": {
+     "vt5": 0.529316,
+     "vt10": 0.398629,
+     "vl1": 0.072054
+    }
+   },
+   "breast_R": {
+    "anchor": "vt5",
+    "centre": [
+     -0.093207,
+     1.209703,
+     0.16551
+    ],
+    "pull": {
+     "vt5": 0.533408,
+     "vt10": 0.398902,
+     "vl1": 0.06769
+    }
+   },
+   "glute_L": {
+    "anchor": "sacroiliac",
+    "centre": [
+     0.127094,
+     0.846907,
+     -0.080256
+    ],
+    "pull": {
+     "sacroiliac": 0.476332,
+     "l_hip": 0.523668
+    }
+   },
+   "glute_R": {
+    "anchor": "sacroiliac",
+    "centre": [
+     -0.131875,
+     0.850386,
+     -0.0781
+    ],
+    "pull": {
+     "sacroiliac": 0.482205,
+     "r_hip": 0.517795
+    }
+   }
+  },
+  "settings": {
+   "breast": {
+    "freq": [
+     3.4,
+     4.0,
+     3.1
+    ],
+    "zeta": 0.15,
+    "beta": 0.6,
+    "limit": 0.046,
+    "radius": 0.022,
+    "taut": 1.5,
+    "ripple": 1.0,
+    "ripple_hz": 6.0,
+    "ripple_zeta": 0.14,
+    "amount": 1.0
+   },
+   "glute": {
+    "freq": [
+     4.0,
+     4.6,
+     3.8
+    ],
+    "zeta": 0.18,
+    "beta": 0.8,
+    "limit": 0.036,
+    "radius": 0.02,
+    "taut": 1.0,
+    "ripple": 0.8,
+    "ripple_hz": 6.5,
+    "ripple_zeta": 0.16,
+    "amount": 1.0
+   },
+   "gravity": 1.0,
+   "substeps": 6,
+   "method": "EXACT",
+   "friction": 0.2,
+   "couple": 0.6,
+   "arms": true,
+   "stop": 3.0
+  }
+ },
+ "rex": {
+  "regions": {
+   "breast_L": {
+    "anchor": "vt5",
+    "centre": [
+     0.081162,
+     1.351171,
+     0.160025
+    ],
+    "pull": {
+     "vt5": 0.663568,
+     "vt10": 0.327797,
+     "vl1": 0.008636
+    }
+   },
+   "breast_R": {
+    "anchor": "vt5",
+    "centre": [
+     -0.080991,
+     1.350163,
+     0.157072
+    ],
+    "pull": {
+     "vt5": 0.667947,
+     "vt10": 0.323588,
+     "vl1": 0.008465
+    }
+   },
+   "glute_L": {
+    "anchor": "sacroiliac",
+    "centre": [
+     0.116278,
+     0.937495,
+     -0.087188
+    ],
+    "pull": {
+     "sacroiliac": 0.34464,
+     "l_hip": 0.65536
+    }
+   },
+   "glute_R": {
+    "anchor": "sacroiliac",
+    "centre": [
+     -0.116125,
+     0.913493,
+     -0.083141
+    ],
+    "pull": {
+     "sacroiliac": 0.258571,
+     "r_hip": 0.741429
+    }
+   }
+  },
+  "settings": {
+   "breast": {
+    "freq": [
+     7.0,
+     8.0,
+     7.0
+    ],
+    "zeta": 0.3,
+    "beta": 0.5,
+    "limit": 0.015,
+    "radius": 0.008,
+    "taut": 1.0,
+    "ripple": 0.0,
+    "ripple_hz": 9.0,
+    "ripple_zeta": 0.25,
+    "amount": 1.0
+   },
+   "glute": {
+    "freq": [
+     5.8,
+     6.5,
+     5.8
+    ],
+    "zeta": 0.28,
+    "beta": 0.8,
+    "limit": 0.02,
+    "radius": 0.02,
+    "taut": 1.0,
+    "ripple": 0.0,
+    "ripple_hz": 8.0,
+    "ripple_zeta": 0.22,
+    "amount": 1.0
+   },
+   "gravity": 1.0,
+   "substeps": 6,
+   "method": "EXACT",
+   "friction": 0.2,
+   "couple": 0.6,
+   "arms": true,
+   "stop": 3.0
+  }
+ }
+}
